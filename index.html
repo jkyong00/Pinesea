@@ -1023,7 +1023,7 @@
           <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e6f9ee;color:#0a6b35;border:1px solid #b5ebd0;">바비큐 해먹기 좋아요</span>
           <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e6f9ee;color:#0a6b35;border:1px solid #b5ebd0;">친절해요 · 대가족 추천</span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
+        <div id="reviewPageList" style="display:flex;flex-direction:column;gap:8px;">
           <a href="https://m.blog.naver.com/bbqmh1234/224240666172" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;background:#ffffff;border:1px solid #cdeedd;color:#0e3d24;font-size:13px;font-weight:700;text-decoration:none;">
             <span style="line-height:1.45;">해루질·조용하고 뷰가 기가막힌 서산 펜션파인씨<br /><span style="font-size:11.5px;font-weight:500;color:var(--muted);">초코모찌 · 2026.04.04</span></span>
             <span style="flex:0 0 auto;color:#03c75a;font-weight:900;">→</span>
@@ -1065,6 +1065,39 @@
             <span style="flex:0 0 auto;color:#03c75a;font-weight:900;">→</span>
           </a>
         </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;">
+          <button type="button" id="revPrevBtn" onclick="reviewPageStep(-1)" style="border:1px solid #03c75a;background:#fff;color:#0a6b35;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">‹ 이전</button>
+          <span id="revPageInfo" style="font-size:12.5px;font-weight:700;color:#0b5d2f;min-width:46px;text-align:center;">1 / 4</span>
+          <button type="button" id="revNextBtn" onclick="reviewPageStep(1)" style="border:1px solid #03c75a;background:#03c75a;color:#fff;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;cursor:pointer;">다음 ›</button>
+        </div>
+        <script>
+          (function(){
+            var list = document.getElementById('reviewPageList');
+            if (!list) return;
+            var items = Array.prototype.slice.call(list.children);
+            var perPage = 3;
+            var totalPages = Math.max(1, Math.ceil(items.length / perPage));
+            var cur = 0;
+            function render() {
+              items.forEach(function(el, i) {
+                el.style.display = (i >= cur * perPage && i < (cur + 1) * perPage) ? 'flex' : 'none';
+              });
+              var info = document.getElementById('revPageInfo');
+              if (info) info.textContent = (cur + 1) + ' / ' + totalPages;
+              var prev = document.getElementById('revPrevBtn');
+              var next = document.getElementById('revNextBtn');
+              if (prev) prev.style.opacity = cur === 0 ? '0.4' : '1';
+              if (next) next.style.opacity = cur >= totalPages - 1 ? '0.4' : '1';
+            }
+            window.reviewPageStep = function(delta) {
+              var n = cur + delta;
+              if (n < 0 || n >= totalPages) return;
+              cur = n;
+              render();
+            };
+            render();
+          })();
+        </script>
       </div>
 
       <div class="notice-box">
