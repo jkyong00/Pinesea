@@ -6,7 +6,7 @@ services:
     startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
       - key: DATA_DIR
-        value: /data
+        value: "."
       - key: OWNER_PHONE
         value: "01057881967"
       - key: ALIGO_API_KEY

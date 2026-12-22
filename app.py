@@ -44,6 +44,7 @@ def send_sms_aligo(receiver: str, msg: str, title: str = "서산 파인씨펜션
         return {"sent": False, "reason": str(exc)[:120]}
 
 DATA_DIR = os.environ.get("DATA_DIR", ".")
+os.makedirs(DATA_DIR, exist_ok=True)
 DB_PATH = os.path.join(DATA_DIR, "pinesea.db")
 
 ROOMS = [
