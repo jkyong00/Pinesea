@@ -797,7 +797,7 @@
           <h1>서해 일몰이 물드는<br />동창모임·가족모임·밴드모임 독채펜션</h1>
           <p><b>전 객실 오션뷰</b> · 최대 15명 대형 독채(바다 2동 50평) · 풍차동(35평) · VIP 1+2 가족단체동 · <b>애견동반 가능</b> · <b>넓은 무료 전용 주차장</b></p>
           <div class="hero-actions">
-            <button type="button" class="btn-primary" onclick="switchTab('booking')">예약 안내 · 전화·문자 예약</button>
+            <button type="button" class="btn-primary" onclick="switchTab('booking')">실시간 예약 · 문의</button>
             <a class="btn-secondary" href="tel:010-5788-1967" title="전화 예약" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>010-5788-1967</a>
             <a href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." title="문자 문의" aria-label="문자 문의" style="width:42px;height:42px;border-radius:999px;background:transparent;border:1.5px solid rgba(255,255,255,0.85);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.85));"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
           </div>
@@ -1434,7 +1434,7 @@
 
       <div class="info-card">
         <h3>객실 요금표 (1박 기준)</h3>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">예약하기 탭에서 객실별 요금표와 전화·문자 예약 방법을 한눈에 확인하실 수 있습니다. (전 객실 초과 1인당 10,000원/박)</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">예약하기 탭에서 실시간 예약·문자 예약 신청과 객실별 요금표를 한눈에 확인하실 수 있습니다. (전 객실 초과 1인당 10,000원/박)</div>
         <div class="price-table-wrap">
           <table class="price-table">
             <thead>
@@ -1484,29 +1484,182 @@
 
     <!-- 예약하기 -->
     <section id="tab-booking" class="tab-panel">
-      <h2 class="section-title">전화 · 문자 즉시 예약</h2>
-      <div class="warn-box" style="margin-top:0;margin-bottom:14px;">
-        <strong>예약 공지</strong><br />
-        • 입실 15:00 / 퇴실 11:00 · 3시 입실 기준, 조기 입실 시 추가요금 시간당 <b>10,000원</b> 발생<br />
-        • 사전에 결제되지 않은 <b>인원 추가 요금은 현장결제 필수</b><br />
-        • 22시 이후 입실은 반드시 사전 전화 문의
+      <h2 class="section-title">실시간 예약 · 문자 예약</h2>
+
+      <!-- 실시간 온라인 예약·결제 -->
+      <div class="info-card" style="margin-top:0;background:linear-gradient(135deg,#eaf5fb 0%,#ffffff 55%,#fff8ec 100%);border:1.5px solid #9ec8da;box-shadow:0 8px 22px rgba(29,93,122,0.12);">
+        <div style="display:inline-block;background:#1d5d7a;color:#fff;font-size:11px;font-weight:800;letter-spacing:0.4px;padding:4px 10px;border-radius:999px;margin-bottom:8px;">실시간 온라인 예약 · 결제</div>
+        <h3 style="font-size:19px;margin-bottom:6px;">실시간으로 빈 방을 확인하고 바로 예약하세요</h3>
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.75;color:#2f404c;">
+          지금 비어 있는 객실과 날짜별 요금을 <b>실시간</b>으로 확인하고, 온라인으로 <b>바로 결제·예약 확정</b>까지 한 번에 하실 수 있습니다.<br />
+          실시간 연동이라 <b>중복 예약 걱정이 없습니다.</b>
+        </p>
+        <a class="btn-primary" href="https://booking.pension.onda.me/137528/search" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:800;min-height:56px;padding:15px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(227,168,87,0.5);">📅 실시간 빈 방 조회 · 바로 예약하기</a>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">버튼을 누르면 실시간 예약 페이지(온다)가 새 창에서 열립니다.</div>
       </div>
 
-      <div class="info-card" style="margin-top:0;background:linear-gradient(135deg,#fffaf2 0%,#ffffff 60%,#f3f9fb 100%);border-color:#f0d7b5;">
-        <h3>📞 전화·문자 한 통으로 바로 예약하세요</h3>
+      <!-- 간편 문자 예약 신청서 -->
+      <div class="info-card" style="background:linear-gradient(135deg,#fffaf2 0%,#ffffff 60%,#f3f9fb 100%);border-color:#f0d7b5;">
+        <h3>💬 간편 문자 예약 신청서</h3>
         <p style="margin:0 0 12px;font-size:14px;line-height:1.75;color:#2f404c;">
-          실시간 빈 방 확인과 예약 접수는 대표번호 <b>010-5788-1967</b>로 전화 또는 문자 주시면 가장 빠르게 안내해 드립니다.<br />
-          아래 버튼을 누르면 바로 전화 연결 또는 문자 앱으로 이동합니다.
+          아래에서 날짜와 객실을 고르시면 <b>문자로 보낼 내용이 자동으로 완성</b>됩니다. 버튼을 누르면 문자 앱이 열리고, 그대로 보내기만 하시면 접수됩니다.<br />
+          확인 후 빈 방과 입금 계좌를 문자로 안내해 드립니다.
         </p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <a class="btn-primary" href="tel:010-5788-1967" style="text-decoration:none;text-align:center;font-size:15px;min-height:52px;padding:12px 10px;">📞 전화 예약 (010-5788-1967)</a>
-          <a class="btn-secondary" href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20%0A%EA%B0%9D%EC%8B%A4%3A%20%0A%EC%9D%B8%EC%9B%90%3A%20%0A%EB%B0%98%EB%A0%A4%EA%B2%AC%28%EA%B2%AC%EC%A2%85%C2%B7%EC%B2%B4%EC%A4%91%29%3A%20" style="text-decoration:none;text-align:center;font-size:15px;min-height:52px;padding:12px 10px;border:1.5px solid var(--line);">💬 문자 예약 신청</a>
+        <div class="form-grid">
+          <div class="field">
+            <label for="smsCheckin">입실일</label>
+            <input type="date" id="smsCheckin" name="checkin" />
+          </div>
+          <div class="field">
+            <label for="smsCheckout">퇴실일</label>
+            <input type="date" id="smsCheckout" name="checkout" />
+          </div>
         </div>
-        <div class="notice-box" style="margin-top:14px;font-size:13px;line-height:1.8;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="smsRoom">객실 선택</label>
+            <select id="smsRoom" name="room">
+              <option value="">객실을 선택해 주세요</option>
+              <option value="VIP 1동">VIP 1동</option>
+              <option value="VIP 2동">VIP 2동</option>
+              <option value="VIP 3동">VIP 3동</option>
+              <option value="VIP 1+2동 (가족단체동)">VIP 1+2동 (가족단체동)</option>
+              <option value="바다 1동">바다 1동</option>
+              <option value="바다 2동">바다 2동</option>
+              <option value="바다 3동">바다 3동</option>
+              <option value="바다 5동">바다 5동</option>
+              <option value="바다 6동">바다 6동</option>
+              <option value="풍차동">풍차동</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smsGuests">인원수</label>
+            <input type="number" id="smsGuests" name="guests" min="1" max="15" step="1" inputmode="numeric" value="2" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="smsPet">반려견</label>
+            <select id="smsPet" name="pet">
+              <option value="없음">없음</option>
+              <option value="소형견 (~6kg 미만 · 1만원~)">소형견 (~6kg 미만 · 1만원~)</option>
+              <option value="중형견 (6~15kg 미만 · 2만원~)">중형견 (6~15kg 미만 · 2만원~)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="smsName">예약자 성함</label>
+            <input type="text" id="smsName" name="name" placeholder="예: 홍길동" autocomplete="name" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="smsNote">견종·체중 / 문의사항</label>
+          <input type="text" id="smsNote" name="note" placeholder="예: 말티즈 3kg / 늦은 도착 문의 (반려견 동반 시 견종·체중 필수)" />
+        </div>
+
+        <div style="background:#ffffff;border:1px solid #c8d6df;border-radius:12px;padding:12px;margin-top:4px;">
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">📨 문자로 보내질 내용 (자동 작성)</div>
+          <div id="smsPreview" style="white-space:pre-line;font-size:13px;line-height:1.7;color:#1d2730;">서산 파인씨펜션 예약 신청드립니다.
+· 입실: 
+· 퇴실: 
+· 객실: 
+· 인원: 2명
+· 반려견: 없음</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <a id="smsBookBtn" class="btn-primary" href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EC%8B%A0%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." style="text-decoration:none;text-align:center;font-size:15px;font-weight:800;min-height:54px;padding:12px 10px;border-radius:14px;box-shadow:0 4px 12px rgba(227,168,87,0.45);">💬 이 내용으로 문자 예약 신청</a>
+          <a class="btn-secondary" href="tel:010-5788-1967" style="text-decoration:none;text-align:center;font-size:15px;min-height:54px;padding:12px 10px;border:1.5px solid var(--line);">📞 전화 예약 (010-5788-1967)</a>
+        </div>
+        <div class="notice-box" style="margin-top:12px;font-size:13px;line-height:1.8;">
           <b>문자 보내실 때 적어 주실 내용</b><br />
           ① 희망 날짜(입실·퇴실) ② 희망 객실 ③ 인원 수 ④ 반려견 동반 시 견종·체중<br />
           확인 후 빈 방과 입금 계좌를 문자로 안내해 드립니다.
         </div>
+      </div>
+
+      <script>
+        (function () {
+          var SMS_NUM = '01057881967';
+          var ci = document.getElementById('smsCheckin');
+          var co = document.getElementById('smsCheckout');
+          var room = document.getElementById('smsRoom');
+          var guests = document.getElementById('smsGuests');
+          var pet = document.getElementById('smsPet');
+          var nameEl = document.getElementById('smsName');
+          var noteEl = document.getElementById('smsNote');
+          var preview = document.getElementById('smsPreview');
+          var btn = document.getElementById('smsBookBtn');
+          if (!ci || !co || !room || !guests || !pet || !nameEl || !noteEl || !preview || !btn) return;
+
+          function pad(n) { return (n < 10 ? '0' : '') + n; }
+          function toVal(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+          function parseVal(v) {
+            if (!v) return null;
+            var p = String(v).split('-');
+            if (p.length !== 3) return null;
+            var d = new Date(+p[0], +p[1] - 1, +p[2]);
+            return isNaN(d.getTime()) ? null : d;
+          }
+          function addDays(d, n) {
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+          }
+          function fmtKo(d) {
+            return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+          }
+          function nightsBetween(a, b) {
+            return Math.round((b.getTime() - a.getTime()) / 86400000);
+          }
+
+          var today = new Date();
+          ci.min = toVal(today);
+          ci.value = toVal(addDays(today, 1));
+          co.value = toVal(addDays(today, 2));
+
+          function buildMessage() {
+            var a = parseVal(ci.value);
+            var b = parseVal(co.value);
+            var n = (a && b && b > a) ? nightsBetween(a, b) : 0;
+            var g = parseInt(guests.value, 10);
+            var lines = [];
+            lines.push('서산 파인씨펜션 예약 신청드립니다.');
+            lines.push('· 입실: ' + (a ? fmtKo(a) : '미정'));
+            lines.push('· 퇴실: ' + (b ? fmtKo(b) : '미정') + (n > 0 ? ' (' + n + '박)' : ''));
+            lines.push('· 객실: ' + (room.value || '미정'));
+            lines.push('· 인원: ' + (g > 0 ? g + '명' : '미정'));
+            lines.push('· 반려견: ' + (pet.value || '없음'));
+            var note = (noteEl.value || '').replace(/\s+/g, ' ').trim();
+            if (note) lines.push('· 견종·체중 / 문의: ' + note);
+            var nm = (nameEl.value || '').replace(/\s+/g, ' ').trim();
+            if (nm) lines.push('· 예약자: ' + nm);
+            return lines.join('\n');
+          }
+
+          function update() {
+            var a = parseVal(ci.value);
+            if (a) {
+              var minCo = addDays(a, 1);
+              co.min = toVal(minCo);
+              var b = parseVal(co.value);
+              if (!b || b.getTime() <= a.getTime()) co.value = toVal(minCo);
+            }
+            var msg = buildMessage();
+            preview.textContent = msg;
+            btn.setAttribute('href', 'sms:' + SMS_NUM + '?body=' + encodeURIComponent(msg));
+          }
+
+          [ci, co, room, guests, pet, nameEl, noteEl].forEach(function (el) {
+            el.addEventListener('input', update);
+            el.addEventListener('change', update);
+          });
+          update();
+        })();
+      </script>
+
+      <div class="warn-box" style="margin-top:14px;margin-bottom:14px;">
+        <strong>예약 공지</strong><br />
+        • 입실 15:00 / 퇴실 11:00 · 3시 입실 기준, 조기 입실 시 추가요금 시간당 <b>10,000원</b> 발생<br />
+        • 사전에 결제되지 않은 <b>인원 추가 요금은 현장결제 필수</b><br />
+        • 22시 이후 입실은 반드시 사전 전화 문의
       </div>
 
       <div class="info-card">
