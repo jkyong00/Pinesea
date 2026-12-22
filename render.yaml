@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: seosan-pinesea-pension
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: OWNER_PHONE
+        value: "01057881967"
+      - key: ALIGO_API_KEY
+        sync: false
+      - key: ALIGO_USER_ID
+        sync: false
+      - key: ALIGO_SENDER
+        sync: false

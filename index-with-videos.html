@@ -1,0 +1,2244 @@
+<!doctype html>
+<html data-wide lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="keywords" content="파인씨펜션, 서산파인씨펜션, 팔봉파인씨펜션, 서산일몰명소, 서산애견동반펜션, 서해갯벌체험, 서산여행, 서산단체펜션, 서산펜션, 서산독채펜션, 태안독채, 태안단체펜션, 태안애견펜션, 태안독채펜션, 서산, 팔봉, 호리, 펜션추천, 서산펜션추천, 서산가족펜션, 서산숙박업소, 충남펜션, 충남가족펜션, 충남단체펜션, 서해, 서해바다, 서해펜션, 서산아라메길, 서산아라메길4코스, 힐링, 갯벌, 갯벌체험" />
+  <title>서산 파인씨펜션 · 일몰 명소 & 독채펜션</title>
+  <style>
+    :root {
+      --navy: #14364a;
+      --ocean: #1d5d7a;
+      --seafoam: #e9f3f6;
+      --sand: #f7f4ee;
+      --pine: #2f5a44;
+      --wood: #8c5e3c;
+      --ink: #1d2730;
+      --muted: #5a6975;
+      --line: #d7e2e8;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.58;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(14, 22, 32, 0.58) 0%, rgba(18, 28, 38, 0.32) 22%, rgba(255, 246, 238, 0.55) 48%, rgba(244, 249, 252, 0.80) 100%),
+        url("sunset-clouds.jpg") center / cover no-repeat;
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: relative;
+      z-index: 40;
+      background: transparent;
+      color: var(--white);
+      border-bottom: none;
+      box-shadow: none;
+      padding-top: 8px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: "Nanum Brush Script", "Nanum Pen", Georgia, cursive;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.4px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.82), 0 0 2px rgba(0, 0, 0, 0.72), 0 0 0.7px currentColor;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.96), 0 0 3px rgba(0, 0, 0, 0.95), 0 1px 12px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e3a857;
+      color: #16242d;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 4px 12px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 40px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.96), 0 0 3px rgba(0, 0, 0, 0.95), 0 3px 12px rgba(0, 0, 0, 0.78);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav button.active {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid #ffffff;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.9);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy);
+      min-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: 0 10px 26px rgba(20, 54, 74, 0.16);
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24,18,32,0.06) 0%, rgba(32,20,30,0.30) 55%, rgba(16,22,34,0.82) 100%);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      padding: 24px 20px 22px;
+      width: 100%;
+    }
+    .hero-copy h1 {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-style: normal;
+      font-size: clamp(23px, 5vw, 34px);
+      line-height: 1.28;
+      margin: 0 0 8px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.92);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      cursor: pointer;
+      border: 0;
+      font-family: inherit;
+    }
+    .btn-primary { background: #e3a857; color: #16242d; }
+    .btn-secondary { background: rgba(255,255,255,0.92); color: var(--navy); }
+    .sample-note {
+      margin: 10px 4px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) {
+      .highlights { grid-template-columns: repeat(4, 1fr); }
+    }
+    .hl-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .hl-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .hl-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section {
+      margin-top: 22px;
+    }
+    .section-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-body h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .card-body p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #364552;
+    }
+    .meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-list li {
+      padding: 5px 0;
+      border-top: 1px solid #eef2f5;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meta-list li b {
+      color: var(--ink);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .notice-box {
+      background: var(--seafoam);
+      border: 1px solid #c4dbe4;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+      color: var(--navy);
+      margin-top: 14px;
+    }
+    .warn-box {
+      background: #fff7ed;
+      border: 1px solid #f0cfa6;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+      color: #6b3f16;
+      margin-top: 14px;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #edf2f5;
+      font-size: 14px;
+    }
+    .info-row:first-of-type { border-top: 0; }
+    .info-row b { color: var(--navy); flex-shrink: 0; }
+    .info-row span { text-align: right; color: #364552; }
+    .sunset-section {
+      margin-top: 22px;
+      background: linear-gradient(180deg, #fff5ee 0%, #fdf8f4 100%);
+      border: 1px solid #f0d7c4;
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+    .sunset-section .section-title {
+      color: #6f2f1f;
+      margin-bottom: 4px;
+    }
+    .sunset-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #7c4b3a;
+    }
+    .facility-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .f-chip {
+      background: var(--seafoam);
+      color: var(--navy);
+      border: 1px solid #c4dbe4;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .price-table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 310px;
+    }
+    .price-table th, .price-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .price-table th:first-child, .price-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .price-table thead th {
+      background: var(--seafoam);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .price-table tr:last-child td { border-bottom: 0; }
+    .price-table .peak-head td {
+      background: #fff3e4;
+      color: #8c4a12;
+      font-weight: 700;
+      text-align: left;
+      font-size: 12px;
+    }
+    .reel-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141c24;
+      margin-top: 12px;
+      box-shadow: 0 8px 22px rgba(20, 28, 36, 0.22);
+    }
+    .reel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    .reel-slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .reel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.0);
+      transition: transform 5.2s ease-out;
+    }
+    .reel-slide.active img {
+      transform: scale(1.08);
+    }
+    .reel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.04) 45%, rgba(0,0,0,0.68) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .reel-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .reel-badge {
+      background: rgba(0, 0, 0, 0.52);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .reel-ctrl-btn {
+      background: rgba(0, 0, 0, 0.52);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .reel-bottom {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 3;
+      color: #fff;
+    }
+    .reel-cap {
+      font-size: 14px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .reel-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .reel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.42);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .reel-dot.active {
+      width: 18px;
+      background: #fff;
+    }
+    .footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .admin-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ocean);
+      text-decoration: underline;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c8d6df;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      min-height: 44px;
+    }
+    .room-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 600px) {
+      .room-pick-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .room-pick {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .room-pick.selected {
+      border-color: var(--ocean);
+      background: #eef6fa;
+    }
+    .room-pick:disabled {
+      opacity: 0.55;
+      background: #f3f5f6;
+      cursor: not-allowed;
+    }
+    .badge-ok {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1f5c3e;
+      background: #e4f2eb;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-full {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8b2e2e;
+      background: #fae8e8;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .summary-box {
+      background: #f4f8fa;
+      border: 1px solid #d0dfe8;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .admin-booking {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      font-size: 13px;
+    }
+    .status-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-wait { background: #fff3db; color: #8a5600; }
+    .st-ok { background: #e4f2eb; color: #1f5c3e; }
+    .st-cancel { background: #f3e8e8; color: #7e2e2e; }
+    .mini-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-right: 6px;
+      margin-top: 8px;
+    }
+    .mini-btn.ok { background: #1f5c3e; color: #fff; }
+    .mini-btn.wait { background: #e3a857; color: #16242d; }
+    .mini-btn.cancel { background: #d9534f; color: #fff; }
+    .msg-line {
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .msg-err { color: #b52b2b; }
+    .msg-ok { color: #1f5c3e; }
+    .admin-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .real-badge {
+      display: inline-block;
+      background: #e4f2eb;
+      color: #1f5c3e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) {
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .photo-tile {
+      border: 0;
+      padding: 0;
+      background: #e5ecef;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-tile span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      text-align: left;
+      background: linear-gradient(transparent, rgba(12,30,42,0.78));
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 20, 28, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      max-width: 820px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #000;
+    }
+    .modal-caption {
+      color: #fff;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .modal-close {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.92);
+      color: var(--navy);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('home')">
+        <span style="font-family:'Batang', '바탕', 'Hahmlet', 'Noto Serif KR', Georgia, serif;font-size:25px;font-weight:800;letter-spacing:0.06em;line-height:1.15;color:#ffffff;text-shadow:0 2px 6px rgba(0,0,0,0.96), 0 0 3px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.78), 0 0 0.8px #ffffff;white-space:nowrap;">서산 파인씨펜션</span>
+        <span class="brand-sub" style="margin-top:3px;">서해 일몰 명소 · 전 객실 프라이빗 독채펜션 · 충남 서산</span>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">
+        <a href="tel:010-5788-1967" title="전화 예약 (010-5788-1967)" aria-label="전화 예약" style="width:36px;height:36px;border-radius:999px;background:transparent;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 2px rgba(0,0,0,0.9));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <a href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." title="문자 문의 (010-5788-1967)" aria-label="문자 문의" style="width:36px;height:36px;border-radius:999px;background:transparent;color:#ffffff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.95)) drop-shadow(0 0 2px rgba(0,0,0,0.9));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="메뉴">
+      <button type="button" class="active" data-tab="home" onclick="switchTab('home')">홈</button>
+      <button type="button" data-tab="rooms" onclick="switchTab('rooms')">객실안내</button>
+      <button type="button" data-tab="booking" onclick="switchTab('booking')">예약하기</button>
+      <button type="button" data-tab="experience" onclick="switchTab('experience')">체험·시설</button>
+      <button type="button" data-tab="pet" onclick="switchTab('pet')">애견동반</button>
+      <button type="button" data-tab="location" onclick="switchTab('location')">오시는길</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 홈 -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <img src="sunset-hero.jpg" alt="서산 파인씨펜션 서해 붉은 노을 실제 사진" />
+        <div class="hero-copy">
+          <h1>서해 일몰이 물드는<br />동창모임·가족모임·밴드모임 독채펜션</h1>
+          <p><b>전 객실 오션뷰</b> · 최대 15명 대형 독채(바다 2동 50평) · 풍차동(35평) · VIP 1+2 가족단체동 · <b>애견동반 가능</b> · <b>넓은 무료 전용 주차장</b></p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="switchTab('booking')">실시간 무통장 예약</button>
+            <a class="btn-secondary" href="tel:010-5788-1967" title="전화 예약" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>010-5788-1967</a>
+            <a href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." title="문자 문의" aria-label="문자 문의" style="width:42px;height:42px;border-radius:999px;background:transparent;border:1.5px solid rgba(255,255,255,0.85);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.85));"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <p class="sample-note">※ 노을·객실·바베큐·수영장·갯벌체험 사진은 실제 현장 사진이며, 반려견 이미지만 예시입니다.</p>
+
+      <div class="info-card" style="margin-top:0;margin-bottom:14px;background:linear-gradient(135deg,#ffffff 0%,#f5f8f6 100%);border-color:#d4e2dc;">
+        <h3 style="margin-bottom:8px;">동창모임 · 밴드모임 · 각종 가족 행사 · 3,000여 평 독채 휴식</h3>
+        <p style="margin:0;font-size:14px;line-height:1.8;color:#2f404c;">
+          짙푸른 소나무 사이로 호수같이 잔잔한 물결의 쪽빛 바다, 천혜의 아름다움을 간직한 갯마을의 한 폭 그림 같은 풍경.<br />
+          전체 부지 <b>3,000여 평</b>의 독채형 펜션은 기존 펜션과 콘도·리조트 개념을 탈피한 <b>프라이빗 독채 공간</b>입니다.<br />
+          옆방 눈치 없이 웃고 떠들 수 있어 <b>동창모임·밴드모임·각종 가족 행사·단체 여행</b>에 특히 사랑받습니다.<br />
+          <b>넓은 무료 전용 주차장</b>이 완비되어 여러 대의 차량·단체 모임 방문도 주차 걱정 없이 편하게 오실 수 있습니다.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <span style="background:#10326e;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">바다 2동 · 50평 (최대 15명)</span>
+          <span style="background:#d9621c;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">풍차동 · 35평 (최대 12명)</span>
+          <span style="background:#1e6b52;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">VIP 1+2 가족단체동</span>
+          <span style="background:#4a5e6d;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">바다 3·5동 · 26평 (최대 8명)</span>
+          <span style="background:#2b4c7e;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">넓은 무료 전용 주차장</span>
+          <span style="background:#8a4f2b;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">전 객실 애견동반 가능</span>
+          <span style="background:#0f5c8a;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;">전 객실 오션뷰</span>
+        </div>
+      </div>
+
+      <div class="sunset-section">
+        <h2 class="section-title">🌅 서해 노을 명소 · 파인씨 일몰</h2>
+        <p class="sunset-sub">펜션 앞바다와 섬 사이로 매일 다르게 번지는 실제 일몰 사진이에요. 눌러서 크게 보세요.</p>
+        <div class="photo-grid">
+          <button type="button" class="photo-tile" onclick="openModal('sunset-hero.jpg', '파인씨펜션 앞바다 · 산 능선 위 붉은 해와 소나무 섬')">
+            <img src="sunset-hero.jpg" alt="산 능선 위 붉은 해" />
+            <span>붉은 해 · 섬 노을</span>
+          </button>
+          <button type="button" class="photo-tile" onclick="openModal('sunset-bench.jpg', '소나무와 빨간 벤치 · 잔잔한 바다 일몰')">
+            <img src="sunset-bench.jpg" alt="빨간 벤치 노을" />
+            <span>벤치 · 일몰 명소</span>
+          </button>
+          <button type="button" class="photo-tile" onclick="openModal('sunset-clouds.jpg', '노을빛 구름과 갯벌 반영')">
+            <img src="sunset-clouds.jpg" alt="노을빛 구름과 섬" />
+            <span>황금 구름 일몰</span>
+          </button>
+          <button type="button" class="photo-tile" onclick="openModal('sunset-rocks.jpg', '서해 황금빛 윤슬 노을')">
+            <img src="sunset-rocks.jpg" alt="서해 황금빛 윤슬 노을" />
+            <span>황금빛 윤슬 노을</span>
+          </button>
+          <button type="button" class="photo-tile" onclick="openModal('bada2-sunset-wide.jpg', '노을이 내려앉은 파인씨펜션 독채 전경')">
+            <img src="bada2-sunset-wide.jpg" alt="노을 속 독채 전경" />
+            <span>노을 속 독채</span>
+          </button>
+          <button type="button" class="photo-tile" onclick="openModal('mudflat.jpg', '해 질 녘 펜션 앞 서해 갯벌체험')">
+            <img src="mudflat.jpg" alt="노을 갯벌체험" />
+            <span>노을 갯벌체험</span>
+          </button>
+        </div>
+        <div class="reel-box" id="pineseaReel" aria-label="파인씨펜션 일몰 및 전경 하이라이트 영상">
+          <div class="reel-slide active" data-cap="서해 붉은 일몰 · 파인씨 앞바다">
+            <img src="sunset-hero.jpg" alt="서해 붉은 일몰" />
+          </div>
+          <div class="reel-slide" data-cap="해 질 녘 조명 켜진 바다 2동 외관">
+            <img src="bada2-ext.jpg" alt="바다 2동 해 질 녘 외관" />
+          </div>
+          <div class="reel-slide" data-cap="황금빛 윤슬 노을 · 서해 바다">
+            <img src="sunset-rocks.jpg" alt="황금빛 윤슬 노을" />
+          </div>
+          <div class="reel-slide" data-cap="바베큐와 노을이 어우러진 바다 2동 데크">
+            <img src="bada2-deck.jpg" alt="바다 2동 노을 바베큐 데크" />
+          </div>
+          <div class="reel-slide" data-cap="바다 3동 데크에서 바라본 서해 일몰">
+            <img src="bada3-deck.jpg" alt="바다 3동 노을 데크 전망" />
+          </div>
+          <div class="reel-slide" data-cap="노을 무렵 펜션 바로 앞 갯벌체험">
+            <img src="mudflat.jpg" alt="노을 갯벌체험" />
+          </div>
+          <div class="reel-slide" data-cap="하계 야외수영장 개장 풍경">
+            <img src="pool-open.jpg" alt="야외수영장 개장" />
+          </div>
+          <div class="reel-slide" data-cap="시그니처 복층 독채 · 풍차동">
+            <img src="pungcha-ext.jpg" alt="풍차동 외관" />
+          </div>
+          <div class="reel-scrim"></div>
+          <div class="reel-top">
+            <span class="reel-badge">하이라이트 영상 · 자동 재생</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="reel-ctrl-btn" onclick="reelStep(-1)">‹</button>
+              <button type="button" class="reel-ctrl-btn" id="reelToggleBtn" onclick="reelToggle()">일시정지</button>
+              <button type="button" class="reel-ctrl-btn" onclick="reelStep(1)">›</button>
+            </div>
+          </div>
+          <div class="reel-bottom">
+            <span class="reel-cap" id="reelCap">서해 붉은 일몰 · 파인씨 앞바다</span>
+            <div class="reel-dots" id="reelDots"></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <h3 style="margin:0 0 8px;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 4편</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+            <div class="info-card" style="padding:0;overflow:hidden;">
+              <video controls playsinline preload="metadata" poster="sunset-hero.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
+                <source src="videos/pinesea-1-sunset.mp4" type="video/mp4" />
+              </video>
+              <div style="padding:10px 12px;"><b style="font-size:13px;">1편 · 서해 일몰 &amp; 전경</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 18초</div></div>
+            </div>
+            <div class="info-card" style="padding:0;overflow:hidden;">
+              <video controls playsinline preload="metadata" poster="bada2-living.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
+                <source src="videos/pinesea-2-rooms.mp4" type="video/mp4" />
+              </video>
+              <div style="padding:10px 12px;"><b style="font-size:13px;">2편 · 전 객실 독채 투어</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 22초</div></div>
+            </div>
+            <div class="info-card" style="padding:0;overflow:hidden;">
+              <video controls playsinline preload="metadata" poster="mudflat.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
+                <source src="videos/pinesea-3-mudflat-pool-bbq.mp4" type="video/mp4" />
+              </video>
+              <div style="padding:10px 12px;"><b style="font-size:13px;">3편 · 갯벌·수영장·바베큐</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 15초</div></div>
+            </div>
+            <div class="info-card" style="padding:0;overflow:hidden;">
+              <video controls playsinline preload="metadata" poster="videos/pinesea-4-poster.jpg" style="width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;">
+                <source src="videos/pinesea-4-path-to-sea.mp4" type="video/mp4" />
+              </video>
+              <div style="padding:10px 12px;"><b style="font-size:13px;">4편 · 강아지 &amp; 숲길·바다</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">세로형 548×688 · 38초</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="hl-card">
+          <strong>서해 일몰 명소</strong>
+          <span>펜션 앞바다와 섬 사이로 매일 펼쳐지는 황금빛 일몰</span>
+        </div>
+        <div class="hl-card">
+          <strong>전 객실 독채펜션</strong>
+          <span>옆 방 소음 없이 우리끼리 편히 쉬는 독립된 독채 구조</span>
+        </div>
+        <div class="hl-card">
+          <strong>전 객실 애견동반</strong>
+          <span>잔디밭·산책로 보유 (사전 상담 필수)</span>
+        </div>
+        <div class="hl-card">
+          <strong>무료 갯벌체험</strong>
+          <span>펜션 앞 갯벌 · 성인 호미·장화 무료 대여</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">한눈에 보는 파인씨펜션</h2>
+        <div class="grid-2">
+          <div class="card" onclick="switchTab('rooms')" style="cursor:pointer;">
+            <img src="vip1-deck.jpg" alt="VIP 1동 바다 전망 데크 실제 사진" />
+            <div class="card-body">
+              <span class="real-badge">실제 사진 · VIP 1동</span>
+              <h3>오션뷰 독채 객실 (VIP 1동 사진 등록)</h3>
+              <p>데크에서 섬과 서해 갯벌이 한눈에 펼쳐지는 실제 VIP 1동 사진 6장을 객실안내에서 크게 보실 수 있습니다.</p>
+              <ul class="meta-list">
+                <li><b>입실 / 퇴실</b><span>15:00 / 11:00</span></li>
+                <li><b>야간 입실</b><span>22:00 이후 사전 문의</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" onclick="switchTab('experience')" style="cursor:pointer;">
+            <img src="bada1-deck.jpg" alt="개별 바베큐 데크 실제 사진" />
+            <div class="card-body">
+              <span class="real-badge">실제 사진 · 바다 1동</span>
+              <h3>개별 바베큐 &amp; 갯벌체험</h3>
+              <p>서해 노을을 보며 즐기는 바베큐와 펜션 바로 앞 갯벌체험을 함께 누려 보세요.</p>
+              <ul class="meta-list">
+                <li><b>숯·그릴</b><span>2~4인 20,000원 / 5~8인 30,000원</span></li>
+                <li><b>야외수영장</b><span>7월 초 ~ 8월 말 하계 운영</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>예약·상담 안내</strong><br />
+        객실별 실시간 빈 방 여부, 성수기/비수기 요금, 애견 동반 가능 여부는 전화(<b>010-5788-1967</b>)로 가장 빠르게 안내해 드립니다.
+      </div>
+    </section>
+
+    <!-- 객실안내 -->
+    <section id="tab-rooms" class="tab-panel">
+      <h2 class="section-title">객실 안내 (독채)</h2>
+      <div class="card" style="margin-bottom:14px;">
+        <img src="vip1-ext.jpg" alt="VIP 1동 외관 실제 사진" style="cursor:pointer;" onclick="openModal('vip1-ext.jpg', 'VIP 1동 외관 · 독립 데크 계단')" />
+        <div class="card-body">
+          <span class="real-badge">실제 사진 6장</span>
+          <h3>VIP 1동 (독채)</h3>
+          <p>우드톤 실내와 개별 바다 전망 데크, 주방·냉장고·전자레인지·밥솥·TV·에어컨을 갖춘 독채 객실입니다. 사진을 누르면 크게 볼 수 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('vip1-ext.jpg', 'VIP 1동 외관 · 독립 출입구')">
+              <img src="vip1-ext.jpg" alt="VIP 1동 외관" />
+              <span>외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip1-deck.jpg', 'VIP 1동 전용 데크 · 바다·섬·갯벌 전망')">
+              <img src="vip1-deck.jpg" alt="VIP 1동 바다 전망 데크" />
+              <span>데크 전망</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip1-window.jpg', 'VIP 1동 창가 테이블 · 오션뷰')">
+              <img src="vip1-window.jpg" alt="VIP 1동 창가 테이블" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip1-kitchen.jpg', 'VIP 1동 거실 및 주방 (냉장고·전자레인지·밥솥·가스레인지)')">
+              <img src="vip1-kitchen.jpg" alt="VIP 1동 거실 및 주방" />
+              <span>거실 · 주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip1-tv.jpg', 'VIP 1동 실내 TV · 벽걸이 선풍기')">
+              <img src="vip1-tv.jpg" alt="VIP 1동 TV 공간" />
+              <span>TV · 실내</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip1-bed.jpg', 'VIP 1동 침실')">
+              <img src="vip1-bed.jpg" alt="VIP 1동 침실" />
+              <span>침실</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 전용 데크 · 주방 · 금연 객실</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="vip2-deck.jpg" alt="VIP 2동 데크 입구 실제 사진" style="cursor:pointer;" onclick="openModal('vip2-deck.jpg', 'VIP 2동 전용 데크 입구 · 파라솔')" />
+        <div class="card-body">
+          <span class="real-badge">실제 사진 7장</span>
+          <h3>VIP 2동 (독채)</h3>
+          <p>소나무 숲과 바다를 함께 누리는 우드톤 독채 객실입니다. 파라솔이 있는 전용 데크와 창가 테이블, 주방·냉장고·TV·에어컨·욕실을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('vip2-ext.jpg', 'VIP 2동 외관 전경')">
+              <img src="vip2-ext.jpg" alt="VIP 2동 외관 전경" />
+              <span>외관 전경</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-deck.jpg', 'VIP 2동 전용 데크 입구 · 파라솔')">
+              <img src="vip2-deck.jpg" alt="VIP 2동 데크 입구" />
+              <span>데크 · 파라솔</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-window.jpg', 'VIP 2동 창가 테이블')">
+              <img src="vip2-window.jpg" alt="VIP 2동 창가 테이블" />
+              <span>창가 테이블</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-kitchen.jpg', 'VIP 2동 주방 (냉장고·가스레인지·싱크대)')">
+              <img src="vip2-kitchen.jpg" alt="VIP 2동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-tv.jpg', 'VIP 2동 거실 · TV · 에어컨 · 선풍기')">
+              <img src="vip2-tv.jpg" alt="VIP 2동 거실 TV" />
+              <span>거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-bed.jpg', 'VIP 2동 침실')">
+              <img src="vip2-bed.jpg" alt="VIP 2동 침실" />
+              <span>침실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip2-bath.jpg', 'VIP 2동 욕실')">
+              <img src="vip2-bath.jpg" alt="VIP 2동 욕실" />
+              <span>욕실</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 전용 데크·파라솔 · 주방 · 욕실 · 금연 객실</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="vip3-deck-view.jpg" alt="VIP 3동 데크 바다 전망 실제 사진" style="cursor:pointer;" onclick="openModal('vip3-deck-view.jpg', 'VIP 3동 전용 데크 · 소나무와 서해 바다 전망')" />
+        <div class="card-body">
+          <span class="real-badge">실제 사진 7장</span>
+          <h3>VIP 3동 (독채)</h3>
+          <p>넓은 전용 데크에서 소나무 너머 푸른 바다를 한눈에 감상할 수 있는 독채 객실입니다. 창가 테이블, 거실·TV, 주방·냉장고·전자레인지·밥솥, 침실, 욕실을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('vip3-deck-view.jpg', 'VIP 3동 데크 · 바다·소나무 전망')">
+              <img src="vip3-deck-view.jpg" alt="VIP 3동 데크 바다 전망" />
+              <span>바다 전망</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-deck.jpg', 'VIP 3동 넓은 전용 데크 · 외관')">
+              <img src="vip3-deck.jpg" alt="VIP 3동 전용 데크 외관" />
+              <span>전용 데크</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-window.jpg', 'VIP 3동 창가 테이블 오션뷰')">
+              <img src="vip3-window.jpg" alt="VIP 3동 창가 오션뷰" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-tv.jpg', 'VIP 3동 거실 · TV · 테이블')">
+              <img src="vip3-tv.jpg" alt="VIP 3동 거실 TV" />
+              <span>거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-kitchen.jpg', 'VIP 3동 주방 (냉장고·전자레인지·밥솥·가스레인지·에어컨)')">
+              <img src="vip3-kitchen.jpg" alt="VIP 3동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-bed.jpg', 'VIP 3동 침실')">
+              <img src="vip3-bed.jpg" alt="VIP 3동 침실" />
+              <span>침실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('vip3-bath.jpg', 'VIP 3동 욕실')">
+              <img src="vip3-bath.jpg" alt="VIP 3동 욕실" />
+              <span>욕실</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 넓은 전용 데크 · 주방 · 욕실 · 금연 객실</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="vip2-ext.jpg" alt="VIP 1동 + VIP 2동 가족단체동 나란히 있는 외관" style="cursor:pointer;" onclick="openModal('vip2-ext.jpg', 'VIP 1동 + VIP 2동 가족·단체동 · 나란히 자리한 독채 2동')" />
+        <div class="card-body">
+          <span class="real-badge">가족 · 단체 추천</span>
+          <h3>VIP 1동 + VIP 2동 (가족·단체동)</h3>
+          <p>바로 옆에 나란히 붙어 있는 VIP 1동과 VIP 2동을 함께 예약해 대가족·두 가족 모임·소규모 워크숍으로 프라이빗하게 쓰기 좋은 구성입니다. 각 동의 상세 내부 사진은 바로 위 <b>VIP 1동 · VIP 2동</b> 카드에서 확인하실 수 있어요.</p>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구성</b><span>독채 2동 묶음 (VIP 1동 + VIP 2동) · 각 동 개별 데크·주방·욕실</span></li>
+            <li><b>추천 대상</b><span>대가족 · 두 가족 동반 · 소규모 단체 모임</span></li>
+            <li><b>요금</b><span>평일(일~목) 150,000원 / 주말(금·토) 250,000원</span></li>
+            <li><b>예약 문의</b><span><a href="tel:010-5788-1967"><b>010-5788-1967</b></a> (전화 상담)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="bada1-deck.jpg" alt="바다 1동 데크 바베큐 바다 전망 실제 사진" style="cursor:pointer;" onclick="openModal('bada1-deck.jpg', '바다 1동 전용 데크 · 바베큐 그릴과 바다·섬 전망')" />
+        <div class="card-body">
+          <span class="real-badge">실제 사진 6장</span>
+          <h3>바다 1동 (독채)</h3>
+          <p>소나무 그늘 아래 자리한 가족형 독채 객실입니다. 넓은 개별 바베큐 데크에서 바다와 섬이 한눈에 펼쳐지며, 4인 창가 테이블·넓은 거실·주방·스탠드 에어컨·침실을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('bada1-ext.jpg', '바다 1동 소나무 숲 외관')">
+              <img src="bada1-ext.jpg" alt="바다 1동 외관" />
+              <span>외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada1-deck.jpg', '바다 1동 전용 데크 · 바베큐 그릴과 바다·섬 전망')">
+              <img src="bada1-deck.jpg" alt="바다 1동 데크 바다 전망" />
+              <span>데크 · 바베큐</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada1-window.jpg', '바다 1동 창가 4인 테이블 오션뷰')">
+              <img src="bada1-window.jpg" alt="바다 1동 창가 4인 테이블" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada1-living.jpg', '바다 1동 거실 · TV · 테이블')">
+              <img src="bada1-living.jpg" alt="바다 1동 거실" />
+              <span>거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada1-kitchen.jpg', '바다 1동 주방 · 스탠드 에어컨 · 냉장고 · 전자레인지 · 밥솥')">
+              <img src="bada1-kitchen.jpg" alt="바다 1동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada1-bed.jpg', '바다 1동 침실')">
+              <img src="bada1-bed.jpg" alt="바다 1동 침실" />
+              <span>침실</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 개별 바베큐 데크 · 거실 · 주방 · 침실 · 금연 객실</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="bada2-sunset-wide.jpg" alt="바다 2동 노을 전경 실제 사진" style="cursor:pointer;" onclick="openModal('bada2-sunset-wide.jpg', '바다 2동 · 소나무와 서해 노을 전경')" />
+        <div class="card-body">
+          <span class="real-badge">단체 추천 · 실제 사진 11장</span>
+          <h3>바다 2동 (대형 단체 독채)</h3>
+          <p>대가족 모임·워크숍에 딱 맞는 넓은 대형 독채입니다. 침실 3개, 욕실 2개, 냉장고 2대, 넓은 거실·소파, 노을이 지는 전용 바베큐 데크(테이블 2개)를 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('bada2-sunset-wide.jpg', '바다 2동 노을 전경 · 소나무')">
+              <img src="bada2-sunset-wide.jpg" alt="바다 2동 노을 전경" />
+              <span>노을 전경</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-ext.jpg', '바다 2동 정면 외관 · 노을')">
+              <img src="bada2-ext.jpg" alt="바다 2동 정면 외관" />
+              <span>정면 외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-deck.jpg', '바다 2동 전용 바베큐 데크 · 테이블 2개 · 노을')">
+              <img src="bada2-deck.jpg" alt="바다 2동 데크 바베큐" />
+              <span>데크 · 바베큐</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-wide.jpg', '바다 2동 거실 · 주방 전체')">
+              <img src="bada2-wide.jpg" alt="바다 2동 거실 주방 전체" />
+              <span>거실 · 주방 전경</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-living.jpg', '바다 2동 거실 · 소파 · TV · 데크 출입문')">
+              <img src="bada2-living.jpg" alt="바다 2동 거실 소파 TV" />
+              <span>거실 · 소파</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-kitchen.jpg', '바다 2동 주방 · 냉장고 2대 · 전자레인지·오븐 · 밥솥 · 식탁 · 스탠드 에어컨')">
+              <img src="bada2-kitchen.jpg" alt="바다 2동 주방" />
+              <span>주방 (냉장고 2)</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-bed1.jpg', '바다 2동 침실 1')">
+              <img src="bada2-bed1.jpg" alt="바다 2동 침실 1" />
+              <span>침실 1</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-bed2.jpg', '바다 2동 침실 2 · 바 테이블 · 스탠드 에어컨')">
+              <img src="bada2-bed2.jpg" alt="바다 2동 침실 2" />
+              <span>침실 2</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-bed3.jpg', '바다 2동 침실 3 · 전신 거울')">
+              <img src="bada2-bed3.jpg" alt="바다 2동 침실 3" />
+              <span>침실 3</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-bath1.jpg', '바다 2동 욕실 1')">
+              <img src="bada2-bath1.jpg" alt="바다 2동 욕실 1" />
+              <span>욕실 1</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada2-bath2.jpg', '바다 2동 욕실 2')">
+              <img src="bada2-bath2.jpg" alt="바다 2동 욕실 2" />
+              <span>욕실 2</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>단체 독채 · 침실 3 · 욕실 2 · 거실 · 주방(냉장고 2) · 대형 바베큐 데크</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="bada3-deck.jpg" alt="바다 3동 데크 바베큐 바다 전망 실제 사진" style="cursor:pointer;" onclick="openModal('bada3-deck.jpg', '바다 3동 전용 데크 · 바베큐 그릴과 바다·갯벌 전망')" />
+        <div class="card-body">
+          <span class="real-badge">2층 복층 · 실제 사진 9장</span>
+          <h3>바다 3동 (2층 복층 독채)</h3>
+          <p>소나무 옆에 자리한 원목 2층 복층 독채입니다. 바다·갯벌이 내려다보이는 전용 바베큐 데크와 1층 거실·주방·침실·욕실, 넓은 원목 천장의 2층 침실·발코니를 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('bada3-ext.jpg', '바다 3동 정면 외관 · 2층 복층 독채')">
+              <img src="bada3-ext.jpg" alt="바다 3동 정면 외관" />
+              <span>정면 외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-deck.jpg', '바다 3동 전용 바베큐 데크 · 파라솔 · 바다·갯벌 전망')">
+              <img src="bada3-deck.jpg" alt="바다 3동 데크 바베큐" />
+              <span>데크 · 바베큐</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-upstairs.jpg', '바다 3동 2층 침실 · TV · 벽걸이 에어컨')">
+              <img src="bada3-upstairs.jpg" alt="바다 3동 2층 침실" />
+              <span>2층 침실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-upstairs-wide.jpg', '바다 3동 2층 원목 복층 전경')">
+              <img src="bada3-upstairs-wide.jpg" alt="바다 3동 2층 전경" />
+              <span>2층 전경</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-living.jpg', '바다 3동 1층 거실 · 에어컨 · 선풍기')">
+              <img src="bada3-living.jpg" alt="바다 3동 1층 거실" />
+              <span>1층 거실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-window.jpg', '바다 3동 창가 4인 테이블')">
+              <img src="bada3-window.jpg" alt="바다 3동 창가 테이블" />
+              <span>창가 테이블</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-kitchen.jpg', '바다 3동 주방 · 냉장고 · 전자레인지 · 인덕션')">
+              <img src="bada3-kitchen.jpg" alt="바다 3동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-bed1.jpg', '바다 3동 1층 원목 침실')">
+              <img src="bada3-bed1.jpg" alt="바다 3동 1층 침실" />
+              <span>1층 침실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada3-bath.jpg', '바다 3동 욕실')">
+              <img src="bada3-bath.jpg" alt="바다 3동 욕실" />
+              <span>욕실</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>2층 복층 독채 · 침실 2(1층·2층) · 거실 · 주방 · 욕실 · 바베큐 데크</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="bada5-view.jpg" alt="바다 5동 데크 파노라마 오션뷰와 야외수영장 실제 사진" style="cursor:pointer;" onclick="openModal('bada5-view.jpg', '바다 5동 데크 전망 · 해변 만과 야외수영장')" />
+        <div class="card-body">
+          <span class="real-badge">오션뷰 · 실제 사진 9장</span>
+          <h3>바다 5동 (독채)</h3>
+          <p>전용 데크와 창가 테이블에서 둥글게 펼쳐진 해변과 야외수영장까지 시원하게 내려다보이는 독채 객실입니다. 침실 2개, 거실·TV, 깔끔한 대리석 타일 욕실(비데)을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('bada5-front.jpg', '바다 5동 정면 외관 · 전용 계단')">
+              <img src="bada5-front.jpg" alt="바다 5동 정면 외관" />
+              <span>정면 외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-view.jpg', '바다 5동 데크 · 바다·수영장 파노라마 전망')">
+              <img src="bada5-view.jpg" alt="바다 5동 데크 바다 전망" />
+              <span>바다·수영장 뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-ext.jpg', '바다 5동 외관 및 해변 전경')">
+              <img src="bada5-ext.jpg" alt="바다 5동 외관" />
+              <span>외관 · 바다</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-deck.jpg', '바다 5동 전용 데크 · 테이블')">
+              <img src="bada5-deck.jpg" alt="바다 5동 전용 데크" />
+              <span>전용 데크</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-window.jpg', '바다 5동 창가 4인 테이블 오션뷰')">
+              <img src="bada5-window.jpg" alt="바다 5동 창가 오션뷰" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-living.jpg', '바다 5동 거실 · TV · 벽걸이 에어컨')">
+              <img src="bada5-living.jpg" alt="바다 5동 거실 TV" />
+              <span>거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-bed1.jpg', '바다 5동 침실 1 · 원목 천장')">
+              <img src="bada5-bed1.jpg" alt="바다 5동 침실 1" />
+              <span>침실 1</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-bed2.jpg', '바다 5동 침실 2 · 선풍기')">
+              <img src="bada5-bed2.jpg" alt="바다 5동 침실 2" />
+              <span>침실 2</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada5-bath.jpg', '바다 5동 욕실 · 비데')">
+              <img src="bada5-bath.jpg" alt="바다 5동 욕실" />
+              <span>욕실 · 비데</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 침실 2 · 거실 · 주방 · 욕실(비데) · 전용 데크</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="bada6-ext.jpg" alt="바다 6동 정면 외관 실제 사진" style="cursor:pointer;" onclick="openModal('bada6-ext.jpg', '바다 6동 정면 외관 · 전용 데크')" />
+        <div class="card-body">
+          <span class="real-badge">오션뷰 · 실제 사진 6장</span>
+          <h3>바다 6동 (독채)</h3>
+          <p>창가 4인 테이블 너머 소나무·야외수영장·바다가 함께 보이는 독채 객실입니다. 거실·TV, 주방(냉장고·전자레인지·밥솥·전기포트·가스레인지), 원목 천장 침실, 욕실(비데)을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('bada6-ext.jpg', '바다 6동 정면 외관 · 전용 데크 계단')">
+              <img src="bada6-ext.jpg" alt="바다 6동 정면 외관" />
+              <span>정면 외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada6-window.jpg', '바다 6동 창가 4인 테이블 · 바다·야외수영장 전망')">
+              <img src="bada6-window.jpg" alt="바다 6동 창가 오션뷰" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada6-living.jpg', '바다 6동 거실 · TV · 선풍기')">
+              <img src="bada6-living.jpg" alt="바다 6동 거실 TV" />
+              <span>거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada6-kitchen.jpg', '바다 6동 주방 · 냉장고 · 전자레인지 · 밥솥 · 전기포트 · 에어컨')">
+              <img src="bada6-kitchen.jpg" alt="바다 6동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada6-bed.jpg', '바다 6동 침실 · 원목 천장')">
+              <img src="bada6-bed.jpg" alt="바다 6동 침실" />
+              <span>침실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('bada6-bath.jpg', '바다 6동 욕실 · 비데')">
+              <img src="bada6-bath.jpg" alt="바다 6동 욕실" />
+              <span>욕실 · 비데</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>독채형 · 거실 · 주방 · 침실 · 욕실(비데) · 전용 데크</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <img src="pungcha-ext.jpg" alt="풍차동 정면 외관 실제 사진" style="cursor:pointer;" onclick="openModal('pungcha-ext.jpg', '풍차동 정면 외관 · 파란 하늘과 잔디밭')" />
+        <div class="card-body">
+          <span class="real-badge">시그니처 2층 복층 · 실제 사진 12장</span>
+          <h3>풍차동 (시그니처 2층 복층 독채)</h3>
+          <p>파인씨펜션을 대표하는 풍차 모양의 원목 2층 복층 독채입니다. 바다·소나무가 보이는 전용 바베큐 데크, 침실 3개(1층 2개·2층 온돌방), 2층 복층 거실·TV, 욕실 2개(비데 포함), 주방(냉장고·밥솥·전기포트·전자레인지)을 갖추고 있어요.</p>
+          <div class="photo-grid">
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-ext.jpg', '풍차동 정면 외관 · 잔디밭과 풍차 날개')">
+              <img src="pungcha-ext.jpg" alt="풍차동 정면 외관" />
+              <span>정면 외관</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-view.jpg', '풍차동 데크 계단 · 바다·소나무 전망')">
+              <img src="pungcha-view.jpg" alt="풍차동 바다 전망" />
+              <span>바다 전망</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-deck-bbq.jpg', '풍차동 전용 바베큐 데크 · 테이블')">
+              <img src="pungcha-deck-bbq.jpg" alt="풍차동 데크 바베큐" />
+              <span>데크 · 바베큐</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-window.jpg', '풍차동 창가 4인 테이블 오션뷰')">
+              <img src="pungcha-window.jpg" alt="풍차동 창가 오션뷰" />
+              <span>창가 오션뷰</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-kitchen.jpg', '풍차동 주방 · 냉장고 · 밥솥 · 전기포트 · 전자레인지 · 에어컨')">
+              <img src="pungcha-kitchen.jpg" alt="풍차동 주방" />
+              <span>주방</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-stairs.jpg', '풍차동 원목 복층 계단 · 1층 전경')">
+              <img src="pungcha-stairs.jpg" alt="풍차동 복층 계단" />
+              <span>복층 계단</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-upstairs-tv.jpg', '풍차동 2층 복층 거실 · TV')">
+              <img src="pungcha-upstairs-tv.jpg" alt="풍차동 2층 거실 TV" />
+              <span>2층 거실 · TV</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-upstairs-room.jpg', '풍차동 2층 온돌 침실')">
+              <img src="pungcha-upstairs-room.jpg" alt="풍차동 2층 침실" />
+              <span>2층 침실</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-bed1.jpg', '풍차동 1층 원목 침실 1')">
+              <img src="pungcha-bed1.jpg" alt="풍차동 1층 침실 1" />
+              <span>1층 침실 1</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-bed2.jpg', '풍차동 1층 원목 침실 2 · 에어컨 · 전신 거울')">
+              <img src="pungcha-bed2.jpg" alt="풍차동 1층 침실 2" />
+              <span>1층 침실 2</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-bath2.jpg', '풍차동 욕실 · 원목 인테리어 · 비데')">
+              <img src="pungcha-bath2.jpg" alt="풍차동 욕실 비데" />
+              <span>욕실 (비데)</span>
+            </button>
+            <button type="button" class="photo-tile" onclick="openModal('pungcha-bath1.jpg', '풍차동 욕실 (테라코타 타일)')">
+              <img src="pungcha-bath1.jpg" alt="풍차동 욕실 1" />
+              <span>욕실 2</span>
+            </button>
+          </div>
+          <ul class="meta-list" style="margin-top:12px;">
+            <li><b>구조</b><span>2층 복층 독채 · 침실 3 · 2층 거실 · 주방 · 욕실 2(비데 포함) · 바베큐 데크</span></li>
+            <li><b>이용 안내</b><span>입실 15:00 / 퇴실 11:00</span></li>
+            <li><b>요금</b><span>날짜·인원별 전화 문의</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>객실 요금표 (1박 기준)</h3>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">예약하기 탭에서 날짜·인원을 고르면 일~목 · 금 · 토 · 성수기 요금과 인원 추가요금(전 객실 초과 1인당 10,000원/박)이 자동 계산됩니다.</div>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>객실 (평형 · 기준/최대)</th>
+                <th>일~목</th>
+                <th>금</th>
+                <th>토</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>풍차동 (35평 · 8/12명)</td><td>200,000</td><td>300,000</td><td>350,000</td></tr>
+              <tr><td>VIP 1동 (15평 · 2/4명)</td><td>80,000</td><td>100,000</td><td>140,000</td></tr>
+              <tr><td>VIP 2동 (15평 · 2/4명)</td><td>80,000</td><td>100,000</td><td>140,000</td></tr>
+              <tr><td>VIP 3동 (15평 · 2/4명)</td><td>80,000</td><td>100,000</td><td>140,000</td></tr>
+              <tr><td>VIP 1+2동 (가족동 · 4명)</td><td>150,000</td><td>250,000</td><td>250,000</td></tr>
+              <tr><td>바다 1동 (17평 · 4/6명)</td><td>120,000</td><td>150,000</td><td>180,000</td></tr>
+              <tr><td>바다 2동 (50평 · 10/15명)</td><td>300,000</td><td>400,000</td><td>450,000</td></tr>
+              <tr><td>바다 3동 (26평 · 6/8명)</td><td>150,000</td><td>220,000</td><td>260,000</td></tr>
+              <tr><td>바다 5동 (26평 · 6/8명)</td><td>150,000</td><td>220,000</td><td>260,000</td></tr>
+              <tr><td>바다 6동 (17평 · 4/6명)</td><td>120,000</td><td>150,000</td><td>180,000</td></tr>
+              <tr class="peak-head"><td colspan="4">성수기 요금 (7월 20일 ~ 8월 15일)</td></tr>
+              <tr><td>풍차동 (35평 · 8/12명)</td><td>300,000</td><td>350,000</td><td>400,000</td></tr>
+              <tr><td>VIP 1·2·3동 (15평 · 2/4명)</td><td>100,000</td><td>140,000</td><td>160,000</td></tr>
+              <tr><td>VIP 1+2동 (가족동 · 4명)</td><td colspan="3" style="text-align:center;color:var(--muted);">별도 전화 문의</td></tr>
+              <tr><td>바다 1동 (17평 · 4/6명)</td><td>150,000</td><td>180,000</td><td>200,000</td></tr>
+              <tr><td>바다 2동 (50평 · 10/15명)</td><td>400,000</td><td>450,000</td><td>500,000</td></tr>
+              <tr><td>바다 3동 (26평 · 6/8명)</td><td>220,000</td><td>260,000</td><td>300,000</td></tr>
+              <tr><td>바다 5동 (26평 · 6/8명)</td><td>220,000</td><td>260,000</td><td>300,000</td></tr>
+              <tr><td>바다 6동 (17평 · 4/6명)</td><td>150,000</td><td>180,000</td><td>200,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>공통 입실·퇴실 및 추가 안내</h3>
+        <div class="info-row"><b>체크인 / 체크아웃</b><span>15:00 / 11:00</span></div>
+        <div class="info-row"><b>조기 입실</b><span>시간당 10,000원 추가요금 발생 (사전 확인)</span></div>
+        <div class="info-row"><b>인원 추가</b><span>사전에 결제되지 않은 인원추가 요금은 현장결제 필수</span></div>
+        <div class="info-row"><b>22시 이후 입실</b><span>반드시 사전 전화 문의</span></div>
+        <div class="info-row"><b>편의시설</b><span>무료 Wi-Fi · 전용 무료 주차장 · 주방</span></div>
+        <div class="info-row"><b>예약 직통</b><span><a href="tel:010-5788-1967"><b>010-5788-1967</b></a></span></div>
+      </div>
+      <p class="sample-note">※ 비수기 9개 객실 합계: 주중 128만 · 금 174만 · 토 210만 / 성수기(7/20~8/15): 주중 174만 · 금 210만 · 토 238만 (VIP 1+2동 제외)</p>
+    </section>
+
+    <!-- 예약하기 -->
+    <section id="tab-booking" class="tab-panel">
+      <h2 class="section-title">실시간 빈 방 확인 · 무통장 예약</h2>
+      <div class="warn-box" style="margin-top:0;margin-bottom:14px;">
+        <strong>예약 공지</strong><br />
+        • 3시 입실 · 조기 입실 시 추가요금 시간당 <b>10,000원</b> 발생<br />
+        • 사전에 결제되지 않은 <b>인원 추가 요금은 현장결제 필수</b>
+      </div>
+      <div class="info-card">
+        <h3>1. 날짜 선택 및 빈 방 조회</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bkCheckin">입실일 (15:00 이후)</label>
+            <input type="date" id="bkCheckin" onchange="checkAvailability()" />
+          </div>
+          <div class="field">
+            <label for="bkCheckout">퇴실일 (11:00 이전)</label>
+            <input type="date" id="bkCheckout" onchange="checkAvailability()" />
+          </div>
+        </div>
+        <div id="bkAvailStatus" style="font-size:13px;color:var(--muted);">날짜를 고르시면 객실별 예약 가능 여부가 바로 표시됩니다.</div>
+        <div id="roomPickGrid" class="room-pick-grid"></div>
+      </div>
+
+      <div class="info-card">
+        <h3>2. 예약자 정보 &amp; 옵션 입력</h3>
+        <div id="bkSelectedLabel" class="notice-box" style="margin-top:0;margin-bottom:12px;">객실을 위에서 먼저 선택해 주세요.</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bkName">예약자 성함</label>
+            <input type="text" id="bkName" placeholder="예: 홍길동" />
+          </div>
+          <div class="field">
+            <label for="bkPhone">연락처</label>
+            <input type="tel" id="bkPhone" placeholder="예: 010-1234-5678" />
+          </div>
+          <div class="field">
+            <label for="bkGuests">인원 수</label>
+            <input type="number" id="bkGuests" min="1" max="30" value="2" oninput="updateEstimate()" />
+          </div>
+          <div class="field">
+            <label for="bkPets">반려견 수 (소형 ~6kg 1만 / 중형 6~15kg 2만 현장결제)</label>
+            <input type="number" id="bkPets" min="0" max="10" value="0" oninput="updateEstimate()" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="bkBbq">개별 바베큐 숯·그릴 옵션 (현장결제)</label>
+          <select id="bkBbq" onchange="updateEstimate()">
+            <option value="none">신청 안 함</option>
+            <option value="small">2~4인 숯·그릴 (+20,000원)</option>
+            <option value="large">5~8인 숯·그릴 (+30,000원)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bkMemo">요청사항 / 비고 (반려견 동반 시 견종·체중 필수 기입)</label>
+          <textarea id="bkMemo" rows="2" placeholder="예: 22시 이전 도착 예정 / 소형견 말티즈 4kg 1마리 동반"></textarea>
+        </div>
+        <div id="bkEstimateBox" class="summary-box">선택한 객실과 옵션 금액이 여기에 자동 계산됩니다.</div>
+        <div id="bkBankBox" style="font-size:13px;color:#364552;margin-bottom:12px;"></div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="submitBooking()">무통장 예약 신청하기</button>
+        <div id="bkResultMsg" class="msg-line"></div>
+        <div id="bkReceipt"></div>
+      </div>
+
+      <div class="info-card">
+        <h3>내 예약 조회</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="lkCode">예약번호</label>
+            <input type="text" id="lkCode" placeholder="예: PS-1225-1234" />
+          </div>
+          <div class="field">
+            <label for="lkLast4">연락처 뒷 4자리</label>
+            <input type="text" id="lkLast4" maxlength="4" placeholder="예: 5678" />
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%;border:1px solid var(--line);" onclick="lookupBooking()">예약 확인하기</button>
+        <div id="lkResult" style="margin-top:10px;font-size:14px;"></div>
+      </div>
+    </section>
+
+    <!-- 체험·시설 -->
+    <section id="tab-experience" class="tab-panel">
+      <h2 class="section-title">체험 &amp; 부대시설</h2>
+      <div class="info-card" style="margin-top:0;margin-bottom:14px;">
+        <h3>시설 / 서비스</h3>
+        <div class="facility-chips">
+          <span class="f-chip">반려동물 동반 가능</span>
+          <span class="f-chip">야외수영장</span>
+          <span class="f-chip">패밀리</span>
+          <span class="f-chip">독채펜션</span>
+          <span class="f-chip">금연객실</span>
+          <span class="f-chip">주방</span>
+          <span class="f-chip">와이파이</span>
+          <span class="f-chip">바베큐</span>
+          <span class="f-chip">개별바베큐</span>
+          <span class="f-chip">주차가능</span>
+        </div>
+        <div class="info-row" style="margin-top:10px;padding-bottom:0;">
+          <b>서비스 언어</b>
+          <span>한국어</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <img src="mudflat.jpg" alt="서산 갯벌체험 실제 사진" style="cursor:pointer;" onclick="openModal('mudflat.jpg', '펜션 바로 앞 서해 갯벌체험 (노을 무렵)')" />
+          <div class="card-body">
+            <span class="real-badge">실제 사진</span>
+            <h3>펜션 앞 갯벌체험</h3>
+            <p>체험 장소는 <b>안내실 앞이나 펜션 정면 쪽</b>으로 내려가시면 됩니다. 저조시간 전후 1시간 30분씩 총 3시간가량이 최적의 갯벌체험 시간입니다.</p>
+            <ul class="meta-list">
+              <li><b>물때 확인</b><span>바다타임 홈페이지에서 <b>구도항 물때표</b> 참조</span></li>
+              <li><b>무료 대여</b><span>성인용 호미·장화 (안내실 앞 수돗가 구비)</span></li>
+              <li><b>유의사항</b><span>체험 인원이 많을 시 도구 부족 가능 (보유 시 지참 권장)</span></li>
+              <li><b>개별 준비</b><span>어린이용 장화(사이즈 다양) · 담는 통 · 장갑</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <img src="bada1-deck.jpg" alt="개별 바베큐 실제 사진" />
+          <div class="card-body">
+            <span class="real-badge">실제 사진</span>
+            <h3>숙소 바베큐 이용 안내 (숯+그릴)</h3>
+            <p>이용 전 <b>40분~1시간 전</b>에 알려 주시면, <b>각 동별(호실별) 데크</b> 바베큐 그릴에 <b>철망과 숯불을 피워 드리오니 별도로 준비해 오지 않으셔도 됩니다.</b> (현장결제)</p>
+            <ul class="meta-list">
+              <li><b>2~4인</b><span>20,000원 (현장결제)</span></li>
+              <li><b>5~8인</b><span>30,000원 (현장결제)</span></li>
+              <li><b>9인 이상</b><span>별도 요금 / 펜션 문의</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <img src="pool-open.jpg" alt="야외수영장 개장 실제 사진" style="cursor:pointer;" onclick="openModal('pool-open.jpg', '하계 야외수영장 개장 모습 · 소나무와 갯벌 전망')" />
+          <div class="card-body">
+            <span class="real-badge">실제 사진 · 개장 모습</span>
+            <h3>야외수영장 (하계 운영)</h3>
+            <p>여름철 아이들과 함께 즐길 수 있는 야외수영장을 운영합니다.</p>
+            <ul class="meta-list">
+              <li><b>운영 기간</b><span>7월 초순 ~ 8월 말</span></li>
+              <li><b>유의사항</b><span>날씨·현장 상황에 따라 이용 불가할 수 있음</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <img src="pet.jpg" alt="잔디밭과 산책로 예시" />
+          <div class="card-body">
+            <h3>기타 안내 사항</h3>
+            <p>가족 모두가 안전하고 쾌적하게 머물 수 있도록 기본 시설을 갖추고 있습니다.</p>
+            <ul class="meta-list">
+              <li><b>주차장</b><span>무료</span></li>
+              <li><b>안전설비</b><span>소화기 · 연기감지기 구비</span></li>
+              <li><b>입실 · 금연</b><span>아동 입실 허용 · 전 객실 금연</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 애견동반 -->
+    <section id="tab-pet" class="tab-panel">
+      <h2 class="section-title">반려견 동반 안내</h2>
+      <div class="card">
+        <img src="pet.jpg" alt="반려견 동반 예시" />
+        <div class="card-body">
+          <h3>전 객실 반려견과 함께 오실 수 있어요</h3>
+          <p>소중한 반려견과 바다 산책을 함께할 수 있도록 잔디밭과 산책 공간을 열어 두고 있습니다. 안전한 숙박을 위해 <b>예약 전 사전 문의 및 상담이 필수</b>입니다.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>반려견 동반 규정 &amp; 요금</h3>
+        <div class="info-row"><b>동반 가능 객실</b><span>전 객실 애견 동반 가능 (사전 문의·상담 필수)</span></div>
+        <div class="info-row"><b>소형견 (~6kg 미만)</b><span>1마리부터 <b>10,000원</b> 추가 (현장결제)</span></div>
+        <div class="info-row"><b>중형견 (6kg~15kg 미만)</b><span>1마리부터 <b>20,000원</b> 추가 (현장결제 · 사회화 필수, 전화 문의)</span></div>
+        <div class="info-row"><b>예약 시 필수 기입</b><span>비고란(요청사항)에 <b>견종 및 체중</b> 꼭 기입</span></div>
+        <div class="info-row"><b>제공 공간</b><span>반려견이 산책할 수 있는 장소만 제공합니다</span></div>
+        <div class="info-row"><b>사전 상담</b><span><a href="tel:010-5788-1967"><b>010-5788-1967</b></a></span></div>
+      </div>
+      <div class="warn-box">
+        <strong>출입 · 입실 제한 안내 (필독)</strong><br />
+        • 털 빠짐이 심한 <b>삼중모, 사중모 견종</b>은 출입이 제한됩니다.<br />
+        • 입질 또는 공격성이 있는 반려견은 예약이 제한됩니다.<br />
+        • <b>맹견 지정견 · 투견 입실 불가</b>: 도고, 케인(카네)코르소, 도사견, 아메리칸 핏불테리어, 로트와일러, 아메리칸 스태퍼드셔 테리어, 스태퍼드셔 불테리어 등<br />
+        • <b>제한 견종은 예약하고 오셔도 입실이 불가능</b>합니다.
+      </div>
+    </section>
+
+    <!-- 오시는길 -->
+    <section id="tab-location" class="tab-panel">
+      <h2 class="section-title">오시는 길 &amp; 문의</h2>
+      <div class="info-card">
+        <h3>위치 및 연락처</h3>
+        <div class="info-row"><b>도로명 주소</b><span>충남 서산시 팔봉면 호리영살길 122</span></div>
+        <div class="info-row"><b>지번 주소</b><span>충남 서산시 팔봉면 호리 271-11</span></div>
+        <div class="info-row"><b>대표 전화</b><span><a href="tel:010-5788-1967"><b>010-5788-1967</b></a></span></div>
+        <div class="info-row"><b>픽업</b><span>픽업 불가 (자차 방문 권장)</span></div>
+      </div>
+      <div class="hero-actions" style="margin-top:14px;">
+        <a class="btn-primary" style="flex:1;" href="https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%84%9C%EC%82%B0%EC%8B%9C%20%ED%8C%94%EB%B4%89%EB%A9%B4%20%ED%98%B8%EB%A6%AC%EC%98%81%EC%82%B4%EA%B8%B8%20122" target="_blank" rel="noopener">네이버 지도 열기</a>
+        <a class="btn-secondary" style="flex:1;border:1px solid var(--line);" href="https://map.kakao.com/?q=%EC%B6%A9%EB%82%A8%20%EC%84%9C%EC%82%B0%EC%8B%9C%20%ED%8C%94%EB%B4%89%EB%A9%B4%20%ED%98%B8%EB%A6%AC%EC%98%81%EC%82%B4%EA%B8%B8%20122" target="_blank" rel="noopener">카카오맵 열기</a>
+      </div>
+      <div class="info-card" style="margin-top:16px;">
+        <h3>서산 주변 가볼만한 곳</h3>
+        <div class="info-row"><b>가로림만·호리 갯벌</b><span>펜션 바로 앞 해안 산책 &amp; 체험</span></div>
+        <div class="info-row"><b>팔봉산</b><span>서산 대표 명산 트레킹</span></div>
+        <div class="info-row"><b>삼길포항</b><span>신선한 회·수산시장 드라이브</span></div>
+        <div class="info-row"><b>서산 해미읍성</b><span>조선시대 읍성 산책·역사 나들이</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <b>서산 파인씨펜션</b><br />
+    주소: 충청남도 서산시 팔봉면 호리영살길 122 (호리 271-11)<br />
+    예약·문의: 010-5788-1967 · 입실 15:00 / 퇴실 11:00<br />
+    <div style="margin:8px 0 6px;font-size:12px;color:var(--ocean);line-height:1.7;">
+      #파인씨펜션 #서산파인씨펜션 #팔봉파인씨펜션 #서산일몰명소 #서해갯벌체험 #서산여행 #서산단체펜션 #서산펜션 #서산독채펜션 #태안독채 #태안단체펜션 #태안애견펜션 #태안독채펜션
+    </div>
+    ※ 실제 객실·노을·바베큐·수영장·갯벌 사진과 공식 요금표가 반영되어 있습니다. 오픈 전 관리자에서 입금 계좌와 비밀번호만 변경해 주세요.<br />
+    <button type="button" class="admin-link" onclick="openAdminModal()">관리자(Admin)</button>
+  </footer>
+
+  <div id="adminModal" class="modal-backdrop" onclick="closeAdminModal()">
+    <div class="modal-box admin-panel" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--navy);">관리자 · 예약 및 요금 관리</h3>
+        <button type="button" class="mini-btn" style="margin:0;background:#eef2f5;color:#1d2730;" onclick="closeAdminModal()">닫기</button>
+      </div>
+      <div id="adminLoginArea">
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">초기 비밀번호는 <b>1234</b>입니다. 로그인 후 꼭 변경해 주세요.</p>
+        <div class="field">
+          <label for="adminPwInput">관리자 비밀번호</label>
+          <input type="password" id="adminPwInput" placeholder="비밀번호 입력" />
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="adminLogin()">로그인</button>
+        <div id="adminLoginMsg" class="msg-line msg-err"></div>
+      </div>
+      <div id="adminContentArea" style="display:none;">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="border:1px solid var(--line);padding:8px 14px;min-height:38px;" onclick="showAdminSub('bookings')">예약 내역</button>
+          <button type="button" class="btn-secondary" style="border:1px solid var(--line);padding:8px 14px;min-height:38px;" onclick="showAdminSub('settings')">계좌·요금·비밀번호</button>
+          <button type="button" class="mini-btn" style="margin:0;background:#eef2f5;color:#1d2730;" onclick="adminRefresh()">새로고침</button>
+        </div>
+        <div id="adminSubBookings"></div>
+        <div id="adminSubSettings" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoModal" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="확대 사진" />
+      <div id="modalCap" class="modal-caption"></div>
+      <button type="button" class="modal-close" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    var appData = window.initialData || { rooms: [], bank: {}, notice: '', booked: [] };
+    var availRooms = [];
+    var selectedRoomId = null;
+    var currentNights = 1;
+    var adminPw = '';
+
+    function fmtWon(n) {
+      return Number(n || 0).toLocaleString('ko-KR') + '원';
+    }
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(function (el) {
+        el.classList.toggle('active', el.id === 'tab-' + id);
+      });
+      document.querySelectorAll('.nav button').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.tab === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'booking' && availRooms.length === 0) {
+        checkAvailability();
+      }
+    }
+    function openModal(src, caption) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalCap').textContent = caption || '';
+      document.getElementById('photoModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('photoModal').classList.remove('open');
+    }
+    function initBookingDates() {
+      var today = new Date();
+      var tomorrow = new Date(today.getTime() + 86400000);
+      var iso = function (d) {
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+      };
+      var ci = document.getElementById('bkCheckin');
+      var co = document.getElementById('bkCheckout');
+      if (ci && !ci.value) ci.value = iso(today);
+      if (co && !co.value) co.value = iso(tomorrow);
+      renderBankBox();
+    }
+    function renderBankBox() {
+      var b = appData.bank || {};
+      var box = document.getElementById('bkBankBox');
+      if (!box) return;
+      box.innerHTML = '<b>입금 계좌 안내</b> · ' + (b.name || '') + ' ' + (b.account || '') + ' (예금주: ' + (b.holder || '') + ')' +
+        (appData.notice ? '<br /><span>' + appData.notice + '</span>' : '');
+    }
+    function checkAvailability() {
+      var ci = document.getElementById('bkCheckin').value;
+      var co = document.getElementById('bkCheckout').value;
+      var status = document.getElementById('bkAvailStatus');
+      var grid = document.getElementById('roomPickGrid');
+      if (!ci || !co) return;
+      status.textContent = '빈 방 조회 중...';
+      fetch('api/availability?checkin=' + encodeURIComponent(ci) + '&checkout=' + encodeURIComponent(co))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) {
+            status.textContent = res.error || '조회 실패';
+            grid.innerHTML = '';
+            return;
+          }
+          availRooms = res.rooms || [];
+          currentNights = res.nights || 1;
+          status.textContent = currentNights + '박 기준 예약 가능 여부입니다. (VIP 1·2동과 VIP 1+2동은 자동 중복 차단됩니다)';
+          grid.innerHTML = '';
+          availRooms.forEach(function (room) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'room-pick' + (selectedRoomId === room.id && room.available ? ' selected' : '');
+            btn.disabled = !room.available;
+            var priceText = room.room_total > 0 ? fmtWon(room.room_total) : '요금 전화·접수 후 안내';
+            btn.innerHTML =
+              '<div><b style="color:var(--navy);font-size:15px;">' + room.name + '</b>' +
+              '<div style="font-size:12px;color:var(--muted);">' + room.tag + '</div>' +
+              '<div style="font-size:12px;color:#1d5d7a;font-weight:600;margin-top:2px;">' + priceText + '</div></div>' +
+              '<span class="' + (room.available ? 'badge-ok' : 'badge-full') + '">' + (room.available ? '가능' : '마감') + '</span>';
+            btn.onclick = function () {
+              selectedRoomId = room.id;
+              renderSelectedRoom();
+              checkAvailabilityRenderOnly();
+            };
+            grid.appendChild(btn);
+          });
+          if (selectedRoomId) {
+            var found = availRooms.find(function (x) { return x.id === selectedRoomId && x.available; });
+            if (!found) selectedRoomId = null;
+          }
+          renderSelectedRoom();
+        })
+        .catch(function () {
+          status.textContent = '예약 서버 연결에 실패했습니다. 전화(010-5788-1967)로 문의해 주세요.';
+        });
+    }
+    function checkAvailabilityRenderOnly() {
+      var grid = document.getElementById('roomPickGrid');
+      Array.from(grid.children).forEach(function (el, idx) {
+        if (availRooms[idx]) {
+          el.classList.toggle('selected', availRooms[idx].id === selectedRoomId && availRooms[idx].available);
+        }
+      });
+    }
+    function renderSelectedRoom() {
+      var lbl = document.getElementById('bkSelectedLabel');
+      var room = availRooms.find(function (x) { return x.id === selectedRoomId; });
+      if (!room) {
+        lbl.innerHTML = '객실을 위에서 먼저 선택해 주세요.';
+      } else {
+        lbl.innerHTML = '선택 객실: <b>' + room.name + '</b> (' + currentNights + '박 · ' + room.tag + ')';
+      }
+      updateEstimate();
+    }
+    function updateEstimate() {
+      var box = document.getElementById('bkEstimateBox');
+      var room = availRooms.find(function (x) { return x.id === selectedRoomId; });
+      var guests = parseInt(document.getElementById('bkGuests').value || '2', 10) || 2;
+      var pets = parseInt(document.getElementById('bkPets').value || '0', 10) || 0;
+      var bbq = document.getElementById('bkBbq').value;
+      var bbqFee = bbq === 'small' ? 20000 : (bbq === 'large' ? 30000 : 0);
+      var petFee = pets * 10000;
+      var extraGuestFee = 0;
+      var extraGuestCount = 0;
+      if (room && room.base_guests > 0 && room.extra_guest_fee > 0 && guests > room.base_guests) {
+        extraGuestCount = guests - room.base_guests;
+        extraGuestFee = extraGuestCount * room.extra_guest_fee * currentNights;
+      }
+      var extra = bbqFee + petFee + extraGuestFee;
+      if (!room) {
+        box.innerHTML = '선택 옵션 예상(현장결제): <b>' + fmtWon(extra) + '</b> (숯·그릴 ' + fmtWon(bbqFee) + ' + 반려견 ' + fmtWon(petFee) + ')';
+        return;
+      }
+      var extraLine = '숯·그릴 ' + fmtWon(bbqFee) + ' + 반려견 ' + fmtWon(petFee);
+      if (extraGuestCount > 0) {
+        extraLine += ' + 인원추가(' + extraGuestCount + '명×' + currentNights + '박) ' + fmtWon(extraGuestFee);
+      }
+      if (room.room_total > 0) {
+        box.innerHTML = '객실 요금(' + currentNights + '박): <b>' + fmtWon(room.room_total) + '</b> · 추가요금: <b>' + fmtWon(extra) + '</b><div style="font-size:12px;color:var(--muted);margin-top:2px;">(' + extraLine + ')</div>총 예상 금액: <b style="color:var(--navy);">' + fmtWon(room.room_total + extra) + '</b>';
+      } else {
+        box.innerHTML = '객실 요금: <b>예약 접수 후 안내</b> · 추가요금: <b>' + fmtWon(extra) + '</b> (' + extraLine + ')';
+      }
+    }
+    function submitBooking() {
+      var msg = document.getElementById('bkResultMsg');
+      var receipt = document.getElementById('bkReceipt');
+      msg.className = 'msg-line';
+      receipt.innerHTML = '';
+      if (!selectedRoomId) {
+        msg.className = 'msg-line msg-err';
+        msg.textContent = '위에서 예약할 객실을 먼저 선택해 주세요.';
+        return;
+      }
+      var payload = {
+        room_id: selectedRoomId,
+        checkin: document.getElementById('bkCheckin').value,
+        checkout: document.getElementById('bkCheckout').value,
+        guest_name: document.getElementById('bkName').value.trim(),
+        guest_phone: document.getElementById('bkPhone').value.trim(),
+        guests: parseInt(document.getElementById('bkGuests').value || '2', 10),
+        pets: parseInt(document.getElementById('bkPets').value || '0', 10),
+        bbq_type: document.getElementById('bkBbq').value,
+        memo: document.getElementById('bkMemo').value.trim()
+      };
+      msg.textContent = '예약 접수 중...';
+      fetch('api/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) {
+            msg.className = 'msg-line msg-err';
+            msg.textContent = res.error || '예약 접수에 실패했습니다.';
+            return;
+          }
+          var b = res.booking;
+          var bank = res.bank || {};
+          msg.className = 'msg-line msg-ok';
+          msg.textContent = '예약 접수가 완료되었습니다! (입금대기)';
+          var ownerSms = '[서산 파인씨펜션 예약 신청]\n예약번호: ' + b.code + '\n객실: ' + b.room_name + '\n일정: ' + b.checkin + ' ~ ' + b.checkout + ' (' + b.nights + '박)\n예약자: ' + b.guest_name + ' / ' + b.guests + '명 / 반려견 ' + b.pets + '마리';
+          receipt.innerHTML =
+            '<div class="notice-box" style="margin-top:10px;">' +
+            '<b>예약번호: ' + b.code + '</b><br />' +
+            '객실: ' + b.room_name + ' · ' + b.checkin + ' ~ ' + b.checkout + ' (' + b.nights + '박)<br />' +
+            '예약자: ' + b.guest_name + ' / 인원 ' + b.guests + '명 / 반려견 ' + b.pets + '마리<br />' +
+            '현장 추가옵션: ' + fmtWon(b.extra_fee) + (b.room_total > 0 ? ' · 객실 ' + fmtWon(b.room_total) : '') + '<br />' +
+            '<b>입금 계좌</b>: ' + (bank.name || '') + ' ' + (bank.account || '') + ' (' + (bank.holder || '') + ')' +
+            '<div style="font-size:12px;color:#364552;margin-top:10px;font-weight:700;">문자 발송용 문구 (길게 눌러 복사 → 010-5788-1967)</div>' +
+            '<textarea readonly rows="4" style="width:100%;margin-top:4px;padding:8px;border:1px solid #c8d6df;border-radius:8px;font-size:12px;background:#fff;color:#1d2730;">' + ownerSms + '</textarea>' +
+            '</div>';
+          checkAvailability();
+        })
+        .catch(function () {
+          msg.className = 'msg-line msg-err';
+          msg.textContent = '오류가 발생했습니다. 전화(010-5788-1967)로 문의해 주세요.';
+        });
+    }
+    function lookupBooking() {
+      var code = document.getElementById('lkCode').value.trim();
+      var last4 = document.getElementById('lkLast4').value.trim();
+      var out = document.getElementById('lkResult');
+      out.textContent = '조회 중...';
+      fetch('api/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, last4: last4 })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) {
+            out.innerHTML = '<span style="color:#b52b2b;">' + (res.error || '조회 실패') + '</span>';
+            return;
+          }
+          var b = res.booking;
+          out.innerHTML =
+            '<div class="summary-box" style="margin:0;">' +
+            '<b>' + b.code + '</b> · <b>' + b.status + '</b><br />' +
+            b.room_name + ' · ' + b.checkin + ' ~ ' + b.checkout + ' (' + b.nights + '박)<br />' +
+            '예약자: ' + b.guest_name + ' / 인원 ' + b.guests + '명 / 반려견 ' + b.pets + '마리<br />' +
+            '현장 추가옵션: ' + fmtWon(b.extra_fee) + (b.memo ? '<br />메모: ' + b.memo : '') +
+            '</div>';
+        });
+    }
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.add('open');
+    }
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+    }
+    function adminLogin() {
+      adminPw = document.getElementById('adminPwInput').value;
+      document.getElementById('adminLoginMsg').textContent = '';
+      adminRefresh(true);
+    }
+    function adminRefresh(isLogin) {
+      fetch('api/admin/list', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: adminPw })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) {
+            if (isLogin) document.getElementById('adminLoginMsg').textContent = res.error || '비밀번호 오류';
+            return;
+          }
+          document.getElementById('adminLoginArea').style.display = 'none';
+          document.getElementById('adminContentArea').style.display = 'block';
+          renderAdminBookings(res.bookings || []);
+          renderAdminSettings(res.settings || {}, res.rooms || []);
+        });
+    }
+    function showAdminSub(which) {
+      document.getElementById('adminSubBookings').style.display = which === 'bookings' ? 'block' : 'none';
+      document.getElementById('adminSubSettings').style.display = which === 'settings' ? 'block' : 'none';
+    }
+    function renderAdminBookings(list) {
+      var el = document.getElementById('adminSubBookings');
+      if (!list.length) {
+        el.innerHTML = '<p style="font-size:13px;color:var(--muted);">접수된 예약이 아직 없습니다.</p>';
+        return;
+      }
+      el.innerHTML = list.map(function (b) {
+        var cls = b.status === '예약확정' ? 'st-ok' : (b.status === '취소' ? 'st-cancel' : 'st-wait');
+        var guestSms = '[서산 파인씨펜션] ' + b.guest_name + '님 예약이 ' + b.status + ' 되었습니다.\n예약번호: ' + b.code + '\n객실: ' + b.room_name + ' (' + b.checkin + '~' + b.checkout + ')\n입실 15:00 / 퇴실 11:00\n주소: 충남 서산시 팔봉면 호리영살길 122';
+        return '<div class="admin-booking">' +
+          '<div><b>' + b.code + '</b> <span class="status-chip ' + cls + '">' + b.status + '</span></div>' +
+          '<div>' + b.room_name + ' · ' + b.checkin + ' ~ ' + b.checkout + ' (' + b.nights + '박)</div>' +
+          '<div>예약자: ' + b.guest_name + ' (' + b.guest_phone + ') · ' + b.guests + '명 / 반려견 ' + b.pets + '마리</div>' +
+          (b.memo ? '<div style="color:var(--muted);">메모: ' + b.memo + '</div>' : '') +
+          '<div>' +
+            '<button type="button" class="mini-btn ok" onclick="setBookingStatus(\'' + b.code + '\', \'예약확정\')">예약확정</button>' +
+            '<button type="button" class="mini-btn wait" onclick="setBookingStatus(\'' + b.code + '\', \'입금대기\')">입금대기</button>' +
+            '<button type="button" class="mini-btn cancel" onclick="setBookingStatus(\'' + b.code + '\', \'취소\')">취소</button>' +
+          '</div>' +
+          '<textarea readonly rows="3" style="width:100%;margin-top:8px;padding:7px;border:1px solid #d0dfe8;border-radius:8px;font-size:11px;background:#f8fafb;color:#1d2730;">' + guestSms + '</textarea>' +
+        '</div>';
+      }).join('');
+    }
+    function setBookingStatus(code, status) {
+      fetch('api/admin/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: adminPw, code: code, status: status })
+      }).then(function () { adminRefresh(false); checkAvailability(); });
+    }
+    function renderAdminSettings(settings, rooms) {
+      var el = document.getElementById('adminSubSettings');
+      var priceInputs = rooms.map(function (r) {
+        return '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:6px;align-items:center;font-size:12px;">' +
+          '<b>' + r.name + '</b>' +
+          '<input type="number" data-rid="' + r.id + '" data-kind="wk" value="' + (r.weekday_price || 0) + '" placeholder="주중" style="padding:6px;border:1px solid #ccc;border-radius:6px;" />' +
+          '<input type="number" data-rid="' + r.id + '" data-kind="we" value="' + (r.weekend_price || 0) + '" placeholder="주말" style="padding:6px;border:1px solid #ccc;border-radius:6px;" />' +
+        '</div>';
+      }).join('');
+      el.innerHTML =
+        '<div class="field"><label>은행명</label><input id="stBankName" value="' + (settings.bank_name || '') + '" /></div>' +
+        '<div class="field"><label>계좌번호</label><input id="stBankAcct" value="' + (settings.bank_account || '') + '" /></div>' +
+        '<div class="field"><label>예금주</label><input id="stBankHolder" value="' + (settings.bank_holder || '') + '" /></div>' +
+        '<div class="field"><label>예약 안내 문구</label><input id="stNotice" value="' + (settings.notice || '') + '" /></div>' +
+        '<div class="field"><label>새 관리자 비밀번호 (변경 시만 입력)</label><input type="password" id="stNewPw" placeholder="4자리 이상" /></div>' +
+        '<div style="font-size:12px;font-weight:700;color:var(--navy);margin:10px 0 6px;">객실별 요금 (주중 / 주말 · 0이면 전화 안내)</div>' +
+        priceInputs +
+        '<button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="saveAdminSettings()">설정 저장</button>' +
+        '<div id="stSaveMsg" class="msg-line"></div>';
+    }
+    function saveAdminSettings() {
+      var prices = [];
+      var map = {};
+      document.querySelectorAll('#adminSubSettings input[data-rid]').forEach(function (inp) {
+        var rid = inp.dataset.rid;
+        if (!map[rid]) map[rid] = { room_id: rid, weekday_price: 0, weekend_price: 0 };
+        if (inp.dataset.kind === 'wk') map[rid].weekday_price = parseInt(inp.value || '0', 10);
+        else map[rid].weekend_price = parseInt(inp.value || '0', 10);
+      });
+      Object.keys(map).forEach(function (k) { prices.push(map[k]); });
+      var newPw = document.getElementById('stNewPw').value.trim();
+      fetch('api/admin/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          password: adminPw,
+          bank_name: document.getElementById('stBankName').value.trim(),
+          bank_account: document.getElementById('stBankAcct').value.trim(),
+          bank_holder: document.getElementById('stBankHolder').value.trim(),
+          notice: document.getElementById('stNotice').value.trim(),
+          new_password: newPw,
+          prices: prices
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          var m = document.getElementById('stSaveMsg');
+          if (!res.ok) {
+            m.className = 'msg-line msg-err';
+            m.textContent = res.error || '저장 실패';
+            return;
+          }
+          if (newPw) adminPw = newPw;
+          m.className = 'msg-line msg-ok';
+          m.textContent = '저장 완료!';
+          appData.bank = {
+            name: document.getElementById('stBankName').value.trim(),
+            account: document.getElementById('stBankAcct').value.trim(),
+            holder: document.getElementById('stBankHolder').value.trim()
+          };
+          appData.notice = document.getElementById('stNotice').value.trim();
+          renderBankBox();
+          checkAvailability();
+        });
+    }
+    initBookingDates();
+    // Cinematic auto-playing highlight reel (no external links!)
+    var reelIdx = 0;
+    var reelPlaying = true;
+    var reelSlides = Array.from(document.querySelectorAll('#pineseaReel .reel-slide'));
+    var reelCapEl = document.getElementById('reelCap');
+    var reelDotsEl = document.getElementById('reelDots');
+    var reelTimer = null;
+    function reelRender() {
+      reelSlides.forEach(function (el, i) { el.classList.toggle('active', i === reelIdx); });
+      if (reelCapEl && reelSlides[reelIdx]) reelCapEl.textContent = reelSlides[reelIdx].dataset.cap || '';
+      if (reelDotsEl) {
+        Array.from(reelDotsEl.children).forEach(function (d, i) { d.classList.toggle('active', i === reelIdx); });
+      }
+    }
+    function reelStep(delta) {
+      if (!reelSlides.length) return;
+      reelIdx = (reelIdx + delta + reelSlides.length) % reelSlides.length;
+      reelRender();
+      reelRestart();
+    }
+    function reelRestart() {
+      if (reelTimer) clearInterval(reelTimer);
+      if (reelPlaying) {
+        reelTimer = setInterval(function () { reelStep(1); }, 4200);
+      }
+    }
+    function reelToggle() {
+      reelPlaying = !reelPlaying;
+      var btn = document.getElementById('reelToggleBtn');
+      if (btn) btn.textContent = reelPlaying ? '일시정지' : '재생';
+      reelRestart();
+    }
+    if (reelSlides.length && reelDotsEl) {
+      reelSlides.forEach(function (_, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'reel-dot' + (i === 0 ? ' active' : '');
+        b.setAttribute('aria-label', (i + 1) + '번째 장면');
+        b.onclick = function () { reelIdx = i; reelRender(); reelRestart(); };
+        reelDotsEl.appendChild(b);
+      });
+      reelRestart();
+    }
+  </script>
+  <div id="themeReelModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,16,22,0.92);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)closeThemeReel()">
+    <div style="width:100%;max-width:680px;background:#101820;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,0.5);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
+        <b id="trTitle" style="font-size:14px;">홍보 영상 슬라이드</b>
+        <button type="button" onclick="closeThemeReel()" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;">닫기</button>
+      </div>
+      <div style="position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;">
+        <img id="trImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.35s ease;" />
+        <div id="trCap" style="position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.85);"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;gap:8px;">
+        <span id="trCount" style="font-size:12px;color:#b8c7d4;">1 / 4</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="trStep(-1)" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;">‹ 이전</button>
+          <button type="button" id="trPlayBtn" onclick="trToggle()" style="background:#d9763b;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;">일시정지</button>
+          <button type="button" onclick="trStep(1)" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;">다음 ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    var THEME_REELS = {
+      1: {
+        title: "1편 · 서해 일몰 & 전경 (미니앱 슬라이드)",
+        items: [
+          { src: "sunset-hero.jpg", cap: "서해 붉은 일몰 · 파인씨 앞바다" },
+          { src: "sunset-rocks.jpg", cap: "황금빛 윤슬 노을" },
+          { src: "sunset-clouds.jpg", cap: "해 질 녘 하늘과 바다" },
+          { src: "sunset-bench.jpg", cap: "노을 벤치 포토존" },
+          { src: "bada2-ext.jpg", cap: "조명 켜진 바다 2동 외관" }
+        ]
+      },
+      2: {
+        title: "2편 · 전 객실 독채 투어 (미니앱 슬라이드)",
+        items: [
+          { src: "vip1-ext.jpg", cap: "VIP 1동 독채" },
+          { src: "vip2-ext.jpg", cap: "VIP 2동 독채" },
+          { src: "vip3-ext.jpg", cap: "VIP 3동 독채" },
+          { src: "bada1-ext.jpg", cap: "바다 1동 독채" },
+          { src: "bada2-living.jpg", cap: "바다 2동 거실" },
+          { src: "bada3-ext.jpg", cap: "바다 3동 복층 독채" },
+          { src: "bada5-front.jpg", cap: "바다 5동 독채" },
+          { src: "bada6-ext.jpg", cap: "바다 6동 독채" },
+          { src: "pungcha-ext.jpg", cap: "시그니처 복층 풍차동" }
+        ]
+      },
+      3: {
+        title: "3편 · 갯벌·수영장·바베큐 (미니앱 슬라이드)",
+        items: [
+          { src: "mudflat.jpg", cap: "노을 무렵 펜션 앞 갯벌체험" },
+          { src: "pool-open.jpg", cap: "하계 야외수영장 개장 풍경" },
+          { src: "bada2-deck.jpg", cap: "바다 2동 노을 바베큐 데크" },
+          { src: "bada3-deck.jpg", cap: "바다 3동 데크 전망" },
+          { src: "pungcha-deck-bbq.jpg", cap: "풍차동 개별 바베큐 데크" }
+        ]
+      },
+      4: {
+        title: "4편 · 강아지 & 숲길·바다 (미니앱 슬라이드)",
+        items: [
+          { src: "pet.jpg", cap: "귀여운 강아지와 함께하는 파인씨" },
+          { src: "sunset-bench.jpg", cap: "바다로 이어지는 산책로" },
+          { src: "mudflat.jpg", cap: "서해 갯벌 산책 풍경" },
+          { src: "sunset-hero.jpg", cap: "서해 일몰 명소 · 파인씨펜션" }
+        ]
+      }
+    };
+    var trKey = 1, trIdx = 0, trPlaying = true, trTimer = null;
+    function trRender() {
+      var r = THEME_REELS[trKey]; if (!r) return;
+      var it = r.items[trIdx];
+      document.getElementById("trTitle").textContent = r.title;
+      document.getElementById("trImg").src = it.src;
+      document.getElementById("trCap").textContent = it.cap;
+      document.getElementById("trCount").textContent = (trIdx + 1) + " / " + r.items.length;
+      document.getElementById("trPlayBtn").textContent = trPlaying ? "일시정지" : "재생";
+    }
+    function trStep(d) {
+      var r = THEME_REELS[trKey]; if (!r) return;
+      trIdx = (trIdx + d + r.items.length) % r.items.length;
+      trRender(); trRestart();
+    }
+    function trToggle() { trPlaying = !trPlaying; trRender(); trRestart(); }
+    function trRestart() {
+      if (trTimer) clearInterval(trTimer);
+      if (trPlaying) trTimer = setInterval(function () { trStep(1); }, 2800);
+    }
+    function openThemeReel(k) {
+      trKey = k; trIdx = 0; trPlaying = true;
+      document.getElementById("themeReelModal").style.display = "flex";
+      trRender(); trRestart();
+    }
+    function closeThemeReel() {
+      if (trTimer) clearInterval(trTimer);
+      document.getElementById("themeReelModal").style.display = "none";
+    }
+  </script>
+  <div id="smsInquiryModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.62);align-items:center;justify-content:center;padding:18px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#fff;border-radius:16px;padding:18px;max-width:360px;width:100%;box-shadow:0 12px 36px rgba(0,0,0,0.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:16px;color:#14364a;">문자 문의 (010-5788-1967)</b>
+        <button type="button" onclick="document.getElementById('smsInquiryModal').style.display='none'" style="border:0;background:#eef3f6;border-radius:999px;width:30px;height:30px;font-weight:700;cursor:pointer;">✕</button>
+      </div>
+      <div style="font-size:12px;color:#52616e;margin-bottom:8px;">아래 번호나 문구를 길게 눌러 복사해서 문자로 보내 주세요. (외부 홈페이지 배포본에서는 버튼 누르면 문자 앱이 바로 열립니다.)</div>
+      <div style="font-size:13px;font-weight:700;color:#10326e;margin-bottom:6px;">받는 번호: 010-5788-1967</div>
+      <textarea readonly rows="3" style="width:100%;padding:8px;border:1px solid #c8d6df;border-radius:8px;font-size:13px;background:#f8fafb;color:#1d2730;">서산 파인씨펜션 예약 문의드립니다.
+희망 날짜 / 객실 / 인원: </textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <a href="tel:010-5788-1967" class="btn-primary" style="flex:1;text-align:center;text-decoration:none;font-size:13px;">바로 전화 걸기</a>
+        <button type="button" class="btn-secondary" style="flex:1;background:#eef3f6;color:#14364a;border:0;font-size:13px;" onclick="document.getElementById('smsInquiryModal').style.display='none'">닫기</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openSmsInquiry() {
+      var m = document.getElementById('smsInquiryModal');
+      if (m) m.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
