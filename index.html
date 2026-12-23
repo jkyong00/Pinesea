@@ -926,15 +926,15 @@
             <h3 style="margin:0;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 (총 8편)</h3>
             <span id="homeVideoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 2 페이지</span>
           </div>
-          <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;"></div>
+          <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;box-sizing:border-box;"></div>
           <div id="homeVideoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
-          <div id="homeVideoModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(6,12,24,0.92);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)window.__closeHomeVideoModal()">
-            <div style="width:100%;max-width:760px;background:#0b1526;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,0.55);border:1px solid rgba(230,194,108,0.4);">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12);">
-                <b id="hvmTitle" style="font-size:14px;">홍보 영상</b>
-                <button type="button" onclick="window.__closeHomeVideoModal()" style="background:rgba(255,255,255,0.15);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;">닫기 ✕</button>
+          <div id="homeVideoModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(6,12,24,0.94);align-items:center;justify-content:center;padding:12px;box-sizing:border-box;" onclick="if(event.target===this)window.__closeHomeVideoModal()">
+            <div style="width:100%;max-width:720px;max-height:90vh;display:flex;flex-direction:column;background:#0b1526;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,0.55);border:1px solid rgba(230,194,108,0.4);">
+              <div style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12);">
+                <b id="hvmTitle" style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px;">홍보 영상</b>
+                <button type="button" onclick="window.__closeHomeVideoModal()" style="flex:0 0 auto;background:rgba(255,255,255,0.15);color:#fff;border:0;border-radius:8px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer;">닫기 ✕</button>
               </div>
-              <div id="hvmBody" style="background:#000;display:flex;align-items:center;justify-content:center;min-height:240px;"></div>
+              <div id="hvmBody" style="flex:1 1 auto;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;min-height:200px;max-height:78vh;"></div>
             </div>
           </div>
           <script>
@@ -962,9 +962,9 @@
                 if (!v || !modal || !mBody) return;
                 if (mTitle) mTitle.textContent = v.title;
                 if (v.type === 'yt') {
-                  mBody.innerHTML = '<iframe src="' + v.src + '" title="' + v.title + '" style="width:100%;height:70vh;max-height:600px;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+                  mBody.innerHTML = '<iframe src="' + v.src + '" title="' + v.title + '" style="width:100%;height:72vh;max-height:72vh;max-width:100%;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
                 } else {
-                  mBody.innerHTML = '<video controls autoplay playsinline style="width:100%;max-height:76vh;display:block;background:#000;"><source src="' + v.src + '" type="video/mp4" /></video>';
+                  mBody.innerHTML = '<video controls autoplay playsinline style="max-width:100%;max-height:74vh;width:auto;height:auto;object-fit:contain;display:block;margin:0 auto;background:#000;"><source src="' + v.src + '" type="video/mp4" /></video>';
                 }
                 modal.style.display = 'flex';
               };
@@ -979,12 +979,12 @@
                 var slice = videos.slice(start, start + perPage);
                 grid.innerHTML = slice.map(function (v, i) {
                   var absIdx = start + i;
-                  return '<div class="info-card" onclick="window.__openHomeVideoModal(' + absIdx + ')" style="padding:0;overflow:hidden;cursor:pointer;">' +
-                    '<div style="position:relative;width:100%;aspect-ratio:4/3;background:#000;overflow:hidden;">' +
-                      '<img src="' + v.poster + '" alt="' + v.title + '" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0.92;" />' +
-                      '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><span style="width:38px;height:38px;border-radius:999px;background:rgba(10,22,42,0.82);border:2px solid #e8c26c;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:2px;">▶</span></span>' +
+                  return '<div class="info-card" onclick="window.__openHomeVideoModal(' + absIdx + ')" style="padding:0;overflow:hidden;cursor:pointer;min-width:0;box-sizing:border-box;">' +
+                    '<div style="position:relative;width:100%;padding-top:75%;background:#0a1220;overflow:hidden;">' +
+                      '<img src="' + v.poster + '" alt="' + v.title + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;" />' +
+                      '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.12);"><span style="width:36px;height:36px;border-radius:999px;background:rgba(10,22,42,0.84);border:2px solid #e8c26c;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;padding-left:2px;">▶</span></span>' +
                     '</div>' +
-                    '<div style="padding:8px 8px 9px;text-align:center;"><b style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.title + '</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div>' +
+                    '<div style="padding:7px 6px 8px;text-align:center;min-width:0;"><b style="font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.title + '</b><div style="font-size:10px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div>' +
                   '</div>';
                 }).join('');
                 if (info) info.textContent = page + ' / ' + totalPages + ' 페이지';
