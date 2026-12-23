@@ -1127,9 +1127,9 @@
       <div class="info-card" style="margin-bottom:14px;" id="homePhotoSection">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <h3 style="margin:0;">강아지 · 바베큐 · 노을 · 사계절 감성 사진</h3>
-          <span id="homePhotoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 4 페이지</span>
+          <span id="homePhotoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 3 페이지</span>
         </div>
-        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">한 페이지에 <b>5장씩</b> 작게 보여요. 사진을 누르면 크게 열립니다.</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">한 페이지에 <b>6장씩</b> 깔끔하게 보여요. 사진을 누르면 크게 열립니다.</div>
         <div id="homePhotoGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;"></div>
         <div id="homePhotoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
         <script>
@@ -1137,6 +1137,8 @@
             var photos = [
               { thumb: 'pet-dog-bench-v2.jpg', full: 'pet.jpg', cap: '강아지 · 빨간 벤치 오션뷰', pos: 'center center' },
               { thumb: 'gallery-forest-path-dogs.jpg', full: 'gallery-forest-path-dogs.jpg', cap: '강아지와 숲길 산책', pos: 'center 60%' },
+              { thumb: 'rf-03-dog-chair-hug.jpg', full: 'rf-03-dog-chair-hug.jpg', cap: '강아지 안고 바다 힐링', pos: 'center center' },
+              { thumb: 'rf-02-snow.jpg', full: 'rf-02-snow.jpg', cap: '함박눈 내리는 겨울 서해', pos: 'center center' },
               { thumb: 'gallery-new-pink-island.jpg', full: 'gallery-new-pink-island.jpg', cap: '분홍빛 서해 노을과 섬', pos: 'center center' },
               { thumb: 'gallery-new-gold-mudflat.jpg', full: 'gallery-new-gold-mudflat.jpg', cap: '황금 갯벌 태양 반사', pos: 'center center' },
               { thumb: 'gallery-new-red-pillar.jpg', full: 'gallery-new-red-pillar.jpg', cap: '붉은 빛기둥 서해 노을', pos: 'center center' },
@@ -1152,7 +1154,7 @@
               { thumb: 'gallery-golden-path.jpg', full: 'gallery-golden-path.jpg', cap: '가로림만 황금 윤슬', pos: 'center center' },
               { thumb: 'gallery-tree-tunnel-mudflat.jpg', full: 'gallery-tree-tunnel-mudflat.jpg', cap: '숲 터널 너머 갯벌·섬', pos: 'center 65%' }
             ];
-            var perPage = 5, page = 1, totalPages = Math.ceil(photos.length / perPage);
+            var perPage = 6, page = 1, totalPages = Math.ceil(photos.length / perPage);
             var grid = document.getElementById('homePhotoGrid');
             var pager = document.getElementById('homePhotoPager');
             var info = document.getElementById('homePhotoPageInfo');
