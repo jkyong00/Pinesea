@@ -415,7 +415,7 @@ const out = [];
 for (let i = 0; i < values.length; i++) {
 const r = values[i];
 const name = String(r[0] || '').trim();
-if (!name) continue;
+if (!name || name.indexOf('※') === 0) continue;
 out.push({
 name: name,
 base: num_(r[1]),
@@ -442,7 +442,13 @@ for (let i = 0; i < values.length; i++) {
 const key = String(values[i][0] || '').trim();
 if (!key) continue;
 const val = values[i][2];
-out[key] = val instanceof Date ? Utilities.formatDate(val, TZ, 'yyyy-MM-dd HH:mm') : String(val == null ? '' : val);
+if (val instanceof Date) {
+out[key] = (key === 'checkin_time' || key === 'checkout_time')
+? Utilities.formatDate(val, TZ, 'HH:mm')
+: Utilities.formatDate(val, TZ, 'yyyy-MM-dd HH:mm');
+} else {
+out[key] = String(val == null ? '' : val);
+}
 }
 return out;
 }
@@ -459,6 +465,7 @@ extra.forEach(function (r) {
 if (String(r[0] || '').trim()) rows.push([String(r[0]), String(r[1] || ''), r[2] == null ? '' : String(r[2])]);
 });
 }
+sh.getRange(2, 3, rows.length, 1).setNumberFormat('@');
 sh.getRange(2, 1, rows.length, 3).setValues(rows);
 }
 function getPublicSettings_() {
