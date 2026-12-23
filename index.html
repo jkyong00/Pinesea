@@ -940,14 +940,14 @@
           <script>
             (function () {
               var videos = [
-                { type: 'mp4', src: 'videos/pinesea-1-sunset.mp4', poster: 'sunset-hero.jpg', title: '1편 · 서해 일몰 & 전경', meta: 'HD · 18초' },
-                { type: 'mp4', src: 'videos/pinesea-2-rooms.mp4', poster: 'bada2-living.jpg', title: '2편 · 전 객실 독채 투어', meta: 'HD · 22초' },
-                { type: 'mp4', src: 'videos/pinesea-3-mudflat-pool-bbq.mp4', poster: 'mudflat.jpg', title: '3편 · 갯벌·수영장·바베큐', meta: 'HD · 15초' },
-                { type: 'mp4', src: 'videos/pinesea-4-path-to-sea.mp4', poster: 'videos/pinesea-4-poster.jpg', title: '4편 · 강아지 & 숲길·바다', meta: '세로형 · 38초' },
-                { type: 'mp4', src: 'videos/pinesea-5-winter-snow.mp4', poster: 'videos/pinesea-5-poster.jpg', title: '5편 · 겨울 설경 & 오션뷰', meta: 'BGM · 17초' },
-                { type: 'mp4', src: 'videos/pinesea-6-winter-snow-2.mp4', poster: 'videos/pinesea-6-poster.jpg', title: '6편 · 겨울 설경 파노라마', meta: 'BGM · 10초' },
-                { type: 'mp4', src: 'videos/pinesea-7-dog-ai-story.mp4', poster: 'videos/pinesea-7-poster.jpg', title: '7편 · 강아지 & 주변 (AI)', meta: 'BGM · 21초' },
-                { type: 'yt', src: 'https://www.youtube.com/embed/vIiWRTzz2Ik?autoplay=1', poster: 'gallery-new-pink-island.jpg', title: '8편 · AI 모멘트 (쇼츠)', meta: 'YouTube Shorts' }
+                { type: 'mp4', src: 'videos/pinesea-1-sunset.mp4', poster: 'gallery-new-gold-mudflat.jpg', pos: 'center 55%', title: '1편 · 서해 일몰 & 전경', meta: 'HD · 18초' },
+                { type: 'mp4', src: 'videos/pinesea-2-rooms.mp4', poster: 'bada2-living.jpg', pos: 'center 55%', title: '2편 · 전 객실 독채 투어', meta: 'HD · 22초' },
+                { type: 'mp4', src: 'videos/pinesea-3-mudflat-pool-bbq.mp4', poster: 'bbq-charcoal-v2.jpg', pos: 'center 55%', title: '3편 · 갯벌·수영장·바베큐', meta: 'HD · 15초' },
+                { type: 'mp4', src: 'videos/pinesea-4-path-to-sea.mp4', poster: 'gallery-forest-path-dogs.jpg', pos: 'center 60%', title: '4편 · 강아지 & 숲길·바다', meta: '세로형 · 38초' },
+                { type: 'mp4', src: 'videos/pinesea-5-winter-snow.mp4', poster: 'gallery-winter-snow.jpg', pos: 'center 62%', title: '5편 · 겨울 설경 & 오션뷰', meta: 'BGM · 17초' },
+                { type: 'mp4', src: 'videos/pinesea-6-winter-snow-2.mp4', poster: 'gallery-new-mirror-sun.jpg', pos: 'center 52%', title: '6편 · 겨울 설경 & 윤슬', meta: 'BGM · 10초' },
+                { type: 'mp4', src: 'videos/pinesea-7-dog-ai-story.mp4', poster: 'pet-dog-bench-v2.jpg', pos: 'center center', title: '7편 · 강아지 & 주변 (AI)', meta: 'BGM · 21초' },
+                { type: 'yt', src: 'https://www.youtube.com/embed/vIiWRTzz2Ik?autoplay=1', poster: 'gallery-new-pink-island.jpg', pos: 'center 48%', title: '8편 · AI 모멘트 (쇼츠)', meta: 'YouTube Shorts' }
               ];
               var perPage = 3, page = 1, totalPages = Math.ceil(videos.length / perPage);
               var grid = document.getElementById('homeVideoGrid');
@@ -981,7 +981,7 @@
                   var absIdx = start + i;
                   return '<div class="info-card" onclick="window.__openHomeVideoModal(' + absIdx + ')" style="padding:0;overflow:hidden;cursor:pointer;min-width:0;box-sizing:border-box;">' +
                     '<div style="position:relative;width:100%;padding-top:75%;background:#0a1220;overflow:hidden;">' +
-                      '<img src="' + v.poster + '" alt="' + v.title + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;" />' +
+                      '<img src="' + v.poster + '" alt="' + v.title + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + (v.pos || 'center center') + ';display:block;" />' +
                       '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.12);"><span style="width:36px;height:36px;border-radius:999px;background:rgba(10,22,42,0.84);border:2px solid #e8c26c;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;padding-left:2px;">▶</span></span>' +
                     '</div>' +
                     '<div style="padding:7px 6px 8px;text-align:center;min-width:0;"><b style="font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.title + '</b><div style="font-size:10px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div>' +
