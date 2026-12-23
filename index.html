@@ -802,7 +802,6 @@
       <button type="button" data-tab="booking" onclick="switchTab('booking')">예약하기</button>
       <button type="button" data-tab="experience" onclick="switchTab('experience')">체험·시설</button>
       <button type="button" data-tab="pet" onclick="switchTab('pet')">애견동반</button>
-      <button type="button" data-tab="gallery" onclick="switchTab('gallery')">감성사진</button>
       <button type="button" data-tab="location" onclick="switchTab('location')">오시는길</button>
     </nav>
   </header>
@@ -922,56 +921,57 @@
             <div class="reel-dots" id="reelDots"></div>
           </div>
         </div>
-        <div style="margin-top:16px;">
-          <h3 style="margin:0 0 8px;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 8편</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="sunset-hero.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
-                <source src="videos/pinesea-1-sunset.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">1편 · 서해 일몰 &amp; 전경</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 18초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="bada2-living.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
-                <source src="videos/pinesea-2-rooms.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">2편 · 전 객실 독채 투어</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 22초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="mudflat.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;">
-                <source src="videos/pinesea-3-mudflat-pool-bbq.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">3편 · 갯벌·수영장·바베큐</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">HD 1280×720 · 15초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="videos/pinesea-4-poster.jpg" style="width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;">
-                <source src="videos/pinesea-4-path-to-sea.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">4편 · 강아지 &amp; 숲길·바다</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">세로형 548×688 · 38초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="videos/pinesea-5-poster.jpg" style="width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;">
-                <source src="videos/pinesea-5-winter-snow.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">5편 · 겨울 설경 &amp; 오션뷰</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">세로형 720×1280 · BGM · 17초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="videos/pinesea-6-poster.jpg" style="width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;">
-                <source src="videos/pinesea-6-winter-snow-2.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">6편 · 겨울 설경 파노라마</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">세로형 720×1280 · BGM · 10초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <video controls playsinline preload="metadata" poster="videos/pinesea-7-poster.jpg" style="width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#000;">
-                <source src="videos/pinesea-7-dog-ai-story.mp4" type="video/mp4" />
-              </video>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">7편 · 강아지 &amp; 주변 풍경 (AI)</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">세로형 720×1280 · BGM · 21초</div></div>
-            </div>
-            <div class="info-card" style="padding:0;overflow:hidden;">
-              <iframe src="https://www.youtube.com/embed/vIiWRTzz2Ik" title="서산 파인씨펜션 AI 모멘트 쇼츠" style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#000;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              <div style="padding:10px 12px;"><b style="font-size:13px;">8편 · AI 모멘트 (YouTube Shorts)</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">유튜브 쇼츠 · 독채·오션뷰·단체펜션</div></div>
-            </div>
+        <div style="margin-top:16px;" id="homeVideoSection">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 (총 8편)</h3>
+            <span id="homeVideoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 2 페이지</span>
           </div>
+          <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;"></div>
+          <div id="homeVideoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
+          <script>
+            (function () {
+              var videos = [
+                { type: 'mp4', src: 'videos/pinesea-1-sunset.mp4', poster: 'sunset-hero.jpg', title: '1편 · 서해 일몰 & 전경', meta: 'HD 1280×720 · 18초', fit: 'cover' },
+                { type: 'mp4', src: 'videos/pinesea-2-rooms.mp4', poster: 'bada2-living.jpg', title: '2편 · 전 객실 독채 투어', meta: 'HD 1280×720 · 22초', fit: 'cover' },
+                { type: 'mp4', src: 'videos/pinesea-3-mudflat-pool-bbq.mp4', poster: 'mudflat.jpg', title: '3편 · 갯벌·수영장·바베큐', meta: 'HD 1280×720 · 15초', fit: 'cover' },
+                { type: 'mp4', src: 'videos/pinesea-4-path-to-sea.mp4', poster: 'videos/pinesea-4-poster.jpg', title: '4편 · 강아지 & 숲길·바다', meta: '세로형 548×688 · 38초', fit: 'contain' },
+                { type: 'mp4', src: 'videos/pinesea-5-winter-snow.mp4', poster: 'videos/pinesea-5-poster.jpg', title: '5편 · 겨울 설경 & 오션뷰', meta: '세로형 720×1280 · BGM · 17초', fit: 'contain' },
+                { type: 'mp4', src: 'videos/pinesea-6-winter-snow-2.mp4', poster: 'videos/pinesea-6-poster.jpg', title: '6편 · 겨울 설경 파노라마', meta: '세로형 720×1280 · BGM · 10초', fit: 'contain' },
+                { type: 'mp4', src: 'videos/pinesea-7-dog-ai-story.mp4', poster: 'videos/pinesea-7-poster.jpg', title: '7편 · 강아지 & 주변 풍경 (AI)', meta: '세로형 720×1280 · BGM · 21초', fit: 'contain' },
+                { type: 'yt', src: 'https://www.youtube.com/embed/vIiWRTzz2Ik', title: '8편 · AI 모멘트 (YouTube Shorts)', meta: '유튜브 쇼츠 · 독채·오션뷰·단체펜션' }
+              ];
+              var perPage = 5, page = 1, totalPages = Math.ceil(videos.length / perPage);
+              var grid = document.getElementById('homeVideoGrid');
+              var pager = document.getElementById('homeVideoPager');
+              var info = document.getElementById('homeVideoPageInfo');
+              function render() {
+                if (!grid || !pager) return;
+                var slice = videos.slice((page - 1) * perPage, page * perPage);
+                grid.innerHTML = slice.map(function (v) {
+                  var media = v.type === 'yt'
+                    ? '<iframe src="' + v.src + '" title="' + v.title + '" style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#000;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+                    : '<video controls playsinline preload="metadata" poster="' + v.poster + '" style="width:100%;aspect-ratio:16/9;object-fit:' + v.fit + ';display:block;background:#000;"><source src="' + v.src + '" type="video/mp4" /></video>';
+                  return '<div class="info-card" style="padding:0;overflow:hidden;">' + media + '<div style="padding:10px 12px;"><b style="font-size:13px;">' + v.title + '</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div></div>';
+                }).join('');
+                if (info) info.textContent = page + ' / ' + totalPages + ' 페이지';
+                var btns = ['<button type="button" onclick="window.__setHomeVideoPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled ' : '') + 'style="padding:6px 11px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;color:#14364a;font-size:12.5px;font-weight:700;cursor:pointer;' + (page <= 1 ? 'opacity:0.4;cursor:default;' : '') + '">이전</button>'];
+                for (var p = 1; p <= totalPages; p++) {
+                  var act = p === page;
+                  btns.push('<button type="button" onclick="window.__setHomeVideoPage(' + p + ')" style="padding:6px 12px;border-radius:8px;border:1px solid ' + (act ? '#14364a' : '#cfd8e3') + ';background:' + (act ? '#14364a' : '#fff') + ';color:' + (act ? '#fff' : '#14364a') + ';font-size:12.5px;font-weight:700;cursor:pointer;">' + p + '</button>');
+                }
+                btns.push('<button type="button" onclick="window.__setHomeVideoPage(' + (page + 1) + ')" ' + (page >= totalPages ? 'disabled ' : '') + 'style="padding:6px 11px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;color:#14364a;font-size:12.5px;font-weight:700;cursor:pointer;' + (page >= totalPages ? 'opacity:0.4;cursor:default;' : '') + '">다음</button>');
+                pager.innerHTML = btns.join('');
+              }
+              window.__setHomeVideoPage = function (next) {
+                if (next < 1 || next > totalPages) return;
+                page = next;
+                render();
+                var sec = document.getElementById('homeVideoSection');
+                if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              };
+              render();
+            })();
+          </script>
         </div>
       </div>
 
@@ -1024,12 +1024,66 @@
         </div>
       </div>
 
-      <div class="info-card" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fffaf0,#f3f7fc);border:1px solid #d6c397;">
-        <div>
-          <h3 style="margin:0 0 4px;">강아지 · 바베큐 · 노을 · 사계절 감성 사진</h3>
-          <div style="font-size:12.5px;color:var(--muted);">실제 현장 사진 16장을 전용 페이지에서 크게 보실 수 있어요.</div>
+      <div class="info-card" style="margin-bottom:14px;" id="homePhotoSection">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;">강아지 · 바베큐 · 노을 · 사계절 감성 사진</h3>
+          <span id="homePhotoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 4 페이지</span>
         </div>
-        <button type="button" class="btn-primary" style="padding:10px 16px;font-size:13px;white-space:nowrap;" onclick="switchTab('gallery')">감성 사진 16장 보기 →</button>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">한 페이지에 <b>5장씩</b> 작게 보여요. 사진을 누르면 크게 열립니다.</div>
+        <div id="homePhotoGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;"></div>
+        <div id="homePhotoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
+        <script>
+          (function () {
+            var photos = [
+              { thumb: 'pet-dog-bench-v2.jpg', full: 'pet.jpg', cap: '강아지 · 빨간 벤치 오션뷰', pos: 'center center' },
+              { thumb: 'gallery-forest-path-dogs.jpg', full: 'gallery-forest-path-dogs.jpg', cap: '강아지와 숲길 산책', pos: 'center 60%' },
+              { thumb: 'gallery-new-pink-island.jpg', full: 'gallery-new-pink-island.jpg', cap: '분홍빛 서해 노을과 섬', pos: 'center center' },
+              { thumb: 'gallery-new-gold-mudflat.jpg', full: 'gallery-new-gold-mudflat.jpg', cap: '황금 갯벌 태양 반사', pos: 'center center' },
+              { thumb: 'gallery-new-red-pillar.jpg', full: 'gallery-new-red-pillar.jpg', cap: '붉은 빛기둥 서해 노을', pos: 'center center' },
+              { thumb: 'gallery-new-mirror-sun.jpg', full: 'gallery-new-mirror-sun.jpg', cap: '거울 바다 황금 기둥', pos: 'center center' },
+              { thumb: 'gallery-winter-snow.jpg', full: 'gallery-winter-snow.jpg', cap: '눈 내리는 설경 바다', pos: 'center center' },
+              { thumb: 'gallery-sunset-island.jpg', full: 'gallery-sunset-island.jpg', cap: '가로림만 황금빛 일몰', pos: 'center center' },
+              { thumb: 'gallery-dawn-bay.jpg', full: 'gallery-dawn-bay.jpg', cap: '안개 낀 새벽 바다', pos: 'center center' },
+              { thumb: 'gallery-bbq-grill.jpg', full: 'gallery-bbq-grill.jpg', cap: '개별 데크 숯불 바베큐', pos: 'center center' },
+              { thumb: 'gallery-mudflat-family.jpg', full: 'gallery-mudflat-family.jpg', cap: '펜션 앞 가족 갯벌체험', pos: 'center center' },
+              { thumb: 'gallery-pine-sun.jpg', full: 'gallery-pine-sun.jpg', cap: '소나무 숲 서해 노을', pos: 'center center' },
+              { thumb: 'gallery-bench-sunset.jpg', full: 'gallery-bench-sunset.jpg', cap: '해변 벤치와 황금 일몰', pos: 'center center' },
+              { thumb: 'gallery-pink-island.jpg', full: 'gallery-pink-island.jpg', cap: '분홍빛 노을과 섬', pos: 'center center' },
+              { thumb: 'gallery-golden-path.jpg', full: 'gallery-golden-path.jpg', cap: '가로림만 황금 윤슬', pos: 'center center' },
+              { thumb: 'gallery-tree-tunnel-mudflat.jpg', full: 'gallery-tree-tunnel-mudflat.jpg', cap: '숲 터널 너머 갯벌·섬', pos: 'center 65%' }
+            ];
+            var perPage = 5, page = 1, totalPages = Math.ceil(photos.length / perPage);
+            var grid = document.getElementById('homePhotoGrid');
+            var pager = document.getElementById('homePhotoPager');
+            var info = document.getElementById('homePhotoPageInfo');
+            function render() {
+              if (!grid || !pager) return;
+              var slice = photos.slice((page - 1) * perPage, page * perPage);
+              grid.innerHTML = slice.map(function (it) {
+                return '<div onclick="openModal(\'' + it.full + '\', \'' + it.cap + '\')" style="cursor:pointer;">' +
+                  '<img src="' + it.thumb + '" alt="' + it.cap + '" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:' + it.pos + ';border-radius:10px;display:block;border:1px solid #e6ebf0;" />' +
+                  '<div style="font-size:11px;color:#33414c;margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + it.cap + '</div>' +
+                  '</div>';
+              }).join('');
+              if (info) info.textContent = page + ' / ' + totalPages + ' 페이지';
+              var btns = ['<button type="button" onclick="window.__setHomePhotoPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled ' : '') + 'style="padding:6px 11px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;color:#14364a;font-size:12.5px;font-weight:700;cursor:pointer;' + (page <= 1 ? 'opacity:0.4;cursor:default;' : '') + '">이전</button>'];
+              for (var p = 1; p <= totalPages; p++) {
+                var act = p === page;
+                btns.push('<button type="button" onclick="window.__setHomePhotoPage(' + p + ')" style="padding:6px 12px;border-radius:8px;border:1px solid ' + (act ? '#14364a' : '#cfd8e3') + ';background:' + (act ? '#14364a' : '#fff') + ';color:' + (act ? '#fff' : '#14364a') + ';font-size:12.5px;font-weight:700;cursor:pointer;">' + p + '</button>');
+              }
+              btns.push('<button type="button" onclick="window.__setHomePhotoPage(' + (page + 1) + ')" ' + (page >= totalPages ? 'disabled ' : '') + 'style="padding:6px 11px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;color:#14364a;font-size:12.5px;font-weight:700;cursor:pointer;' + (page >= totalPages ? 'opacity:0.4;cursor:default;' : '') + '">다음</button>');
+              pager.innerHTML = btns.join('');
+            }
+            window.__setHomePhotoPage = function (next) {
+              if (next < 1 || next > totalPages) return;
+              page = next;
+              render();
+              var sec = document.getElementById('homePhotoSection');
+              if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+            render();
+          })();
+        </script>
       </div>
 
       <div class="info-card" style="margin-bottom:14px;border-top:4px solid #03c75a;background:#f7fdf9;">
