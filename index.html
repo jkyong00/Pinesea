@@ -789,6 +789,43 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* ── 관리자 모드 실시간 반영 (공지 배너 · 입금 계좌 · 실시간 요금표) ── */
+    .live-notice {
+      background: linear-gradient(90deg, #c9973a 0%, #e3b95f 50%, #c9973a 100%);
+      color: #14213a; font-weight: 800; font-size: 14px; line-height: 1.55;
+      text-align: center; padding: 10px 14px; white-space: pre-line;
+      border-bottom: 2px solid #a97c26;
+    }
+    .live-notice .ln-tag {
+      display: inline-block; margin-right: 6px; background: #10203d; color: #f3e2b8;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+    }
+    .live-bank {
+      background: #f3f9f4; border: 1.5px solid #bfe0c8; border-radius: 12px;
+      padding: 10px 12px; margin: 0 0 12px; font-size: 13.5px; font-weight: 700;
+      color: #15502b; white-space: pre-line;
+    }
+    .live-rates-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+    table.live-rates { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
+    table.live-rates th, table.live-rates td { border: 1px solid #dbe3ec; padding: 7px 5px; text-align: center; }
+    table.live-rates thead th { background: #10203d; color: #fff; font-weight: 800; }
+    table.live-rates thead tr:nth-child(2) th { background: #eef3f9; color: #10203d; }
+    table.live-rates td.rn { text-align: left; font-weight: 800; color: #10203d; white-space: nowrap; }
+    table.live-rates td.rn small { display: block; font-weight: 600; color: #6a7684; font-size: 10.5px; }
+    table.live-rates tbody tr:nth-child(even) td { background: #fafcff; }
+    table.live-rates .pk { color: #8a5f0d; font-weight: 800; }
+    .live-badge {
+      display: inline-block; background: #1e8e4e; color: #fff; font-size: 10.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .live-meta { font-size: 12px; color: #6a7684; line-height: 1.6; }
+    .live-updated { font-size: 11px; color: #8b96a3; text-align: right; margin-top: 5px; }
+    .book-msg {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      line-height: 1.6; background: #e9f7ee; border: 1.5px solid #9fd8b3; color: #145a32;
+    }
+    .book-msg.err { background: #fdeeee; border-color: #efb3ad; color: #9c2a20; }
   </style>
 </head>
 <body>
@@ -831,6 +868,8 @@
       <button type="button" data-tab="location" onclick="switchTab('location')">오시는길</button>
     </nav>
   </header>
+
+  <div id="liveNotice" class="live-notice" hidden></div>
 
   <main>
     <!-- 홈 -->
@@ -1727,6 +1766,7 @@
           아래에서 날짜와 객실을 고르시면 <b>문자로 보낼 내용이 자동으로 완성</b>됩니다. 버튼을 누르면 문자 앱이 열리고, 그대로 보내기만 하시면 접수됩니다.<br />
           확인 후 빈 방과 입금 계좌를 문자로 안내해 드립니다.
         </p>
+        <div id="liveBank" class="live-bank" hidden></div>
         <div class="form-grid">
           <div class="field">
             <label for="smsCheckin">입실일</label>
@@ -1774,6 +1814,10 @@
           </div>
         </div>
         <div class="field">
+          <label for="smsPhone">연락처 (휴대폰)</label>
+          <input type="tel" id="smsPhone" name="phone" placeholder="예: 010-0000-0000" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="field">
           <label for="smsNote">견종·체중 / 문의사항</label>
           <input type="text" id="smsNote" name="note" placeholder="예: 말티즈 3kg / 늦은 도착 문의 (반려견 동반 시 견종·체중 필수)" />
         </div>
@@ -1788,9 +1832,13 @@
 · 반려견: 없음</div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-          <a id="smsBookBtn" class="btn-primary" href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EC%8B%A0%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." style="text-decoration:none;text-align:center;font-size:15px;font-weight:800;min-height:54px;padding:12px 10px;border-radius:14px;box-shadow:0 4px 12px rgba(227,168,87,0.45);">💬 이 내용으로 문자 예약 신청</a>
-          <a class="btn-secondary" href="tel:01057881967" style="text-decoration:none;text-align:center;font-size:15px;min-height:54px;padding:12px 10px;border:1.5px solid var(--line);">📞 전화 예약 (010-5788-1967)</a>
+        <div style="margin-top:12px;">
+          <button type="button" id="onlineBookBtn" class="btn-primary" style="width:100%;text-align:center;font-size:15px;font-weight:800;min-height:54px;padding:12px 10px;border-radius:14px;box-shadow:0 4px 14px rgba(227,168,87,0.5);border:0;cursor:pointer;">📝 온라인으로 예약 신청 접수</button>
+          <div id="bookMsg" class="book-msg" hidden></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+          <a id="smsBookBtn" class="btn-secondary" href="sms:01057881967?body=%EC%84%9C%EC%82%B0%20%ED%8C%8C%EC%9D%B8%EC%94%A8%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EC%8B%A0%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." style="text-decoration:none;text-align:center;font-size:14px;font-weight:800;min-height:50px;padding:10px 8px;border:1.5px solid var(--line);">💬 문자로도 신청하기</a>
+          <a class="btn-secondary" href="tel:01057881967" style="text-decoration:none;text-align:center;font-size:14px;font-weight:800;min-height:50px;padding:10px 8px;border:1.5px solid var(--line);">📞 전화 예약 (010-5788-1967)</a>
         </div>
         <div class="notice-box" style="margin-top:12px;font-size:13px;line-height:1.8;">
           <b>문자 보내실 때 적어 주실 내용</b><br />
@@ -1801,6 +1849,7 @@
 
       <script>
         (function () {
+          var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmoQCinRjsvq_Anyxpava1wPPR2Loe-Q3uUdHI7OKlXnMscBOceizVnnOE2t72z2FlPg/exec';
           var SMS_NUM = '01057881967';
           var ci = document.getElementById('smsCheckin');
           var co = document.getElementById('smsCheckout');
@@ -1809,8 +1858,11 @@
           var pet = document.getElementById('smsPet');
           var nameEl = document.getElementById('smsName');
           var noteEl = document.getElementById('smsNote');
+          var phoneEl = document.getElementById('smsPhone');
           var preview = document.getElementById('smsPreview');
           var btn = document.getElementById('smsBookBtn');
+          var onlineBtn = document.getElementById('onlineBookBtn');
+          var bookMsg = document.getElementById('bookMsg');
           if (!ci || !co || !room || !guests || !pet || !nameEl || !noteEl || !preview || !btn) return;
 
           function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -1853,6 +1905,8 @@
             if (note) lines.push('· 견종·체중 / 문의: ' + note);
             var nm = (nameEl.value || '').replace(/\s+/g, ' ').trim();
             if (nm) lines.push('· 예약자: ' + nm);
+            var ph = ((phoneEl && phoneEl.value) || '').replace(/\s+/g, ' ').trim();
+            if (ph) lines.push('· 연락처: ' + ph);
             return lines.join('\n');
           }
 
@@ -1869,11 +1923,77 @@
             btn.setAttribute('href', 'sms:' + SMS_NUM + '?body=' + encodeURIComponent(msg));
           }
 
-          [ci, co, room, guests, pet, nameEl, noteEl].forEach(function (el) {
+          var listen = [ci, co, room, guests, pet, nameEl, noteEl];
+          if (phoneEl) listen.push(phoneEl);
+          listen.forEach(function (el) {
             el.addEventListener('input', update);
             el.addEventListener('change', update);
           });
           update();
+
+          function hasServer() {
+            return APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf('PASTE_') !== 0;
+          }
+          function payload() {
+            return {
+              action: 'booking',
+              checkin: ci.value || '',
+              checkout: co.value || '',
+              room: room.value || '',
+              guests: guests.value || '',
+              pets: pet.value || '',
+              name: (nameEl.value || '').replace(/\s+/g, ' ').trim(),
+              phone: ((phoneEl && phoneEl.value) || '').replace(/\s+/g, ' ').trim(),
+              memo: (noteEl.value || '').replace(/\s+/g, ' ').trim()
+            };
+          }
+          function showBookMsg(text, isErr) {
+            if (!bookMsg) return;
+            bookMsg.hidden = false;
+            bookMsg.textContent = text;
+            bookMsg.className = 'book-msg' + (isErr ? ' err' : '');
+          }
+
+          if (onlineBtn) {
+            onlineBtn.addEventListener('click', function () {
+              var d = payload();
+              if (!d.checkin || !d.checkout) { showBookMsg('입실일과 퇴실일을 먼저 골라 주세요.', true); return; }
+              if (!d.room) { showBookMsg('객실을 골라 주세요.', true); return; }
+              if (!d.name) { showBookMsg('예약자 성함을 적어 주세요.', true); return; }
+              if (!d.phone) { showBookMsg('연락처(휴대폰)를 적어 주세요.', true); return; }
+              if (!hasServer()) { showBookMsg('온라인 접수 서버에 연결되지 않았습니다. 아래 문자·전화로 문의해 주세요.', true); return; }
+              onlineBtn.disabled = true;
+              onlineBtn.textContent = '접수 중…';
+              fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(d),
+                redirect: 'follow'
+              }).then(function (r) { return r.text(); }).then(function (t) {
+                var res = null;
+                try { res = JSON.parse(t); } catch (e) {}
+                if (!res || !res.ok) throw new Error((res && res.error) || '접수에 실패했습니다.');
+                showBookMsg('✅ 예약 신청이 접수되었습니다! 확인 후 입금 계좌를 문자로 안내해 드립니다.' + (res.estimate ? ' (예상금액: ' + res.estimate + ')' : ''), false);
+                onlineBtn.textContent = '📝 온라인으로 예약 신청 접수';
+                onlineBtn.disabled = false;
+              }).catch(function (err) {
+                showBookMsg((err && err.message ? err.message : '접수에 실패했습니다.') + ' 아래 문자·전화로도 신청하실 수 있어요.', true);
+                onlineBtn.textContent = '📝 온라인으로 예약 신청 접수';
+                onlineBtn.disabled = false;
+              });
+            });
+          }
+
+          // 문자 앱으로 보내면서 동시에 예약장부에도 조용히 접수합니다.
+          btn.addEventListener('click', function () {
+            if (!hasServer()) return;
+            var d = payload();
+            if (!d.checkin || !d.room || !d.name) return;
+            try {
+              var blob = new Blob([JSON.stringify(d)], { type: 'text/plain;charset=utf-8' });
+              if (navigator.sendBeacon) navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+            } catch (e) {}
+          });
         })();
       </script>
 
@@ -1892,6 +2012,13 @@
           <div style="font-size:11px;color:var(--muted);margin-top:4px;text-align:right;">표 이미지를 누르면 크게 보실 수 있어요.
         </div>
         </div>
+      </div>
+
+      <div class="info-card" id="liveRatesCard" hidden>
+        <h3>실시간 요금표 <span class="live-badge">실시간</span></h3>
+        <div class="live-meta" id="liveRatesMeta"></div>
+        <div class="live-rates-wrap" id="liveRatesWrap"></div>
+        <div class="live-updated" id="liveRatesUpdated"></div>
       </div>
 
       <div class="info-card">
@@ -2130,6 +2257,7 @@
       #파인씨펜션 #서산파인씨펜션 #팔봉파인씨펜션 #서산일몰명소 #서해갯벌체험 #서산여행 #서산단체펜션 #서산펜션 #서산독채펜션 #태안독채 #태안단체펜션 #태안애견펜션 #태안독채펜션
     </div>
     ※ 실제 객실·노을·바베큐·수영장·갯벌 사진과 공식 요금표가 반영되어 있습니다. 예약·문의는 전화·문자 010-5788-1967로 받고 있습니다.
+    <div style="margin-top:8px;"><a href="admin.html" style="color:#9fb0c6;font-size:11.5px;text-decoration:none;opacity:.85;">관리자</a></div>
   </footer>
 
   <div id="photoModal" class="modal-backdrop" onclick="closeModal()">
@@ -2352,6 +2480,79 @@
       var m = document.getElementById('smsInquiryModal');
       if (m) m.style.display = 'flex';
     }
+  </script>
+  <script>
+    /* 관리자 모드 실시간 반영: 공지 배너 · 입금 계좌 · 실시간 요금표 (Google Sheets + Apps Script) */
+    (function () {
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmoQCinRjsvq_Anyxpava1wPPR2Loe-Q3uUdHI7OKlXnMscBOceizVnnOE2t72z2FlPg/exec';
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_') === 0) return;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function num(v) { var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? Math.round(n) : 0; }
+      function comma(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+      function won(n) { n = num(n); return n > 0 ? comma(n) + '원' : (n === 0 ? '0원' : '-'); }
+
+      fetch(APPS_SCRIPT_URL + '?action=public', { method: 'GET', redirect: 'follow' })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) return;
+          render(res.settings || {}, res.rooms || []);
+        })
+        .catch(function () {});
+
+      function render(st, rooms) {
+        // 1) 공지 배너
+        var noticeEl = document.getElementById('liveNotice');
+        if (noticeEl && st.notice && String(st.notice).trim()) {
+          noticeEl.innerHTML = '<span class="ln-tag">공지</span>' + esc(String(st.notice).trim());
+          noticeEl.hidden = false;
+        }
+
+        // 2) 입금 계좌
+        var bankEl = document.getElementById('liveBank');
+        if (bankEl && st.bank_account && String(st.bank_account).trim()) {
+          bankEl.textContent = '💳 입금 계좌: ' + String(st.bank_account).trim();
+          bankEl.hidden = false;
+        }
+
+        // 3) 실시간 요금표
+        var card = document.getElementById('liveRatesCard');
+        var wrap = document.getElementById('liveRatesWrap');
+        var meta = document.getElementById('liveRatesMeta');
+        var upd = document.getElementById('liveRatesUpdated');
+        if (!card || !wrap || !rooms.length) return;
+
+        var metaParts = [];
+        metaParts.push('1박 기준 (원)');
+        if (st.peak_period) metaParts.push('성수기: ' + st.peak_period);
+        if (st.checkin_time || st.checkout_time) metaParts.push('입실 ' + (st.checkin_time || '-') + ' / 퇴실 ' + (st.checkout_time || '-'));
+        if (num(st.extra_guest_fee) > 0) metaParts.push('기준 초과 1인 ' + comma(num(st.extra_guest_fee)) + '원/박');
+        if (st.pet_small_fee) metaParts.push('소형견 ' + comma(num(st.pet_small_fee)) + '원');
+        if (st.pet_medium_fee) metaParts.push('중형견 ' + comma(num(st.pet_medium_fee)) + '원');
+        if (st.bbq_fee !== undefined && st.bbq_fee !== '') metaParts.push('바베큐 ' + (num(st.bbq_fee) > 0 ? comma(num(st.bbq_fee)) + '원' : '무료'));
+        meta.textContent = metaParts.join(' · ');
+
+        var html = '<table class="live-rates"><thead>' +
+          '<tr><th rowspan="2">객실</th><th colspan="3">비수기</th><th colspan="3">성수기</th></tr>' +
+          '<tr><th>일~목</th><th>금</th><th>토</th><th>일~목</th><th>금</th><th>토</th></tr>' +
+          '</thead><tbody>';
+        rooms.forEach(function (r) {
+          var cap = [];
+          if (num(r.base) > 0) cap.push('기준 ' + num(r.base) + '명');
+          if (num(r.max) > 0) cap.push('최대 ' + num(r.max) + '명');
+          html += '<tr>' +
+            '<td class="rn">' + esc(r.name) + (cap.length ? '<small>' + esc(cap.join(' · ')) + '</small>' : '') + '</td>' +
+            '<td>' + comma(num(r.offWk)) + '</td><td>' + comma(num(r.offFri)) + '</td><td>' + comma(num(r.offSat)) + '</td>' +
+            '<td class="pk">' + comma(num(r.peakWk)) + '</td><td class="pk">' + comma(num(r.peakFri)) + '</td><td class="pk">' + comma(num(r.peakSat)) + '</td>' +
+            '</tr>';
+        });
+        html += '</tbody></table>';
+        wrap.innerHTML = html;
+        if (upd) upd.textContent = st.updated_at ? ('마지막 수정: ' + st.updated_at) : '';
+        card.hidden = false;
+      }
+    })();
   </script>
 </body>
 </html>

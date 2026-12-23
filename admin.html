@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>파인씨펜션 관리자 모드</title>
+<style>
+  :root {
+    --navy: #10203d;
+    --navy2: #193463;
+    --gold: #d4a94f;
+    --gold-soft: #f3e2b8;
+    --bg: #f2f5f9;
+    --card: #ffffff;
+    --line: #dbe3ec;
+    --text: #1c2836;
+    --muted: #6a7684;
+    --green: #1e8e4e;
+    --green-bg: #d6f2e0;
+    --yellow: #b98200;
+    --yellow-bg: #ffe89a;
+    --red: #c0392b;
+    --red-bg: #fde2df;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  a { color: var(--navy2); }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+  /* ───── 헤더 ───── */
+  .top {
+    background: linear-gradient(135deg, #0d1a33 0%, #193463 70%, #1f416f 100%);
+    color: #fff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(10, 20, 40, 0.25);
+  }
+  .top .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .top .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 999px;
+    border: 2px solid var(--gold); color: var(--gold);
+    font-weight: 900; font-size: 13px; letter-spacing: -0.5px; flex: 0 0 auto;
+  }
+  .top .t1 { font-size: 12px; color: var(--gold-soft); line-height: 1.1; }
+  .top .t2 { font-size: 17px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top .actions { display: flex; gap: 6px; flex: 0 0 auto; }
+  .top .actions a, .top .actions button {
+    background: rgba(255,255,255,0.12);
+    color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 700;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .top .actions button:hover, .top .actions a:hover { background: rgba(255,255,255,0.22); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 12px 80px; }
+
+  /* ───── 로그인 ───── */
+  .login-wrap { min-height: 72vh; display: flex; align-items: center; justify-content: center; padding: 20px 12px; }
+  .login-card {
+    width: 100%; max-width: 400px; background: var(--card); border-radius: 18px;
+    border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(16, 32, 61, 0.14);
+    padding: 26px 22px 22px; text-align: center;
+  }
+  .login-card .lock { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+  .login-card h1 { margin: 0 0 4px; font-size: 21px; color: var(--navy); letter-spacing: -0.5px; }
+  .login-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+  .login-card input[type="password"], .login-card input[type="text"] {
+    width: 100%; padding: 14px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    font-size: 18px; letter-spacing: 2px; text-align: center; outline: none;
+  }
+  .login-card input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,169,79,0.22); }
+  .login-msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--red); font-weight: 700; }
+  .login-card .home-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* ───── 버튼 ───── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 0; border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 800;
+    cursor: pointer; text-decoration: none; transition: transform .05s ease, filter .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: linear-gradient(135deg, #e2b75f, #c9973a); color: #1b1405; box-shadow: 0 4px 12px rgba(201,151,58,0.35); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-soft { background: #e9eef5; color: var(--navy); border: 1px solid var(--line); }
+  .btn-block { width: 100%; }
+  .btn[disabled] { opacity: 0.55; cursor: default; }
+
+  /* ───── 탭 ───── */
+  .tabs {
+    display: flex; gap: 6px; background: #e6ecf4; border-radius: 14px; padding: 5px;
+    margin-bottom: 14px; overflow-x: auto; position: sticky; top: 56px; z-index: 40;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs button {
+    flex: 1 0 auto; border: 0; background: transparent; padding: 11px 12px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 800; color: #4a5b6f; cursor: pointer; white-space: nowrap;
+  }
+  .tabs button.active { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(16,32,61,0.25); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ───── 카드 ───── */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(16,32,61,0.05);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 17px; color: var(--navy); letter-spacing: -0.3px; }
+  .card .sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 640px) {
+    .grid4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 380px) {
+    .grid3 { grid-template-columns: 1fr 1fr; }
+  }
+  label.f { display: block; font-size: 12px; font-weight: 700; color: #4a5b6f; margin-bottom: 4px; }
+  input[type="text"], input[type="tel"], input[type="number"], input[type="date"], textarea, select {
+    width: 100%; padding: 10px 11px; border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--text); outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,169,79,0.18); }
+  textarea { resize: vertical; min-height: 84px; }
+
+  /* ───── 객실 요금 카드 ───── */
+  .room-card {
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    background: #fbfcfe;
+  }
+  .room-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .room-head input.rname { flex: 1 1 160px; font-weight: 800; color: var(--navy); }
+  .room-head .cap { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+  .room-head .cap input { width: 64px; padding: 8px 8px; text-align: center; }
+  .price-block { margin-top: 8px; }
+  .price-block .phead { font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 7px; display: inline-block; margin-bottom: 5px; }
+  .price-block.off .phead { background: #e3ecf8; color: #1d3f7a; }
+  .price-block.peak .phead { background: #f6e7c8; color: #8a5f0d; }
+  .price-block .prow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .price-block input { text-align: right; font-weight: 700; }
+  .price-block .plabel { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; text-align: center; }
+  .memo-row { margin-top: 8px; }
+
+  /* ───── 달력 ───── */
+  .cal-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .cal-nav button {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; font-weight: 800; color: var(--navy); cursor: pointer;
+    min-width: 108px; box-shadow: 0 2px 6px rgba(16,32,61,0.06);
+  }
+  .cal-nav button:active { transform: scale(0.97); }
+  .cal-title { text-align: center; min-width: 0; }
+  .cal-title .ym { font-size: 21px; font-weight: 900; color: var(--navy); letter-spacing: -0.5px; line-height: 1.15; }
+  .cal-title .today-chip {
+    display: inline-block; margin-top: 4px; border: 1px solid var(--line); background: #eef3f9;
+    color: var(--navy2); font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 10px; cursor: pointer;
+  }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #40506a; margin: 2px 0 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.12); }
+  .cal-scroll {
+    overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line);
+    border-radius: 12px; background: #fff;
+  }
+  table.cal { border-collapse: separate; border-spacing: 0; font-size: 11px; min-width: 100%; }
+  table.cal th, table.cal td {
+    border-right: 1px solid #edf1f6; border-bottom: 1px solid #edf1f6;
+    padding: 0; text-align: center; height: 30px; min-width: 30px; width: 30px; white-space: nowrap;
+  }
+  table.cal th { background: #eef3f9; color: #40506a; font-weight: 800; height: 28px; position: sticky; top: 0; }
+  table.cal th .wd { display: block; font-size: 9px; font-weight: 700; line-height: 1; margin-top: 1px; }
+  table.cal th.sun { color: #c0392b; }
+  table.cal th.sat { color: #1f5fa8; }
+  table.cal th.today { background: var(--gold-soft); color: #6b4a06; }
+  table.cal th.roomhead, table.cal td.roomname {
+    position: sticky; left: 0; z-index: 5; min-width: 104px; width: 104px; max-width: 104px;
+    text-align: left; padding: 0 8px; background: #f7f9fc; font-weight: 800; color: var(--navy);
+    font-size: 11.5px; border-right: 2px solid #d5deea; overflow: hidden; text-overflow: ellipsis;
+  }
+  table.cal th.roomhead { background: #e6edf6; z-index: 6; }
+  table.cal td.dim { background: #fafbfd; }
+  table.cal td.st-wait { background: var(--yellow-bg); color: #5e4400; font-weight: 800; }
+  table.cal td.st-ok { background: var(--green-bg); color: #0f5c31; font-weight: 800; }
+  table.cal td.todaycol { box-shadow: inset 0 0 0 2px #d4a94f; }
+  table.cal td .nm { display: inline-block; max-width: 28px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; font-size: 10px; }
+
+  /* ───── 예약 목록 ───── */
+  .bk-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .bk-filter label { font-size: 13px; color: #40506a; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+  .bk {
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 10px; margin-bottom: 10px; background: #fff;
+  }
+  .bk.cancel { opacity: 0.62; background: #f7f8fa; }
+  .bk .bk-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  .bk .bk-room { font-size: 16px; font-weight: 900; color: var(--navy); letter-spacing: -0.3px; }
+  .bk .bk-date { font-size: 13.5px; font-weight: 700; color: #2c3e52; }
+  .bk .bk-est { font-size: 13.5px; font-weight: 800; color: #8a5f0d; }
+  .bk .bk-meta { font-size: 13px; color: #3d4c5e; margin-top: 6px; line-height: 1.7; word-break: break-all; }
+  .bk .bk-meta b { color: #1c2836; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+  .pill.wait { background: var(--yellow-bg); color: #6b4a06; }
+  .pill.ok { background: var(--green-bg); color: #0f5c31; }
+  .pill.cancel { background: #e9edf2; color: #5b6877; }
+  .status-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .status-btns button {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 4px;
+    font-size: 13px; font-weight: 800; color: #4a5b6f; cursor: pointer;
+  }
+  .status-btns button.on.wait { background: #c9920a; border-color: #c9920a; color: #fff; }
+  .status-btns button.on.ok { background: #1e8e4e; border-color: #1e8e4e; color: #fff; }
+  .status-btns button.on.cancel { background: #7b8794; border-color: #7b8794; color: #fff; }
+  .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 14px; }
+
+  .save-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .save-bar .btn { flex: 1 1 auto; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+  /* ───── 토스트 ───── */
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 28, 52, 0.95); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 12px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 100; max-width: 92vw; text-align: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.err { background: rgba(160, 34, 26, 0.96); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="badge">PINE</span>
+    <div>
+      <div class="t1">서산 파인씨펜션</div>
+      <div class="t2">관리자 모드</div>
+    </div>
+  </div>
+  <div class="actions">
+    <a href="index.html">홈페이지</a>
+    <button type="button" id="logoutBtn" class="hidden">로그아웃</button>
+  </div>
+</header>
+
+<!-- 로그인 -->
+<div id="loginView" class="login-wrap">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="lock">🔐</div>
+    <h1>파인씨펜션 관리자</h1>
+    <p>관리자 비밀번호를 입력해 주세요</p>
+    <input type="password" id="loginPw" inputmode="numeric" placeholder="비밀번호" autocomplete="off" aria-label="관리자 비밀번호" />
+    <div class="login-msg" id="loginMsg"></div>
+    <button type="submit" class="btn btn-gold btn-block" id="loginBtn" style="margin-top:6px;">로그인</button>
+    <a class="home-link" href="index.html">← 홈페이지로 돌아가기</a>
+  </form>
+</div>
+
+<!-- 관리자 본문 -->
+<div id="appView" class="wrap hidden">
+  <div class="tabs" id="tabs">
+    <button type="button" data-tab="rooms" class="active">💰 요금·객실 수정</button>
+    <button type="button" data-tab="settings">📢 공지·계좌·문구</button>
+    <button type="button" data-tab="bookings">📅 예약목록·월별달력</button>
+    <button type="button" data-tab="password">🔑 비밀번호 변경</button>
+  </div>
+
+  <!-- 1) 요금·객실 -->
+  <section id="panel-rooms" class="panel active">
+    <div class="card">
+      <h2>공통 추가요금</h2>
+      <p class="sub">객실 기본요금 외에 붙는 금액이에요. 저장하면 홈페이지 실시간 요금표와 예상금액 계산에 바로 반영됩니다.</p>
+      <div class="grid4">
+        <div>
+          <label class="f">초과 1인 · 1박 (원)</label>
+          <input type="number" id="setExtraGuestFee" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="f">소형견 (~6kg 미만) (원)</label>
+          <input type="number" id="setPetSmallFee" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="f">중형견 (6~15kg 미만) (원)</label>
+          <input type="number" id="setPetMediumFee" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <div>
+          <label class="f">바베큐 요금 (원 · 0=무료)</label>
+          <input type="number" id="setBbqFee" min="0" step="1000" inputmode="numeric" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>객실별 1박 요금 (10개 객실)</h2>
+      <p class="sub">숫자만 넣으면 됩니다(원). 비수기·성수기 6칸을 고치고 아래 <b>요금 저장</b>을 누르세요. 성수기 기간은 [공지·계좌·문구] 탭에서 바꿀 수 있습니다.</p>
+      <div id="roomsEditor"></div>
+      <div class="save-bar">
+        <button type="button" class="btn btn-gold btn-block" id="saveRoomsBtn">💾 요금 저장</button>
+      </div>
+      <div class="hint">저장 시각은 자동으로 기록되고, 홈페이지 <b>예약하기</b> 탭의 ‘실시간 요금표’에 즉시 표시됩니다.</div>
+    </div>
+  </section>
+
+  <!-- 2) 공지·계좌·문구 -->
+  <section id="panel-settings" class="panel">
+    <div class="card">
+      <h2>공지사항 배너</h2>
+      <p class="sub">여기에 적은 내용은 홈페이지 맨 위 금빛 공지 배너에 그대로 보입니다. 비워 두면 배너가 숨겨집니다.</p>
+      <textarea id="setNotice" placeholder="예: 2027년 성수기(7/20~8/15) 예약 받습니다. 입금 확인 후 예약 확정됩니다."></textarea>
+    </div>
+    <div class="card">
+      <h2>입금 계좌 · 연락처 · 입퇴실</h2>
+      <div class="grid2">
+        <div>
+          <label class="f">입금 계좌</label>
+          <input type="text" id="setBankAccount" placeholder="예: 농협 123456-78-901234 예금주 홍길동" />
+        </div>
+        <div>
+          <label class="f">대표 전화</label>
+          <input type="text" id="setPhone" placeholder="010-5788-1967" />
+        </div>
+        <div>
+          <label class="f">입실 시간</label>
+          <input type="text" id="setCheckinTime" placeholder="15:00" />
+        </div>
+        <div>
+          <label class="f">퇴실 시간</label>
+          <input type="text" id="setCheckoutTime" placeholder="11:00" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label class="f">성수기 기간</label>
+          <input type="text" id="setPeakPeriod" placeholder="7월 20일 ~ 8월 15일" />
+        </div>
+      </div>
+      <div class="save-bar" style="margin-top:12px;">
+        <button type="button" class="btn btn-gold btn-block" id="saveSettingsBtn">💾 공지·계좌·문구 저장</button>
+      </div>
+      <div class="hint" id="updatedAtHint"></div>
+    </div>
+  </section>
+
+  <!-- 3) 예약목록·월별달력 -->
+  <section id="panel-bookings" class="panel">
+    <div class="card">
+      <h2>월별 예약 달력</h2>
+      <p class="sub">10개 객실 × 한 달 전체 날짜를 한눈에. <b>◀ 이전 달 / 다음 달 ▶</b>으로 지난달·다음 달 예약도 바로 볼 수 있어요.</p>
+      <div class="cal-nav">
+        <button type="button" id="prevMonthBtn" aria-label="이전 달">◀ 이전 달</button>
+        <div class="cal-title">
+          <div class="ym" id="calYm">2026년 12월</div>
+          <div class="today-chip" id="todayBtn">오늘 · 이번 달로</div>
+        </div>
+        <button type="button" id="nextMonthBtn" aria-label="다음 달">다음 달 ▶</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:#ffe89a"></i> 입금대기</span>
+        <span><i style="background:#c8ecd6"></i> 예약확정</span>
+        <span><i style="background:#ffffff"></i> 예약가능</span>
+        <span style="color:#8a5f0d;font-weight:700;">← 옆으로 넘기면 1~31일 전체</span>
+      </div>
+      <div class="cal-scroll" id="calScroll">
+        <table class="cal" id="calTable"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="bkTitle">이 달의 예약</h2>
+      <div class="bk-filter">
+        <label><input type="checkbox" id="showAllBk" /> 전체 기간 예약 보기</label>
+        <a href="#" id="sheetLink" target="_blank" rel="noopener" class="btn btn-soft" style="padding:9px 12px;font-size:12.5px;">📗 Google 시트 열기</a>
+      </div>
+      <div id="bookingList"></div>
+    </div>
+  </section>
+
+  <!-- 4) 비밀번호 변경 -->
+  <section id="panel-password" class="panel">
+    <div class="card">
+      <h2>관리자 비밀번호 변경</h2>
+      <p class="sub">처음 비밀번호를 그대로 쓰고 있다면 더 안전한 비밀번호(영문+숫자 6자 이상)로 바꿔 두세요. 바꾸면 즉시 적용됩니다.</p>
+      <div class="grid2">
+        <div>
+          <label class="f">새 비밀번호</label>
+          <input type="password" id="newPw1" autocomplete="new-password" placeholder="새 비밀번호 (4자 이상)" />
+        </div>
+        <div>
+          <label class="f">새 비밀번호 한 번 더</label>
+          <input type="password" id="newPw2" autocomplete="new-password" placeholder="같은 비밀번호 다시 입력" />
+        </div>
+      </div>
+      <div class="save-bar" style="margin-top:12px;">
+        <button type="button" class="btn btn-navy btn-block" id="changePwBtn">🔑 비밀번호 변경</button>
+      </div>
+      <div class="hint">비밀번호는 암호화(SHA-256) 해시로만 저장되며, 홈페이지·관리자 페이지 소스에는 저장되지 않습니다.</div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // ▼ 배포 후 Google Apps Script 웹 앱 주소가 자동으로 들어갑니다.
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmoQCinRjsvq_Anyxpava1wPPR2Loe-Q3uUdHI7OKlXnMscBOceizVnnOE2t72z2FlPg/exec';
+
+  var STATUS_WAIT = '입금대기';
+  var STATUS_OK = '예약확정';
+  var STATUS_CANCEL = '취소';
+  var DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var S = {
+    pw: null,
+    data: null,
+    tab: 'rooms',
+    y: 0,
+    m: 0, // 0-based month
+    showAll: false,
+    busy: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? Math.round(n) : 0; }
+  function comma(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+  function parseYmd(s) {
+    var m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.toggle('err', !!isErr);
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, isErr ? 4200 : 2600);
+  }
+
+  function callApi(payload) {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_') === 0) {
+      return Promise.reject(new Error('관리자 서버 주소가 아직 설정되지 않았습니다.'));
+    }
+    return fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    }).then(function (res) {
+      return res.text();
+    }).then(function (text) {
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('서버 응답을 읽지 못했습니다: ' + text.slice(0, 100));
+      }
+    });
+  }
+
+  // ───────────── 로그인 ─────────────
+  $('loginForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pw = $('loginPw').value;
+    if (!pw) { $('loginMsg').textContent = '비밀번호를 입력해 주세요.'; return; }
+    doLogin(pw, false);
+  });
+
+  function doLogin(pw, silent) {
+    $('loginBtn').disabled = true;
+    $('loginMsg').textContent = '';
+    callApi({ action: 'admin_data', pw: pw }).then(function (res) {
+      $('loginBtn').disabled = false;
+      if (!res || !res.ok) {
+        if (!silent) $('loginMsg').textContent = (res && res.error) ? res.error.replace(/^NO_PW_SET:\s*/, '') : '로그인에 실패했습니다.';
+        try { sessionStorage.removeItem('pinesea_admin_pw'); } catch (e) {}
+        return;
+      }
+      S.pw = pw;
+      S.data = res;
+      try { sessionStorage.setItem('pinesea_admin_pw', pw); } catch (e) {}
+      showApp();
+    }).catch(function (err) {
+      $('loginBtn').disabled = false;
+      if (!silent) $('loginMsg').textContent = err.message || '연결에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+    });
+  }
+
+  $('logoutBtn').addEventListener('click', function () {
+    try { sessionStorage.removeItem('pinesea_admin_pw'); } catch (e) {}
+    S.pw = null; S.data = null;
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    $('logoutBtn').classList.add('hidden');
+    $('loginPw').value = '';
+    $('loginMsg').textContent = '';
+  });
+
+  function showApp() {
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+
+    // 달력 시작 월: 시트 B1(calendarYm) → 없으면 오늘
+    var startYm = (S.data.calendarYm || '').match(/^(\d{4})-(\d{1,2})$/);
+    if (startYm) {
+      S.y = Number(startYm[1]);
+      S.m = Number(startYm[2]) - 1;
+    } else {
+      var n = new Date();
+      S.y = n.getFullYear();
+      S.m = n.getMonth();
+    }
+    renderAll();
+  }
+
+  // ───────────── 탭 ─────────────
+  var tabButtons = document.querySelectorAll('#tabs button');
+  Array.prototype.forEach.call(tabButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-tab');
+      S.tab = t;
+      Array.prototype.forEach.call(tabButtons, function (b) { b.classList.toggle('active', b === btn); });
+      ['rooms', 'settings', 'bookings', 'password'].forEach(function (name) {
+        $('panel-' + name).classList.toggle('active', name === t);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (t === 'bookings') renderBookingsTab();
+    });
+  });
+
+  function renderAll() {
+    renderRoomsTab();
+    renderSettingsTab();
+    renderBookingsTab();
+  }
+
+  // ───────────── 1) 요금·객실 ─────────────
+  function renderRoomsTab() {
+    var st = S.data.settings || {};
+    $('setExtraGuestFee').value = num(st.extra_guest_fee);
+    $('setPetSmallFee').value = num(st.pet_small_fee);
+    $('setPetMediumFee').value = num(st.pet_medium_fee);
+    $('setBbqFee').value = num(st.bbq_fee);
+
+    var rooms = S.data.rooms || [];
+    var html = '';
+    rooms.forEach(function (r, i) {
+      html +=
+        '<div class="room-card" data-idx="' + i + '">' +
+          '<div class="room-head">' +
+            '<input type="text" class="rname" value="' + esc(r.name) + '" aria-label="객실명" />' +
+            '<span class="cap">기준 <input type="number" class="rbase" min="1" value="' + num(r.base) + '" />명</span>' +
+            '<span class="cap">최대 <input type="number" class="rmax" min="1" value="' + num(r.max) + '" />명</span>' +
+          '</div>' +
+          '<div class="price-block off">' +
+            '<span class="phead">비수기 요금 (1박 · 원)</span>' +
+            '<div class="prow">' +
+              '<div><span class="plabel">일~목</span><input type="number" class="poffWk" min="0" step="1000" value="' + num(r.offWk) + '" /></div>' +
+              '<div><span class="plabel">금</span><input type="number" class="poffFri" min="0" step="1000" value="' + num(r.offFri) + '" /></div>' +
+              '<div><span class="plabel">토</span><input type="number" class="poffSat" min="0" step="1000" value="' + num(r.offSat) + '" /></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="price-block peak">' +
+            '<span class="phead">성수기 요금 (1박 · 원)</span>' +
+            '<div class="prow">' +
+              '<div><span class="plabel">일~목</span><input type="number" class="ppeakWk" min="0" step="1000" value="' + num(r.peakWk) + '" /></div>' +
+              '<div><span class="plabel">금</span><input type="number" class="ppeakFri" min="0" step="1000" value="' + num(r.peakFri) + '" /></div>' +
+              '<div><span class="plabel">토</span><input type="number" class="ppeakSat" min="0" step="1000" value="' + num(r.peakSat) + '" /></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="memo-row"><input type="text" class="rmemo" value="' + esc(r.memo || '') + '" placeholder="메모 (평형 · 구조 등)" aria-label="메모" /></div>' +
+        '</div>';
+    });
+    $('roomsEditor').innerHTML = html;
+  }
+
+  $('saveRoomsBtn').addEventListener('click', function () {
+    if (S.busy) return;
+    var cards = document.querySelectorAll('#roomsEditor .room-card');
+    var rooms = [];
+    var bad = false;
+    Array.prototype.forEach.call(cards, function (card) {
+      var name = card.querySelector('.rname').value.trim();
+      if (!name) bad = true;
+      rooms.push({
+        name: name,
+        base: num(card.querySelector('.rbase').value),
+        max: num(card.querySelector('.rmax').value),
+        offWk: num(card.querySelector('.poffWk').value),
+        offFri: num(card.querySelector('.poffFri').value),
+        offSat: num(card.querySelector('.poffSat').value),
+        peakWk: num(card.querySelector('.ppeakWk').value),
+        peakFri: num(card.querySelector('.ppeakFri').value),
+        peakSat: num(card.querySelector('.ppeakSat').value),
+        memo: card.querySelector('.rmemo').value.trim()
+      });
+    });
+    if (bad) { toast('객실 이름을 비워 둘 수 없습니다.', true); return; }
+
+    var settings = collectSettingsInputs();
+    S.busy = true;
+    $('saveRoomsBtn').disabled = true;
+    callApi({ action: 'save_rooms', pw: S.pw, rooms: rooms })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '저장에 실패했습니다.');
+        S.data.rooms = res.rooms;
+        if (res.settings) S.data.settings = res.settings;
+        return callApi({ action: 'save_settings', pw: S.pw, settings: settings });
+      })
+      .then(function (res2) {
+        if (res2 && res2.ok && res2.settings) S.data.settings = res2.settings;
+        renderRoomsTab();
+        renderSettingsTab();
+        toast('요금이 저장되었습니다. 홈페이지에 바로 반영됩니다.');
+      })
+      .catch(function (err) { toast(err.message || '저장에 실패했습니다.', true); })
+      .then(function () { S.busy = false; $('saveRoomsBtn').disabled = false; });
+  });
+
+  // ───────────── 2) 공지·계좌·문구 ─────────────
+  function renderSettingsTab() {
+    var st = S.data.settings || {};
+    $('setNotice').value = st.notice || '';
+    $('setBankAccount').value = st.bank_account || '';
+    $('setPhone').value = st.phone || '';
+    $('setCheckinTime').value = st.checkin_time || '';
+    $('setCheckoutTime').value = st.checkout_time || '';
+    $('setPeakPeriod').value = st.peak_period || '';
+    $('updatedAtHint').textContent = st.updated_at ? ('마지막 수정: ' + st.updated_at) : '';
+  }
+
+  function collectSettingsInputs() {
+    return {
+      notice: $('setNotice').value.trim(),
+      bank_account: $('setBankAccount').value.trim(),
+      phone: $('setPhone').value.trim(),
+      checkin_time: $('setCheckinTime').value.trim(),
+      checkout_time: $('setCheckoutTime').value.trim(),
+      peak_period: $('setPeakPeriod').value.trim(),
+      extra_guest_fee: String(num($('setExtraGuestFee').value)),
+      pet_small_fee: String(num($('setPetSmallFee').value)),
+      pet_medium_fee: String(num($('setPetMediumFee').value)),
+      bbq_fee: String(num($('setBbqFee').value))
+    };
+  }
+
+  $('saveSettingsBtn').addEventListener('click', function () {
+    if (S.busy) return;
+    S.busy = true;
+    $('saveSettingsBtn').disabled = true;
+    callApi({ action: 'save_settings', pw: S.pw, settings: collectSettingsInputs() })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '저장에 실패했습니다.');
+        S.data.settings = res.settings;
+        renderSettingsTab();
+        toast('저장되었습니다. 홈페이지에 바로 반영됩니다.');
+      })
+      .catch(function (err) { toast(err.message || '저장에 실패했습니다.', true); })
+      .then(function () { S.busy = false; $('saveSettingsBtn').disabled = false; });
+  });
+
+  // ───────────── 3) 예약목록·월별달력 ─────────────
+  function changeMonth(delta) {
+    var d = new Date(S.y, S.m + delta, 1);
+    S.y = d.getFullYear();
+    S.m = d.getMonth();
+    renderBookingsTab();
+    // 구글 시트 [월별달력] B1도 같은 달로 맞춰 둡니다 (실패해도 화면은 그대로 동작)
+    callApi({ action: 'set_calendar_month', pw: S.pw, ym: S.y + '-' + pad2(S.m + 1) }).catch(function () {});
+  }
+  $('prevMonthBtn').addEventListener('click', function () { changeMonth(-1); });
+  $('nextMonthBtn').addEventListener('click', function () { changeMonth(1); });
+  $('todayBtn').addEventListener('click', function () {
+    var n = new Date();
+    S.y = n.getFullYear(); S.m = n.getMonth();
+    renderBookingsTab();
+    callApi({ action: 'set_calendar_month', pw: S.pw, ym: S.y + '-' + pad2(S.m + 1) }).catch(function () {});
+  });
+  $('showAllBk').addEventListener('change', function () {
+    S.showAll = !!$('showAllBk').checked;
+    renderBookingsTab();
+  });
+
+  function renderBookingsTab() {
+    renderCalendar();
+    renderBookingList();
+    if (S.data && S.data.sheetUrl) $('sheetLink').href = S.data.sheetUrl;
+  }
+
+  function monthRange() {
+    var daysInMonth = new Date(S.y, S.m + 1, 0).getDate();
+    return {
+      days: daysInMonth,
+      start: new Date(S.y, S.m, 1),
+      end: new Date(S.y, S.m + 1, 1) // exclusive
+    };
+  }
+
+  function renderCalendar() {
+    var mr = monthRange();
+    $('calYm').textContent = S.y + '년 ' + (S.m + 1) + '월';
+    var today = new Date();
+    var todayStr = ymd(today.getFullYear(), today.getMonth(), today.getDate());
+
+    var rooms = (S.data.rooms || []).map(function (r) { return r.name; });
+    var bookings = S.data.bookings || [];
+
+    // 객실 × 날짜 매트릭스
+    var grid = {}; // room -> {day: {status, name, row}}
+    rooms.forEach(function (rn) { grid[rn] = {}; });
+    bookings.forEach(function (b) {
+      if (b.status === STATUS_CANCEL) return;
+      var ci = parseYmd(b.checkin);
+      var co = parseYmd(b.checkout);
+      if (!ci || !co) return;
+      var roomKey = String(b.room || '').trim();
+      if (!grid[roomKey]) return;
+      for (var d = 1; d <= mr.days; d++) {
+        var cur = new Date(S.y, S.m, d);
+        if (cur >= ci && cur < co) {
+          grid[roomKey][d] = {
+            status: b.status === STATUS_OK ? STATUS_OK : STATUS_WAIT,
+            name: b.name || '예약',
+            row: b.row
+          };
+        }
+      }
+    });
+
+    var html = '<thead><tr><th class="roomhead">객실</th>';
+    for (var d = 1; d <= mr.days; d++) {
+      var wd = new Date(S.y, S.m, d).getDay();
+      var cls = wd === 0 ? 'sun' : (wd === 6 ? 'sat' : '');
+      var isToday = ymd(S.y, S.m, d) === todayStr;
+      if (isToday) cls += ' today';
+      html += '<th class="' + cls + '">' + d + '<span class="wd">' + DAY_NAMES[wd] + '</span></th>';
+    }
+    html += '</tr></thead><tbody>';
+
+    rooms.forEach(function (rn) {
+      html += '<tr><td class="roomname" title="' + esc(rn) + '">' + esc(rn) + '</td>';
+      for (var d = 1; d <= mr.days; d++) {
+        var cell = grid[rn][d];
+        var tdCls = '';
+        var label = '';
+        var title = '';
+        var isToday = ymd(S.y, S.m, d) === todayStr;
+        if (cell) {
+          tdCls = cell.status === STATUS_OK ? 'st-ok' : 'st-wait';
+          var shortName = String(cell.name).length > 3 ? String(cell.name).slice(0, 3) + '…' : String(cell.name);
+          label = '<span class="nm">' + esc(shortName) + '</span>';
+          title = rn + ' · ' + (S.m + 1) + '/' + d + ' · ' + cell.name + ' (' + cell.status + ')';
+        } else if (isToday) {
+          tdCls = 'dim';
+        }
+        if (isToday) tdCls += ' todaycol';
+        html += '<td class="' + tdCls + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + label + '</td>';
+      }
+      html += '</tr>';
+    });
+    html += '</tbody>';
+    $('calTable').innerHTML = html;
+  }
+
+  function renderBookingList() {
+    var mr = monthRange();
+    var bookings = (S.data.bookings || []).slice();
+    var filtered = bookings.filter(function (b) {
+      if (S.showAll) return true;
+      var ci = parseYmd(b.checkin);
+      var co = parseYmd(b.checkout);
+      if (!ci) return false;
+      if (!co) co = new Date(ci.getFullYear(), ci.getMonth(), ci.getDate() + 1);
+      return ci < mr.end && co > mr.start;
+    });
+
+    // 최근 접수 순(체크인 빠른 순)
+    filtered.sort(function (a, b) {
+      var ak = a.checkin || '9999', bk = b.checkin || '9999';
+      if (ak < bk) return -1;
+      if (ak > bk) return 1;
+      return (b.row || 0) - (a.row || 0);
+    });
+
+    $('bkTitle').textContent = S.showAll
+      ? ('전체 예약 (' + filtered.length + '건)')
+      : ((S.m + 1) + '월 예약 (' + filtered.length + '건)');
+
+    if (!filtered.length) {
+      $('bookingList').innerHTML = '<div class="empty">' + (S.showAll ? '아직 접수된 예약이 없습니다.' : '이 달에는 예약이 없습니다.<br>◀ 이전 달 · 다음 달 ▶ 로 다른 달을 확인해 보세요.') + '</div>';
+      return;
+    }
+
+    var html = '';
+    filtered.forEach(function (b) {
+      var stCls = b.status === STATUS_OK ? 'ok' : (b.status === STATUS_CANCEL ? 'cancel' : 'wait');
+      var rows = [
+        '<b>객실</b> ' + esc(b.room || '-'),
+        '<b>일정</b> ' + esc(b.checkin || '-') + ' ~ ' + esc(b.checkout || '-'),
+        '<b>인원</b> ' + esc(b.guests || '-') + '명',
+        '<b>반려견</b> ' + esc(b.pets || '없음'),
+        '<b>예약자</b> ' + esc(b.name || '-'),
+        '<b>연락처</b> ' + (b.phone ? '<a href="tel:' + esc(String(b.phone).replace(/[^0-9+]/g, '')) + '">' + esc(b.phone) + '</a>' : '-')
+      ];
+      if (b.memo) rows.push('<b>요청사항</b> ' + esc(b.memo));
+      if (b.estimate) rows.push('<b>예상금액</b> ' + esc(b.estimate));
+      html +=
+        '<div class="bk ' + (b.status === STATUS_CANCEL ? 'cancel' : '') + '">' +
+          '<div class="bk-top">' +
+            '<div class="bk-room">' + esc(b.room || '객실 미정') + '</div>' +
+            '<span class="pill ' + stCls + '">' + esc(b.status || STATUS_WAIT) + '</span>' +
+          '</div>' +
+          '<div class="bk-date">' + esc(b.checkin || '-') + ' ~ ' + esc(b.checkout || '-') + '</div>' +
+          '<div class="bk-meta">' + rows.join(' · ') + '</div>' +
+          '<div class="bk-meta" style="color:#7b8794;font-size:12px;">접수: ' + esc(b.createdAt || '-') + ' · 시트 ' + b.row + '행</div>' +
+          '<div class="status-btns">' +
+            '<button type="button" class="' + (b.status === STATUS_WAIT ? 'on wait' : '') + '" data-row="' + b.row + '" data-status="' + STATUS_WAIT + '">입금대기</button>' +
+            '<button type="button" class="' + (b.status === STATUS_OK ? 'on ok' : '') + '" data-row="' + b.row + '" data-status="' + STATUS_OK + '">예약확정</button>' +
+            '<button type="button" class="' + (b.status === STATUS_CANCEL ? 'on cancel' : '') + '" data-row="' + b.row + '" data-status="' + STATUS_CANCEL + '">취소</button>' +
+          '</div>' +
+        '</div>';
+    });
+    $('bookingList').innerHTML = html;
+
+    var btns = $('bookingList').querySelectorAll('.status-btns button');
+    Array.prototype.forEach.call(btns, function (btn) {
+      btn.addEventListener('click', function () {
+        if (S.busy) return;
+        var row = Number(btn.getAttribute('data-row'));
+        var status = btn.getAttribute('data-status');
+        updateBookingStatus(row, status, btn);
+      });
+    });
+  }
+
+  function updateBookingStatus(row, status, btn) {
+    S.busy = true;
+    var all = $('bookingList').querySelectorAll('.status-btns button');
+    Array.prototype.forEach.call(all, function (b) { b.disabled = true; });
+    callApi({ action: 'update_booking_status', pw: S.pw, row: row, status: status })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '상태 변경에 실패했습니다.');
+        var list = S.data.bookings || [];
+        for (var i = 0; i < list.length; i++) {
+          if (Number(list[i].row) === Number(row)) { list[i] = res.booking; break; }
+        }
+        renderBookingsTab();
+        toast('예약 상태를 "' + status + '"(으)로 바꿨습니다.');
+      })
+      .catch(function (err) {
+        toast(err.message || '상태 변경에 실패했습니다.', true);
+        Array.prototype.forEach.call(all, function (b) { b.disabled = false; });
+      })
+      .then(function () { S.busy = false; });
+  }
+
+  // ───────────── 4) 비밀번호 변경 ─────────────
+  $('changePwBtn').addEventListener('click', function () {
+    var p1 = $('newPw1').value;
+    var p2 = $('newPw2').value;
+    if (p1.length < 4) { toast('새 비밀번호는 4자 이상으로 해 주세요.', true); return; }
+    if (p1 !== p2) { toast('새 비밀번호 두 개가 서로 다릅니다.', true); return; }
+    if (S.busy) return;
+    S.busy = true;
+    $('changePwBtn').disabled = true;
+    callApi({ action: 'change_password', pw: S.pw, new_pw: p1 })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '비밀번호 변경에 실패했습니다.');
+        S.pw = p1;
+        try { sessionStorage.setItem('pinesea_admin_pw', p1); } catch (e) {}
+        $('newPw1').value = '';
+        $('newPw2').value = '';
+        toast('비밀번호가 변경되었습니다. 다음 로그인부터 새 비밀번호를 쓰세요.');
+      })
+      .catch(function (err) { toast(err.message || '비밀번호 변경에 실패했습니다.', true); })
+      .then(function () { S.busy = false; $('changePwBtn').disabled = false; });
+  });
+
+  // ───────────── 시작 ─────────────
+  (function init() {
+    var saved = null;
+    try { saved = sessionStorage.getItem('pinesea_admin_pw'); } catch (e) {}
+    if (saved) doLogin(saved, true);
+  })();
+</script>
+</body>
+</html>
