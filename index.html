@@ -926,32 +926,66 @@
             <h3 style="margin:0;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 (총 8편)</h3>
             <span id="homeVideoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 2 페이지</span>
           </div>
-          <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;"></div>
+          <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;"></div>
           <div id="homeVideoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
+          <div id="homeVideoModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(6,12,24,0.92);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)window.__closeHomeVideoModal()">
+            <div style="width:100%;max-width:760px;background:#0b1526;border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,0.55);border:1px solid rgba(230,194,108,0.4);">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12);">
+                <b id="hvmTitle" style="font-size:14px;">홍보 영상</b>
+                <button type="button" onclick="window.__closeHomeVideoModal()" style="background:rgba(255,255,255,0.15);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;">닫기 ✕</button>
+              </div>
+              <div id="hvmBody" style="background:#000;display:flex;align-items:center;justify-content:center;min-height:240px;"></div>
+            </div>
+          </div>
           <script>
             (function () {
               var videos = [
-                { type: 'mp4', src: 'videos/pinesea-1-sunset.mp4', poster: 'sunset-hero.jpg', title: '1편 · 서해 일몰 & 전경', meta: 'HD 1280×720 · 18초', fit: 'cover' },
-                { type: 'mp4', src: 'videos/pinesea-2-rooms.mp4', poster: 'bada2-living.jpg', title: '2편 · 전 객실 독채 투어', meta: 'HD 1280×720 · 22초', fit: 'cover' },
-                { type: 'mp4', src: 'videos/pinesea-3-mudflat-pool-bbq.mp4', poster: 'mudflat.jpg', title: '3편 · 갯벌·수영장·바베큐', meta: 'HD 1280×720 · 15초', fit: 'cover' },
-                { type: 'mp4', src: 'videos/pinesea-4-path-to-sea.mp4', poster: 'videos/pinesea-4-poster.jpg', title: '4편 · 강아지 & 숲길·바다', meta: '세로형 548×688 · 38초', fit: 'contain' },
-                { type: 'mp4', src: 'videos/pinesea-5-winter-snow.mp4', poster: 'videos/pinesea-5-poster.jpg', title: '5편 · 겨울 설경 & 오션뷰', meta: '세로형 720×1280 · BGM · 17초', fit: 'contain' },
-                { type: 'mp4', src: 'videos/pinesea-6-winter-snow-2.mp4', poster: 'videos/pinesea-6-poster.jpg', title: '6편 · 겨울 설경 파노라마', meta: '세로형 720×1280 · BGM · 10초', fit: 'contain' },
-                { type: 'mp4', src: 'videos/pinesea-7-dog-ai-story.mp4', poster: 'videos/pinesea-7-poster.jpg', title: '7편 · 강아지 & 주변 풍경 (AI)', meta: '세로형 720×1280 · BGM · 21초', fit: 'contain' },
-                { type: 'yt', src: 'https://www.youtube.com/embed/vIiWRTzz2Ik', title: '8편 · AI 모멘트 (YouTube Shorts)', meta: '유튜브 쇼츠 · 독채·오션뷰·단체펜션' }
+                { type: 'mp4', src: 'videos/pinesea-1-sunset.mp4', poster: 'sunset-hero.jpg', title: '1편 · 서해 일몰 & 전경', meta: 'HD · 18초' },
+                { type: 'mp4', src: 'videos/pinesea-2-rooms.mp4', poster: 'bada2-living.jpg', title: '2편 · 전 객실 독채 투어', meta: 'HD · 22초' },
+                { type: 'mp4', src: 'videos/pinesea-3-mudflat-pool-bbq.mp4', poster: 'mudflat.jpg', title: '3편 · 갯벌·수영장·바베큐', meta: 'HD · 15초' },
+                { type: 'mp4', src: 'videos/pinesea-4-path-to-sea.mp4', poster: 'videos/pinesea-4-poster.jpg', title: '4편 · 강아지 & 숲길·바다', meta: '세로형 · 38초' },
+                { type: 'mp4', src: 'videos/pinesea-5-winter-snow.mp4', poster: 'videos/pinesea-5-poster.jpg', title: '5편 · 겨울 설경 & 오션뷰', meta: 'BGM · 17초' },
+                { type: 'mp4', src: 'videos/pinesea-6-winter-snow-2.mp4', poster: 'videos/pinesea-6-poster.jpg', title: '6편 · 겨울 설경 파노라마', meta: 'BGM · 10초' },
+                { type: 'mp4', src: 'videos/pinesea-7-dog-ai-story.mp4', poster: 'videos/pinesea-7-poster.jpg', title: '7편 · 강아지 & 주변 (AI)', meta: 'BGM · 21초' },
+                { type: 'yt', src: 'https://www.youtube.com/embed/vIiWRTzz2Ik?autoplay=1', poster: 'gallery-new-pink-island.jpg', title: '8편 · AI 모멘트 (쇼츠)', meta: 'YouTube Shorts' }
               ];
-              var perPage = 5, page = 1, totalPages = Math.ceil(videos.length / perPage);
+              var perPage = 3, page = 1, totalPages = Math.ceil(videos.length / perPage);
               var grid = document.getElementById('homeVideoGrid');
               var pager = document.getElementById('homeVideoPager');
               var info = document.getElementById('homeVideoPageInfo');
+              var modal = document.getElementById('homeVideoModal');
+              var mTitle = document.getElementById('hvmTitle');
+              var mBody = document.getElementById('hvmBody');
+
+              window.__openHomeVideoModal = function (idx) {
+                var v = videos[idx];
+                if (!v || !modal || !mBody) return;
+                if (mTitle) mTitle.textContent = v.title;
+                if (v.type === 'yt') {
+                  mBody.innerHTML = '<iframe src="' + v.src + '" title="' + v.title + '" style="width:100%;height:70vh;max-height:600px;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+                } else {
+                  mBody.innerHTML = '<video controls autoplay playsinline style="width:100%;max-height:76vh;display:block;background:#000;"><source src="' + v.src + '" type="video/mp4" /></video>';
+                }
+                modal.style.display = 'flex';
+              };
+              window.__closeHomeVideoModal = function () {
+                if (mBody) mBody.innerHTML = '';
+                if (modal) modal.style.display = 'none';
+              };
+
               function render() {
                 if (!grid || !pager) return;
-                var slice = videos.slice((page - 1) * perPage, page * perPage);
-                grid.innerHTML = slice.map(function (v) {
-                  var media = v.type === 'yt'
-                    ? '<iframe src="' + v.src + '" title="' + v.title + '" style="width:100%;aspect-ratio:16/9;display:block;border:0;background:#000;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
-                    : '<video controls playsinline preload="metadata" poster="' + v.poster + '" style="width:100%;aspect-ratio:16/9;object-fit:' + v.fit + ';display:block;background:#000;"><source src="' + v.src + '" type="video/mp4" /></video>';
-                  return '<div class="info-card" style="padding:0;overflow:hidden;">' + media + '<div style="padding:10px 12px;"><b style="font-size:13px;">' + v.title + '</b><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div></div>';
+                var start = (page - 1) * perPage;
+                var slice = videos.slice(start, start + perPage);
+                grid.innerHTML = slice.map(function (v, i) {
+                  var absIdx = start + i;
+                  return '<div class="info-card" onclick="window.__openHomeVideoModal(' + absIdx + ')" style="padding:0;overflow:hidden;cursor:pointer;">' +
+                    '<div style="position:relative;width:100%;aspect-ratio:4/3;background:#000;overflow:hidden;">' +
+                      '<img src="' + v.poster + '" alt="' + v.title + '" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0.92;" />' +
+                      '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><span style="width:38px;height:38px;border-radius:999px;background:rgba(10,22,42,0.82);border:2px solid #e8c26c;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:2px;">▶</span></span>' +
+                    '</div>' +
+                    '<div style="padding:8px 8px 9px;text-align:center;"><b style="font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.title + '</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px;">' + v.meta + '</div></div>' +
+                  '</div>';
                 }).join('');
                 if (info) info.textContent = page + ' / ' + totalPages + ' 페이지';
                 var btns = ['<button type="button" onclick="window.__setHomeVideoPage(' + (page - 1) + ')" ' + (page <= 1 ? 'disabled ' : '') + 'style="padding:6px 11px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;color:#14364a;font-size:12.5px;font-weight:700;cursor:pointer;' + (page <= 1 ? 'opacity:0.4;cursor:default;' : '') + '">이전</button>'];
@@ -966,8 +1000,6 @@
                 if (next < 1 || next > totalPages) return;
                 page = next;
                 render();
-                var sec = document.getElementById('homeVideoSection');
-                if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
               };
               render();
             })();
