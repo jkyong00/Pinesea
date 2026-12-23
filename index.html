@@ -2113,7 +2113,7 @@
   </div>
 
   <script>
-    function switchTab(id) {
+    function switchTab(id, fromHistory) {
       document.querySelectorAll('.tab-panel').forEach(function (el) {
         el.classList.toggle('active', el.id === 'tab-' + id);
       });
@@ -2121,15 +2121,48 @@
         btn.classList.toggle('active', btn.dataset.tab === id);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!fromHistory && window.history && history.pushState) {
+        var nextHash = id === 'home' ? '#home' : '#' + id;
+        if (location.hash !== nextHash) {
+          history.pushState({ tab: id }, '', nextHash);
+        }
+      }
     }
     function openModal(src, caption) {
       document.getElementById('modalImg').src = src;
       document.getElementById('modalCap').textContent = caption || '';
       document.getElementById('photoModal').classList.add('open');
+      if (window.history && history.pushState) {
+        history.pushState({ modal: 'photo' }, '', location.hash || '#home');
+      }
     }
     function closeModal() {
       document.getElementById('photoModal').classList.remove('open');
     }
+    // Keep browser Back button inside pinesea.kr (close modals -> previous tab -> home)
+    (function () {
+      if (window.history && history.replaceState && !history.state) {
+        var initTab = (location.hash || '').replace('#', '') || 'home';
+        if (!document.getElementById('tab-' + initTab)) initTab = 'home';
+        history.replaceState({ tab: initTab }, '', location.hash || '#home');
+        if (initTab !== 'home') switchTab(initTab, true);
+      }
+      window.addEventListener('popstate', function (e) {
+        var pm = document.getElementById('photoModal');
+        var vm = document.getElementById('homeVideoModal');
+        if (pm && pm.classList.contains('open')) {
+          pm.classList.remove('open');
+          return;
+        }
+        if (vm && vm.style.display === 'flex') {
+          if (window.__closeHomeVideoModal) window.__closeHomeVideoModal();
+          return;
+        }
+        var target = (e.state && e.state.tab) || (location.hash || '').replace('#', '') || 'home';
+        if (!document.getElementById('tab-' + target)) target = 'home';
+        switchTab(target, true);
+      });
+    })();
     // Cinematic auto-playing highlight reel (no external links!)
     var reelIdx = 0;
     var reelPlaying = true;
