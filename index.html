@@ -1088,7 +1088,7 @@
           <span id="homePhotoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 4 페이지</span>
         </div>
         <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">한 페이지에 <b>5장씩</b> 작게 보여요. 사진을 누르면 크게 열립니다.</div>
-        <div id="homePhotoGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;"></div>
+        <div id="homePhotoGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;"></div>
         <div id="homePhotoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
         <script>
           (function () {
@@ -1118,7 +1118,7 @@
               if (!grid || !pager) return;
               var slice = photos.slice((page - 1) * perPage, page * perPage);
               grid.innerHTML = slice.map(function (it) {
-                return '<div onclick="openModal(\'' + it.full + '\', \'' + it.cap + '\')" style="cursor:pointer;">' +
+                return '<div onclick="openModal(\'' + it.full + '\', \'' + it.cap + '\')" style="cursor:pointer;width:100%;max-width:190px;">' +
                   '<img src="' + it.thumb + '" alt="' + it.cap + '" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:' + it.pos + ';border-radius:10px;display:block;border:1px solid #e6ebf0;" />' +
                   '<div style="font-size:11px;color:#33414c;margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + it.cap + '</div>' +
                   '</div>';
