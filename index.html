@@ -239,10 +239,15 @@
         padding: 10px 12px;
         gap: 8px;
       }
-      .topbar-inner svg {
-        width: 40px;
-        height: 40px;
-        flex: 0 0 40px;
+      .topbar-inner .brand {
+        flex: 1;
+        min-width: 0;
+        gap: 8px !important;
+      }
+      .topbar-inner .brand > svg {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
       }
       #homeVideoGrid {
         gap: 6px !important;
@@ -992,8 +997,8 @@
         </div>
         <div style="margin-top:16px;" id="homeVideoSection">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <h3 style="margin:0;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 (총 8편)</h3>
-            <span id="homeVideoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 2 페이지</span>
+            <h3 style="margin:0;font-size:15px;color:#1d2730;">파인씨펜션 홍보 영상 (총 10편)</h3>
+            <span id="homeVideoPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:3px 10px;border-radius:999px;">1 / 4 페이지</span>
           </div>
           <div id="homeVideoGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;box-sizing:border-box;"></div>
           <div id="homeVideoPager" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap;"></div>
