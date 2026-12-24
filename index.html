@@ -994,6 +994,210 @@
       color: #b9c6d3;
       text-align: center;
     }
+    /* ===== 구도항 물때표 (tide widget) ===== */
+    .tide-card {
+      background: #ffffff;
+      border: 1px solid #d7e2e8;
+      border-top: 4px solid #e3a857;
+      border-radius: 16px;
+      padding: 16px 16px 13px;
+      margin: 14px 0;
+      color: var(--ink);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(8, 20, 42, 0.20);
+    }
+    .tide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tide-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .tide-title small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #9a6a1e;
+      margin-top: 1px;
+    }
+    .tide-date-chip {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tide-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .tide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .tide-badge.mul { background: #fdf3e2; color: #8a5310; border: 1px solid #f0d3a4; }
+    .tide-badge.diff { background: #f3f6f8; color: #46576a; border: 1px solid #d8e2ea; }
+    .tide-badge.state-in { background: #e4f2f9; color: #0f4c6b; border: 1px solid #b4d6e8; }
+    .tide-badge.state-out { background: #eef1f4; color: #394b5b; border: 1px solid #ccd8e1; }
+    .tide-today-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tide-stat {
+      border: 1px solid #e0e9ef;
+      background: #f7fafc;
+      border-radius: 11px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .tide-stat .k {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1d5d7a;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tide-stat .k.low { color: #8c5e3c; }
+    .tide-stat .v {
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+    .tide-stat .v .tl { display: block; white-space: nowrap; }
+    .tide-stat .v .tl small { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+    .tide-tip {
+      margin-top: 10px;
+      background: #fff8ec;
+      border: 1px solid #f0dcb8;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #6b4a16;
+    }
+    .tide-tip b { color: #8a4b0c; }
+    .tide-tip .rec {
+      display: block;
+      margin-top: 2px;
+      font-weight: 800;
+      color: #14364a;
+    }
+    .tide-table-wrap {
+      margin-top: 12px;
+      border: 1px solid #e0e8ee;
+      border-radius: 11px;
+      overflow: hidden;
+    }
+    table.tide-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12.5px;
+    }
+    .tide-table th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 3px;
+      text-align: center;
+    }
+    .tide-table td {
+      padding: 6px 3px;
+      text-align: center;
+      border-top: 1px solid #e8eef2;
+      font-variant-numeric: tabular-nums;
+      color: #2b3a46;
+      vertical-align: middle;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .tide-table tr.is-today td { background: #fff5e3; font-weight: 800; color: #14364a; }
+    .tide-table .t-date { font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .tide-table .t-dow { font-weight: 600; font-size: 11px; color: var(--muted); }
+    .tide-table .t-today-chip {
+      display: inline-block;
+      margin-left: 3px;
+      background: #e3a857;
+      color: #10203d;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 1px 5px;
+      vertical-align: 1px;
+    }
+    .tide-table .t-mul { font-size: 11.5px; font-weight: 700; color: #7a5518; }
+    .tide-table tr.is-today .t-mul { color: #8a4b0c; }
+    .tide-table .t-ev { display: block; white-space: nowrap; font-size: 12.5px; }
+    .tide-table .t-ev b { font-weight: 800; color: #14364a; }
+    .tide-table .t-ev small { font-size: 10.5px; font-weight: 600; color: #7a8a96; margin-left: 2px; }
+    .tide-table .t-none { color: #a3b0bb; }
+    .tide-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .tide-btn {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      min-height: 44px;
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.35;
+    }
+    .tide-btn.gold { background: #e3a857; color: #10203d; }
+    .tide-btn.outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+    .tide-credit {
+      margin-top: 9px;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: #788792;
+    }
+    .tide-msg { font-size: 13px; line-height: 1.6; color: var(--muted); padding: 6px 0 2px; }
+    .tide-home { margin-top: 12px; padding: 14px 14px 12px; }
+    .tide-home .tide-title { font-size: 16px; }
+    .tide-home .tide-stat .v { font-size: 14px; }
+    .tide-home .tide-actions { margin-top: 10px; }
+    .tide-home .tide-btn { font-size: 13px; padding: 10px 8px; flex: 1 1 140px; }
+    @media (max-width: 380px) {
+      .tide-card { padding: 13px 11px 11px; }
+      .tide-table { font-size: 11.5px; }
+      .tide-table .t-ev { font-size: 11.5px; }
+      .tide-stat .v { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -1056,6 +1260,22 @@
         </div>
       </div>
       <p class="sample-note">※ 노을·객실·바베큐·수영장·갯벌체험 사진은 실제 현장 사진이며, 반려견 이미지만 예시입니다.</p>
+
+      <!-- 🦀 오늘의 구도항 물때 (홈 첫 화면 · 누르지 않아도 바로 보임) -->
+      <div class="tide-card tide-home" id="tideHomeCard">
+        <div class="tide-head">
+          <h3 class="tide-title">🦀 오늘의 구도항 물때 <small>갯벌체험 추천 시간 · 서산 팔봉 구도항</small></h3>
+          <span class="tide-date-chip" id="tideHomeDate">불러오는 중…</span>
+        </div>
+        <div id="tideHomeBody" class="tide-body">
+          <div class="tide-msg">오늘의 물때를 불러오는 중입니다…</div>
+        </div>
+        <div class="tide-actions">
+          <a class="tide-btn gold" href="https://www.badatime.com/363/tide" target="_blank" rel="noopener">실시간 바다타임 바로가기 →</a>
+          <button type="button" class="tide-btn outline" onclick="switchTab('experience')">7일 물때표 보기 →</button>
+        </div>
+        <div class="tide-credit">출처: 해양수산부 국립해양조사원 조석예보(태안 기준, 공공누리 제1유형) · 현장과 기상에 따라 다소 차이가 있을 수 있습니다.</div>
+      </div>
 
       <div class="info-card" style="margin-top:0;margin-bottom:14px;background:linear-gradient(135deg,#ffffff 0%,#f5f8f6 100%);border-color:#d4e2dc;">
         <h3 style="margin-bottom:8px;">동창모임 · 밴드모임 · 각종 가족 행사 · 3,000여 평 독채 휴식</h3>
@@ -2221,6 +2441,20 @@
 
     <!-- 체험·시설 -->
     <section id="tab-experience" class="tab-panel">
+      <!-- 🦀 구도항 실시간 물때표 (갯벌체험 추천 시간) -->
+      <div class="tide-card" id="tideExpCard" style="margin-top:0;">
+        <div class="tide-head">
+          <h3 class="tide-title">🦀 구도항 실시간 물때표 <small>(갯벌체험 추천 시간)</small></h3>
+          <span class="tide-date-chip" id="tideExpDate">불러오는 중…</span>
+        </div>
+        <div id="tideExpBody" class="tide-body">
+          <div class="tide-msg">오늘의 물때를 불러오는 중입니다…</div>
+        </div>
+        <div class="tide-actions">
+          <a class="tide-btn gold" href="https://www.badatime.com/363/tide" target="_blank" rel="noopener">실시간 바다타임 구도항 물때표 보기 →</a>
+        </div>
+        <div class="tide-credit">출처: 해양수산부 국립해양조사원 조석예보(태안 기준, 공공누리 제1유형) · 현장과 기상에 따라 다소 차이가 있을 수 있습니다.</div>
+      </div>
       <h2 class="section-title">체험 &amp; 부대시설</h2>
       <div class="info-card" style="margin-top:0;margin-bottom:14px;">
         <h3>시설 / 서비스</h3>
@@ -2905,6 +3139,153 @@
         if (upd) upd.textContent = st.updated_at ? ('마지막 수정: ' + st.updated_at) : '';
         card.hidden = false;
       }
+    })();
+  </script>
+  <script>
+    /* 🦀 구도항 물때표 (국립해양조사원 조석예보 · 태안 기준 · data/tide-gudo.json) */
+    (function () {
+      var TIDE_URL = 'data/tide-gudo.json';
+      var WD = ['일', '월', '화', '수', '목', '금', '토'];
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function parseMin(t) { var p = String(t).split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+      function fmtMin(m) { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+      function kstNow() {
+        var n = new Date();
+        return new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 540 * 60000);
+      }
+      function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+      function dnum(dk) { var p = dk.split('-'); return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)); }
+      function mulLabel(day) {
+        if (day.mulNo == null) return day.mul || day.sari || '';
+        return (day.sari ? day.sari + ' ' : '') + day.mulNo + '물';
+      }
+      function prettyDate(day) { var p = day.date.split('-'); return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일 (' + day.weekday + ')'; }
+      function buildEvents(days) {
+        var evs = [];
+        days.forEach(function (day) {
+          (day.high || []).forEach(function (e) { evs.push({ type: 'high', date: day.date, min: parseMin(e[0]), t: e[0], lv: e[1] }); });
+          (day.low || []).forEach(function (e) { evs.push({ type: 'low', date: day.date, min: parseMin(e[0]), t: e[0], lv: e[1] }); });
+        });
+        evs.sort(function (a, b) { return a.date === b.date ? a.min - b.min : (a.date < b.date ? -1 : 1); });
+        return evs;
+      }
+      function tideState(evs, todayKey, nowMin) {
+        var prev = null, next = null;
+        for (var i = 0; i < evs.length; i++) {
+          var e = evs[i];
+          if (e.date < todayKey || (e.date === todayKey && e.min <= nowMin)) prev = e;
+          else { next = e; break; }
+        }
+        var state = '';
+        if (prev) state = prev.type === 'low' ? '들물' : '날물';
+        else if (next) state = next.type === 'high' ? '들물' : '날물';
+        return { prev: prev, next: next, state: state };
+      }
+      function daySuffix(dk, todayKey) {
+        if (!dk || dk === todayKey) return '';
+        var diff = Math.round((dnum(dk) - dnum(todayKey)) / 86400000);
+        if (diff === 1) return ' (내일)';
+        var p = dk.split('-');
+        return ' (' + parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + ')';
+      }
+      function evList(list) {
+        if (!list || !list.length) return '<span class="tl t-none">-</span>';
+        return list.map(function (e) { return '<span class="tl">' + esc(e[0]) + '<small>(' + esc(e[1]) + 'm)</small></span>'; }).join('');
+      }
+      function evTable(list) {
+        if (!list || !list.length) return '<span class="t-ev t-none">-</span>';
+        return list.map(function (e) { return '<span class="t-ev"><b>' + esc(e[0]) + '</b><small>' + esc(e[1]) + '</small></span>'; }).join('');
+      }
+      function recommend(day) {
+        return (day.low || []).map(function (e) { var m = parseMin(e[0]); return fmtMin(m - 120) + '~' + fmtMin(m + 120); });
+      }
+      function todayBlock(day, st, todayKey) {
+        var h = '';
+        h += '<div class="tide-badges">';
+        h += '<span class="tide-badge mul">' + esc(mulLabel(day)) + '</span>';
+        if (st.state) {
+          var nxt = st.next ? (' · 다음 ' + (st.next.type === 'high' ? '만조' : '간조') + ' ' + esc(st.next.t) + daySuffix(st.next.date, todayKey)) : '';
+          h += '<span class="tide-badge ' + (st.state === '들물' ? 'state-in' : 'state-out') + '">🌊 지금 ' + st.state + nxt + '</span>';
+        }
+        if (day.diff) h += '<span class="tide-badge diff">간만의 차 ' + esc(day.diff) + 'm</span>';
+        h += '</div>';
+        h += '<div class="tide-today-grid">';
+        h += '<div class="tide-stat"><div class="k">▲ 만조</div><div class="v">' + evList(day.high) + '</div></div>';
+        h += '<div class="tide-stat"><div class="k low">▼ 간조</div><div class="v">' + evList(day.low) + '</div></div>';
+        h += '</div>';
+        var recs = recommend(day);
+        h += '<div class="tide-tip">보통 <b>간조(물이 가장 많이 빠지는 시각) 전후 약 2시간</b>이 갯벌체험하기 가장 좋아요!';
+        if (recs.length) h += '<span class="rec">오늘 추천 시간: ' + recs.join(' · ') + ' (간조 ' + (day.low || []).map(function (e) { return esc(e[0]); }).join(' · ') + ' 기준)</span>';
+        h += '</div>';
+        return h;
+      }
+      function weekTable(days, todayKey) {
+        var h = '<div class="tide-table-wrap"><table class="tide-table">';
+        h += '<colgroup><col style="width:33%"><col style="width:33.5%"><col style="width:33.5%"></colgroup>';
+        h += '<thead><tr><th>날짜 · 물때</th><th>▲ 만조</th><th>▼ 간조</th></tr></thead><tbody>';
+        days.forEach(function (day) {
+          var p = day.date.split('-');
+          var isToday = day.date === todayKey;
+          h += '<tr' + (isToday ? ' class="is-today"' : '') + '>';
+          h += '<td><span class="t-date">' + parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + ' <span class="t-dow">(' + esc(day.weekday) + ')</span></span>';
+          if (isToday) h += '<span class="t-today-chip">오늘</span>';
+          h += '<span class="t-mul" style="display:block">' + esc(mulLabel(day)) + '</span></td>';
+          h += '<td>' + evTable(day.high) + '</td>';
+          h += '<td>' + evTable(day.low) + '</td>';
+          h += '</tr>';
+        });
+        h += '</tbody></table></div>';
+        return h;
+      }
+      function showMessage(msg) {
+        var hb = document.getElementById('tideHomeBody');
+        var eb = document.getElementById('tideExpBody');
+        if (hb) hb.innerHTML = '<div class="tide-msg">' + esc(msg) + '</div>';
+        if (eb) eb.innerHTML = '<div class="tide-msg">' + esc(msg) + '</div>';
+      }
+      function render(data) {
+        var days = (data && data.days) || [];
+        var now = kstNow();
+        var todayKey = dateKey(now);
+        var nowMin = now.getHours() * 60 + now.getMinutes();
+        var idx = -1;
+        for (var i = 0; i < days.length; i++) { if (days[i].date === todayKey) { idx = i; break; } }
+        var homeDate = document.getElementById('tideHomeDate');
+        var expDate = document.getElementById('tideExpDate');
+        var todayLabel = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WD[now.getDay()] + ')';
+        if (idx < 0) {
+          if (homeDate) homeDate.textContent = todayLabel;
+          if (expDate) expDate.textContent = todayLabel;
+          showMessage(todayLabel + ' 물때 데이터는 준비 중입니다. 아래 바다타임에서 실시간 물때를 확인해 주세요.');
+          return;
+        }
+        var today = days[idx];
+        var chip = prettyDate(today) + ' · 음력 ' + today.lunar;
+        if (homeDate) homeDate.textContent = chip;
+        if (expDate) expDate.textContent = chip;
+        var evs = buildEvents(days);
+        var st = tideState(evs, todayKey, nowMin);
+        var block = todayBlock(today, st, todayKey);
+        var hb = document.getElementById('tideHomeBody');
+        var eb = document.getElementById('tideExpBody');
+        if (hb) hb.innerHTML = block;
+        if (eb) eb.innerHTML = block + weekTable(days.slice(idx, Math.min(days.length, idx + 7)), todayKey);
+      }
+      function load() {
+        fetch(TIDE_URL, { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(render)
+          .catch(function () {
+            showMessage('물때 정보를 불러오지 못했습니다. 아래 바다타임 버튼에서 구도항 실시간 물때표를 확인해 주세요.');
+          });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+      else load();
     })();
   </script>
 </body>
