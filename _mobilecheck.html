@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile check (temporary)</title>
+<style>body{margin:0;background:#222;display:flex;gap:16px;padding:16px;width:max-content;}iframe{width:390px;height:2500px;border:0;background:#fff;flex:0 0 auto;}</style></head>
+<body>
+<iframe id="f1" src="/index.html#nearby"></iframe>
+<iframe id="f2" src="/index.html#nearby"></iframe>
+<script>
+document.getElementById('f2').addEventListener('load', function () {
+  var fr = this;
+  setTimeout(function () { try { fr.contentWindow.__setNearbyPage(2); } catch (e) {} }, 400);
+});
+</script>
+</body></html>
