@@ -1393,6 +1393,7 @@
       <button type="button" data-tab="experience" onclick="switchTab('experience')">체험·시설</button>
       <button type="button" data-tab="pet" onclick="switchTab('pet')">애견동반</button>
       <button type="button" data-tab="nearby" onclick="switchTab('nearby')">주변 볼거리</button>
+      <button type="button" data-tab="tide" onclick="switchTab('tide')">물때표</button>
       <button type="button" data-tab="location" onclick="switchTab('location')">오시는길</button>
     </nav>
   </header>
@@ -1426,7 +1427,7 @@
         </div>
         <div class="tide-actions">
           <a class="tide-btn gold" href="https://www.badatime.com/363/tide" target="_blank" rel="noopener">실시간 바다타임 바로가기 →</a>
-          <button type="button" class="tide-btn outline" onclick="switchTab('experience')">7일 물때표 보기 →</button>
+          <button type="button" class="tide-btn outline" onclick="switchTab('tide')">7일 물때표 보기 →</button>
         </div>
         <div class="tide-credit">출처: 해양수산부 국립해양조사원 조석예보(태안 기준, 공공누리 제1유형) · 현장과 기상에 따라 다소 차이가 있을 수 있습니다.</div>
       </div>
@@ -2595,20 +2596,6 @@
 
     <!-- 체험·시설 -->
     <section id="tab-experience" class="tab-panel">
-      <!-- 🦀 구도항 실시간 물때표 (갯벌체험 추천 시간) -->
-      <div class="tide-card" id="tideExpCard" style="margin-top:0;">
-        <div class="tide-head">
-          <h3 class="tide-title">🦀 구도항 실시간 물때표 <small>(갯벌체험 추천 시간)</small></h3>
-          <span class="tide-date-chip" id="tideExpDate">불러오는 중…</span>
-        </div>
-        <div id="tideExpBody" class="tide-body">
-          <div class="tide-msg">오늘의 물때를 불러오는 중입니다…</div>
-        </div>
-        <div class="tide-actions">
-          <a class="tide-btn gold" href="https://www.badatime.com/363/tide" target="_blank" rel="noopener">실시간 바다타임 구도항 물때표 보기 →</a>
-        </div>
-        <div class="tide-credit">출처: 해양수산부 국립해양조사원 조석예보(태안 기준, 공공누리 제1유형) · 현장과 기상에 따라 다소 차이가 있을 수 있습니다.</div>
-      </div>
       <h2 class="section-title">체험 &amp; 부대시설</h2>
       <div class="info-card" style="margin-top:0;margin-bottom:14px;">
         <h3>시설 / 서비스</h3>
@@ -2988,6 +2975,24 @@
           render();
         })();
       </script>
+    </section>
+
+    <!-- 물때표 (구도항 실시간 물때표 전용 탭) -->
+    <section id="tab-tide" class="tab-panel">
+      <h2 class="section-title">🦀 구도항 실시간 물때표</h2>
+      <div class="tide-card" id="tideExpCard" style="margin-top:0;">
+        <div class="tide-head">
+          <h3 class="tide-title">🦀 구도항 실시간 물때표 <small>(갯벌체험 추천 시간)</small></h3>
+          <span class="tide-date-chip" id="tideExpDate">불러오는 중…</span>
+        </div>
+        <div id="tideExpBody" class="tide-body">
+          <div class="tide-msg">오늘의 물때를 불러오는 중입니다…</div>
+        </div>
+        <div class="tide-actions">
+          <a class="tide-btn gold" href="https://www.badatime.com/363/tide" target="_blank" rel="noopener">실시간 바다타임 구도항 물때표 보기 →</a>
+        </div>
+        <div class="tide-credit">출처: 해양수산부 국립해양조사원 조석예보(태안 기준, 공공누리 제1유형) · 현장과 기상에 따라 다소 차이가 있을 수 있습니다.</div>
+      </div>
     </section>
   </main>
 
