@@ -1198,6 +1198,160 @@
       .tide-table .t-ev { font-size: 11.5px; }
       .tide-stat .v { font-size: 14px; }
     }
+    /* ===== 유네스코 세계자연유산 가로림만 팝업 ===== */
+    .unesco-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(7, 15, 28, 0.74);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .unesco-overlay.open { display: flex; }
+    .unesco-dialog {
+      width: min(430px, 100%);
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid rgba(227, 168, 87, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    .unesco-photo {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #13284d;
+      overflow: hidden;
+      border-radius: 19px 19px 0 0;
+    }
+    .unesco-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 68%;
+      display: block;
+    }
+    .unesco-close-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      background: rgba(12, 26, 44, 0.55);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .unesco-body { padding: 16px 18px 16px; text-align: center; }
+    .unesco-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #a8782c;
+      margin-bottom: 4px;
+    }
+    .unesco-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .unesco-sub {
+      margin: 2px 0 10px;
+      font-family: 'Nanum Myeongjo', 'Gowun Batang', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1d5d7a;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .unesco-text {
+      margin: 0 0 8px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #33414c;
+      text-align: left;
+    }
+    .unesco-text b { color: #14364a; }
+    .unesco-text.eco {
+      background: #f2f8f5;
+      border: 1px solid #cfe4d8;
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: #244a3b;
+    }
+    .unesco-text.eco b { color: #14512f; }
+    .unesco-feats {
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #14364a;
+      background: #f7f4ee;
+      border: 1px solid #eadfce;
+      border-radius: 10px;
+      padding: 8px 9px;
+      line-height: 1.6;
+    }
+    .unesco-addr {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #4a5a68;
+      line-height: 1.5;
+    }
+    .unesco-actions { display: flex; flex-direction: column; gap: 7px; }
+    .unesco-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #14364a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .unesco-btn-row { display: flex; gap: 7px; }
+    .unesco-btn-ghost {
+      flex: 1;
+      min-height: 42px;
+      padding: 9px 8px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1.5px solid #cfdae2;
+      color: #33414c;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .unesco-btn-ghost.close { background: #f3f6f8; }
+    @media (max-width: 380px) {
+      .unesco-body { padding: 14px 14px 13px; }
+      .unesco-title { font-size: 17px; }
+      .unesco-sub { font-size: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -2854,6 +3008,75 @@
       <button type="button" class="modal-close" onclick="closeModal()">닫기</button>
     </div>
   </div>
+
+  <!-- 🌊 유네스코 세계자연유산 가로림만 팝업 (사진·글씨 분리 배치) -->
+  <div id="unescoModal" class="unesco-overlay" role="dialog" aria-modal="true" aria-labelledby="unescoTitle" onclick="if(event.target===this)closeUnescoPopup()">
+    <div class="unesco-dialog">
+      <div class="unesco-photo">
+        <img src="gallery-mudflat-family.jpg" alt="서산 가로림만 갯벌과 펜션 앞 갯벌체험 풍경" />
+        <button type="button" class="unesco-close-x" aria-label="팝업 닫기" onclick="closeUnescoPopup()">✕</button>
+      </div>
+      <div class="unesco-body">
+        <div class="unesco-eyebrow">UNESCO WORLD NATURAL HERITAGE · 서산 가로림만</div>
+        <h2 class="unesco-title" id="unescoTitle">🌊 유네스코 세계자연유산 등재</h2>
+        <div class="unesco-sub">서산 가로림만 갯벌</div>
+        <p class="unesco-text">2026년 7월 25일 유네스코 세계유산위원회에서 서산 가로림만 갯벌이 <b>'한국의 갯벌'</b> 세계자연유산으로 공식 확대 등재되었습니다.</p>
+        <p class="unesco-text eco"><b>점박이물범과 수많은 철새가 찾아오는 세계적 생태·철새 도래지!</b><br />펜션 바로 앞 가로림만 갯벌체험과 천수만 서산버드랜드까지 함께 만나 보세요.</p>
+        <div class="unesco-feats">전 객실 오션뷰 독채 · 3,000여 평 넓은 부지 · 애견동반 · 밴드/가족모임</div>
+        <p class="unesco-addr">📍 충남 서산시 팔봉면 호리영살길 122 · 010-5788-1967</p>
+        <div class="unesco-actions">
+          <button type="button" class="unesco-btn-primary" onclick="unescoGoNearby()">주변 볼거리 보기 →</button>
+          <div class="unesco-btn-row">
+            <button type="button" class="unesco-btn-ghost" onclick="unescoHideToday()">오늘 하루 보지 않기</button>
+            <button type="button" class="unesco-btn-ghost close" onclick="closeUnescoPopup()">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /* 🌊 유네스코 가로림만 팝업 제어 (하루 숨기기 · ESC · 바깥 탭 닫기) */
+    (function () {
+      var KEY = 'pinesea_unesco_hide_date';
+      function kstKey() {
+        var n = new Date();
+        var k = new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 540 * 60000);
+        function p(x) { return (x < 10 ? '0' : '') + x; }
+        return k.getFullYear() + '-' + p(k.getMonth() + 1) + '-' + p(k.getDate());
+      }
+      window.openUnescoPopup = function () {
+        var m = document.getElementById('unescoModal');
+        if (!m) return;
+        m.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+      window.closeUnescoPopup = function () {
+        var m = document.getElementById('unescoModal');
+        if (!m) return;
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      window.unescoHideToday = function () {
+        try { localStorage.setItem(KEY, kstKey()); } catch (e) {}
+        window.closeUnescoPopup();
+      };
+      window.unescoGoNearby = function () {
+        window.closeUnescoPopup();
+        if (typeof window.switchTab === 'function') window.switchTab('nearby');
+      };
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          var m = document.getElementById('unescoModal');
+          if (m && m.classList.contains('open')) window.closeUnescoPopup();
+        }
+      });
+      var hiddenToday = false;
+      try { hiddenToday = localStorage.getItem(KEY) === kstKey(); } catch (e) {}
+      if (!hiddenToday) {
+        setTimeout(window.openUnescoPopup, 150);
+      }
+    })();
+  </script>
 
   <script>
     function switchTab(id, fromHistory) {
