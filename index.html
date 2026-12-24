@@ -834,6 +834,166 @@
       line-height: 1.6; background: #e9f7ee; border: 1.5px solid #9fd8b3; color: #145a32;
     }
     .book-msg.err { background: #fdeeee; border-color: #efb3ad; color: #9c2a20; }
+
+    /* ── 주변 볼거리 (6곳씩 2페이지) ── */
+    .nearby-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .nearby-head-title { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .nearby-head-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+    .nearby-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .nearby-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .nearby-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .nearby-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(10, 28, 44, 0.18);
+    }
+    .nb-photo { position: relative; background: #dce7ec; }
+    .nb-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .nb-badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(16, 42, 60, 0.88);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .nb-num {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #e3a857;
+      color: #10203d;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .nb-body {
+      padding: 14px 15px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .nb-body h3 {
+      margin: 0 0 3px;
+      font-size: 17.5px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .nb-addr {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
+    }
+    .nb-addr a {
+      color: var(--ocean);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid #b8d3e0;
+      white-space: nowrap;
+    }
+    .nb-desc {
+      margin: 0 0 9px;
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: #33414c;
+    }
+    .nb-tip {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #6b3f16;
+      background: #fff7ed;
+      border: 1px solid #f0dcc2;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .nb-credit {
+      margin-top: auto;
+      font-size: 10px;
+      color: #98a5b0;
+      line-height: 1.5;
+    }
+    .nb-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .nb-pager button {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid #cfd8e3;
+      background: #fff;
+      color: #14364a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nb-pager button.active {
+      background: #14364a;
+      border-color: #14364a;
+      color: #fff;
+    }
+    .nb-pager button:disabled { opacity: 0.35; cursor: default; }
+    .nb-pager-info {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e8eef3;
+      margin: 0 4px;
+    }
+    .nearby-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #b9c6d3;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -875,6 +1035,7 @@
       <button type="button" data-tab="experience" onclick="switchTab('experience')">체험·시설</button>
       <button type="button" data-tab="pet" onclick="switchTab('pet')">애견동반</button>
       <button type="button" data-tab="location" onclick="switchTab('location')">오시는길</button>
+      <button type="button" data-tab="nearby" onclick="switchTab('nearby')">주변 볼거리</button>
     </nav>
   </header>
 
@@ -2188,8 +2349,184 @@
         <div class="info-row"><b>팔봉산</b><span>서산 대표 명산 트레킹</span></div>
         <div class="info-row"><b>삼길포항</b><span>신선한 회·수산시장 드라이브</span></div>
         <div class="info-row"><b>서산 해미읍성</b><span>조선시대 읍성 산책·역사 나들이</span></div>
+        <div style="margin-top:12px;text-align:center;">
+          <button type="button" class="btn-primary" style="padding:10px 20px;font-size:13px;" onclick="switchTab('nearby')">주변 볼거리 11곳 사진으로 보기 →</button>
+        </div>
       </div>
     </section>
+
+    <!-- 주변 볼거리 (6곳 × 2페이지) -->
+    <section id="tab-nearby" class="tab-panel">
+      <h2 class="section-title">🗺️ 주변 볼거리 · 가볼만한 곳</h2>
+      <div class="nearby-head">
+        <div>
+          <div class="nearby-head-title">서산 파인씨펜션에서 가까운 11곳</div>
+          <div class="nearby-head-sub">출발지: 충남 서산시 팔봉면 호리영살길 122 · 차량 이동 거리·시간은 TMAP 실시간 교통 기준(약 OO분)</div>
+        </div>
+        <span id="nearbyPageInfo" style="font-size:12px;font-weight:700;color:#14364a;background:#eef4f9;padding:5px 11px;border-radius:999px;">1 / 2 페이지 (총 11곳)</span>
+      </div>
+      <div id="nearbyGrid" class="nearby-grid"></div>
+      <div id="nearbyPager" class="nb-pager"></div>
+      <div class="nearby-note">※ 운영시간·입장료는 계절과 현장 사정에 따라 달라질 수 있으니 방문 전 확인해 주세요. 사진은 상업적 이용이 허용된 공공누리 제1유형 · CC 라이선스 사진이며 출처를 카드 하단에 표기했습니다.</div>
+      <div style="margin-top:16px;text-align:center;">
+        <button type="button" class="btn-primary" style="padding:10px 20px;font-size:13px;" onclick="switchTab('booking')">예약 문의하기 →</button>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var places = [
+          {
+            no: 1, name: '주벅배전망대', img: 'images/nearby/01-jubukbae.jpg',
+            time: '약 7분', km: '3.7km',
+            addr: '충남 서산시 팔봉면 호리 320-18 (범머리길)',
+            mapq: '주벅배전망대',
+            desc: '바다를 한눈에 담는 배 모양의 1·2층 전망대. 짙은 소나무 숲과 푸른 가로림만이 어우러진 숨은 사진 명소로, 서산 아라메길 4코스(구도범머리길) 구간과 이어집니다. 데크길을 따라 바다 위를 산책할 수 있어요.',
+            tip: '💡 상시 개방 · 무료 · 주차 소형 5대 내외로 협소 · 일몰 시간대 추천 (※ 주벅대전망대·아라매길전망대로도 불려요)',
+            credit: 'Photo: 한국관광공사 (공공누리 제1유형)'
+          },
+          {
+            no: 2, name: '간월암', img: 'images/nearby/02-ganwolam.jpg',
+            time: '약 60분', km: '38.5km',
+            addr: '충남 서산시 부석면 간월도1길 119-29',
+            mapq: '간월암',
+            desc: '물이 빠지면 바닷길이 열려 걸어서 들어가는 바다 위 암자. 고려 말 무학대사가 머물렀다는 전설이 전해지고, 간조 때 드러나는 갯길과 해 질 녘 낙조가 절경입니다.',
+            tip: '💡 입장료·주차 무료 · 물때(간조)에 맞춰야 도보 입도 가능 · 일몰 후 폐문 · 반려동물 출입 금지',
+            credit: 'Photo: 서산시청 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 3, name: '천리포수목원', img: 'images/nearby/03-chollipo.jpg',
+            time: '약 43분', km: '32.2km',
+            addr: '충남 태안군 소원면 천리포1길 187',
+            mapq: '천리포수목원',
+            desc: '미국 태생으로 한국에 귀화한 민병갈 박사가 1962년부터 가꾼 국내 첫 민간 수목원. 목련·동백·호랑가시나무 등 세계 각지의 식물과 바다가 맞닿은 정원이 사계절 내내 아름답습니다.',
+            tip: '💡 동절기 09:00~17:00(입장마감 16:00) / 하절기 09:00~18:00 · 성인 13,000원(4~5월 15,000원) · 연중무휴',
+            credit: 'Photo: 한국관광공사 (공공누리 제1유형)'
+          },
+          {
+            no: 4, name: '삼길포항', img: 'images/nearby/04-samgilpo.jpg',
+            time: '약 56분', km: '36.7km',
+            addr: '충남 서산시 대산읍 삼길포1로 (화곡리 1891)',
+            mapq: '삼길포항',
+            desc: '대산읍을 대표하는 어항이자 서산 9경 중 하나. 어선이 오가는 포구와 방파제 등대, 활기찬 수산시장이 어우러져 제철 해산물과 회를 맛보기 좋은 코스입니다.',
+            tip: '💡 상시 개방 · 무료 · 주차 가능 · 방파제 일몰이 아름다워요',
+            credit: 'Photo: 서산시청 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 5, name: '신진도항', img: 'images/nearby/05-sinjindo.jpg',
+            time: '약 49분', km: '33.8km',
+            addr: '충남 태안군 근흥면 신진부두길 (신진도리 75-12)',
+            mapq: '신진도항',
+            desc: '태안반도 끝자락의 국가어항. 꽃게·주꾸미·멸치 집산지로 어선 가득한 포구 풍경이 정겹고, 마도방파제 일몰과 가의도·옹도 유람선으로도 유명합니다.',
+            tip: '💡 상시 개방 · 주차 가능 · 유람선 운항은 날씨·시즌 확인 (041-670-2772)',
+            credit: 'Photo: 한국관광공사 (공공누리 제1유형)'
+          },
+          {
+            no: 6, name: '서산한우목장', img: 'images/nearby/06-hanwoo.jpg',
+            time: '약 54분', km: '33.4km',
+            addr: '충남 서산시 운산면 용현리 산 8-60 (해운로 620)',
+            mapq: '서산한우목장 웰빙산책로',
+            desc: '완만한 초지 구릉 위에 한우가 뛰노는 ‘한국의 작은 알프스’. 2.1km 무장애 데크 산책로(약 30분~1시간)를 따라 오르면 목장과 서해 바다까지 탁 트인 전망이 펼쳐집니다.',
+            tip: '💡 무료 · 전용 주차장(112대) · 08:00~19:00(동절기 단축) · 데크 밖 초지 출입·외부 음식 반입 금지',
+            credit: 'Photo: 서산시청 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 7, name: '해미읍성', img: 'images/nearby/07-haemi.jpg',
+            time: '약 47분', km: '31.4km',
+            addr: '충남 서산시 해미면 남문2로 143',
+            mapq: '해미읍성',
+            desc: '조선 성종 22년(1491)에 쌓은 충남 대표 읍성(사적 제116호). 약 1.8km 성곽을 따라 걸으며 남문·동문·서문과 회화나무, 감옥터를 둘러볼 수 있고 2014년 교황 방문지로도 알려져 있습니다.',
+            tip: '💡 06:00~19:00 개방 · 무료 · 주차장 있음',
+            credit: 'Photo: 서산시청 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 8, name: '개심사', img: 'images/nearby/08-gaesimsa.jpg',
+            time: '약 56분', km: '35.1km',
+            addr: '충남 서산시 운산면 개심사로 321-86',
+            mapq: '개심사',
+            desc: '상왕산 자락의 고찰로 충남 4대 사찰 중 하나. 백제 의자왕 14년(654) 창건 전설을 간직한 보물 대웅전과 심검당이 고즈넉하고, 봄 벚꽃과 가을 단풍이 특히 곱습니다.',
+            tip: '💡 상시 개방 · 연중무휴 · 입장료 무료 · 주차 가능 (041-688-2256)',
+            credit: 'Photo: 서산시청 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 9, name: '서산버드랜드', img: 'images/nearby/09-birdland.jpg',
+            time: '약 57분', km: '34.7km',
+            addr: '충남 서산시 부석면 천수만로 655-73',
+            mapq: '서산버드랜드',
+            desc: '철새 도래지 천수만에 자리한 철새 생태 테마공원. 철새박물관과 탐조대에서 노랑부리백로 등 다양한 철새를 만날 수 있어 겨울 탐조 여행지로 좋습니다.',
+            tip: '💡 하절기 10:00~18:00 / 동절기 10:00~17:00(입장마감 1시간 전) · 매주 월요일 휴관 · 성인 3,000원(12세 이하 무료)',
+            credit: 'Photo: Bb7455 · Wikimedia Commons · CC BY-SA 4.0'
+          },
+          {
+            no: 10, name: '웅도바닷길', img: 'images/nearby/10-ungdo.jpg',
+            time: '약 59분', km: '35.1km',
+            addr: '충남 서산시 대산읍 웅도리 (유두1·2교)',
+            mapq: '웅도',
+            desc: '유네스코 세계자연유산 ‘한국의 갯벌’에 포함된 가로림만 한가운데의 섬. 2026년 3월 새 유두1·2교가 열려 물때와 상관없이 드나들 수 있고, 썰물 때 광활한 갯벌이 드러납니다.',
+            tip: '💡 갯벌 체험은 간조 시간에 · 바지락 캐기 등 어촌체험마을 041-666-0997',
+            credit: 'Photo: 가로림만 인근 풍경 (실제 현장 사진 교체 예정)'
+          },
+          {
+            no: 11, name: '왕산포구', img: 'images/nearby/11-wangsanpo.jpg',
+            time: '약 37분', km: '21.1km',
+            addr: '충남 서산시 지곡면 중왕리',
+            mapq: '왕산포구',
+            desc: '가로림만을 마주한 조용한 포구. 해안 데크 산책로와 팔각정에서 포구 전체를 내려다볼 수 있고, 썰물 때는 안섬까지 길이 생겨 걸어 들어갈 수 있습니다.',
+            tip: '💡 상시 개방 · 무료 · 주차 20대 · 바지락 갯벌체험 8세 이상 10,000원(물품대여 2,000원) · 5~6월 갯마을 축제',
+            credit: 'Photo: 한국관광공사 (공공누리 제1유형)'
+          }
+        ];
+        var perPage = 6;
+        var page = 1;
+        var totalPages = Math.ceil(places.length / perPage);
+        var grid = document.getElementById('nearbyGrid');
+        var pager = document.getElementById('nearbyPager');
+        var info = document.getElementById('nearbyPageInfo');
+
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function render() {
+          if (!grid || !pager) return;
+          var start = (page - 1) * perPage;
+          var slice = places.slice(start, start + perPage);
+          grid.innerHTML = slice.map(function (p) {
+            var mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(p.mapq || p.name);
+            return '<article class="nearby-card">' +
+              '<div class="nb-photo">' +
+                '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" />' +
+                '<span class="nb-badge">🚗 ' + esc(p.time) + ' · ' + esc(p.km) + '</span>' +
+                '<span class="nb-num">' + p.no + '</span>' +
+              '</div>' +
+              '<div class="nb-body">' +
+                '<h3>' + esc(p.name) + '</h3>' +
+                '<div class="nb-addr">📍 ' + esc(p.addr) + ' <a href="' + mapUrl + '" target="_blank" rel="noopener">지도</a></div>' +
+                '<p class="nb-desc">' + esc(p.desc) + '</p>' +
+                '<div class="nb-tip">' + esc(p.tip) + '</div>' +
+                '<div class="nb-credit">' + esc(p.credit) + '</div>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+          if (info) info.textContent = page + ' / ' + totalPages + ' 페이지 (총 ' + places.length + '곳)';
+
+          var btns = [];
+          btns.push('<button type="button" aria-label="이전 페이지" onclick="window.__setNearbyPage(' + (page - 1) + ')"' + (page <= 1 ? ' disabled' : '') + '>◀</button>');
+          for (var i = 1; i <= totalPages; i++) {
+            btns.push('<button type="button" class="' + (i === page ? 'active' : '') + '" aria-label="' + i + '페이지" onclick="window.__setNearbyPage(' + i + ')">' + i + '</button>');
+          }
+          btns.push('<button type="button" aria-label="다음 페이지" onclick="window.__setNearbyPage(' + (page + 1) + ')"' + (page >= totalPages ? ' disabled' : '') + '>▶</button>');
+          btns.push('<span class="nb-pager-info">' + page + ' / ' + totalPages + ' 페이지</span>');
+          pager.innerHTML = btns.join('');
+        }
+        window.__setNearbyPage = function (next) {
+          if (next < 1 || next > totalPages || next === page) return;
+          page = next;
+          render();
+          var sec = document.getElementById('tab-nearby');
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        render();
+      })();
+    </script>
 
     <!-- 감성 사진 갤러리 (5장씩 페이지 보기) -->
     <section id="tab-gallery" class="tab-panel">
