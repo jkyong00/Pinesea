@@ -232,6 +232,34 @@
   .save-bar .btn { flex: 1 1 auto; }
   .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 
+  /* ───── 방문자 현황 ───── */
+  .stats-card { padding: 14px 14px 12px; }
+  .stats-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .stats-head h2 { margin: 0 0 2px; }
+  .stats-head .sub { margin: 0; }
+  .stats-refresh { padding: 8px 10px; font-size: 12.5px; border-radius: 10px; flex: 0 0 auto; white-space: nowrap; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { border-radius: 14px; padding: 12px 12px 10px; border: 1px solid var(--line); background: #fbfcfe; min-width: 0; overflow: hidden; }
+  .stat-box.today { background: linear-gradient(135deg, #10203d, #1d3f7a); border-color: #10203d; color: #fff; }
+  .stat-box.today .stat-k, .stat-box.today .stat-d { color: var(--gold-soft); }
+  .stat-k { font-size: 12px; font-weight: 800; color: #4a5b6f; }
+  .stat-v { font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -1px; margin: 2px 0; white-space: nowrap; }
+  .stat-v small { font-size: 13px; font-weight: 800; margin-left: 3px; letter-spacing: 0; }
+  .stat-box.total .stat-v { color: #8a5f0d; }
+  .stat-d { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .stats-mini-wrap { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  table.stats-mini { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+  table.stats-mini th, table.stats-mini td { padding: 7px 10px; border-bottom: 1px solid #edf1f6; text-align: left; }
+  table.stats-mini tr:last-child td { border-bottom: 0; }
+  table.stats-mini th { background: #eef3f9; color: #40506a; font-size: 12px; font-weight: 800; }
+  table.stats-mini th:last-child, table.stats-mini td:last-child { text-align: right; }
+  table.stats-mini td.is-today { font-weight: 900; color: var(--navy); }
+  table.stats-mini td .today-tag { display: inline-block; margin-left: 4px; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--gold-soft); color: #6b4a06; }
+  @media (max-width: 420px) {
+    .stat-v { font-size: 25px; }
+    .stats-head h2 { font-size: 15.5px; }
+  }
+
   /* ───── 토스트 ───── */
   #toast {
     position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
@@ -276,6 +304,36 @@
 
 <!-- 관리자 본문 -->
 <div id="appView" class="wrap hidden">
+  <!-- 0) 방문자 현황 (로그인 후에만 보임) -->
+  <div class="card stats-card" id="statsCard">
+    <div class="stats-head">
+      <div>
+        <h2>📊 홈페이지 방문자 현황</h2>
+        <p class="sub">하루에 한 번 접속한 방문자를 날짜별로 셉니다. (한국 시간)</p>
+      </div>
+      <button type="button" class="btn btn-soft stats-refresh" id="statsRefreshBtn" aria-label="방문자 수 새로고침">🔄 새로고침</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box today">
+        <div class="stat-k">오늘 방문</div>
+        <div class="stat-v"><span id="statToday">-</span><small>명</small></div>
+        <div class="stat-d" id="statTodayDate"></div>
+      </div>
+      <div class="stat-box total">
+        <div class="stat-k">총 누적 방문</div>
+        <div class="stat-v"><span id="statTotal">-</span><small>명</small></div>
+        <div class="stat-d">지금까지 전체</div>
+      </div>
+    </div>
+    <div class="stats-mini-wrap">
+      <table class="stats-mini" id="statsMini">
+        <thead><tr><th>최근 7일</th><th>방문수</th></tr></thead>
+        <tbody id="statsMiniBody"></tbody>
+      </table>
+    </div>
+    <div class="hint" id="statsMsg"></div>
+  </div>
+
   <div class="tabs" id="tabs">
     <button type="button" data-tab="rooms" class="active">💰 요금·객실 수정</button>
     <button type="button" data-tab="settings">📢 공지·계좌·문구</button>
@@ -535,6 +593,7 @@
       S.m = n.getMonth();
     }
     renderAll();
+    loadStats();
   }
 
   // ───────────── 탭 ─────────────
@@ -551,6 +610,56 @@
       if (t === 'bookings') renderBookingsTab();
     });
   });
+
+  // ───────────── 0) 방문자 현황 ─────────────
+  var statsLoading = false;
+  function loadStats() {
+    if (statsLoading) return;
+    statsLoading = true;
+    var btn = $('statsRefreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+    var msg = $('statsMsg');
+    if (msg) msg.textContent = '';
+    callApi({ action: 'getStats', pw: S.pw })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error((res && res.error) || '방문자 수를 불러오지 못했습니다.');
+        renderStats(res);
+      })
+      .catch(function (err) {
+        if (msg) msg.textContent = (err && err.message) ? err.message : '방문자 수를 불러오지 못했습니다.';
+      })
+      .then(function () {
+        statsLoading = false;
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 새로고침'; }
+      });
+  }
+
+  function renderStats(st) {
+    var todayDate = st.todayDate || '';
+    $('statToday').textContent = comma(st.today || 0);
+    $('statTotal').textContent = comma(st.total || 0);
+    var p = String(todayDate).split('-');
+    $('statTodayDate').textContent = p.length === 3 ? (Number(p[1]) + '월 ' + Number(p[2]) + '일 기준') : '';
+    var recent = st.recent || [];
+    var html = '';
+    for (var i = recent.length - 1; i >= 0; i--) {
+      var r = recent[i];
+      var q = String(r.date || '').split('-');
+      var label = q.length === 3 ? (Number(q[1]) + '월 ' + Number(q[2]) + '일') : String(r.date || '');
+      if (q.length === 3) {
+        var dt = new Date(Number(q[0]), Number(q[1]) - 1, Number(q[2]));
+        label += ' (' + DAY_NAMES[dt.getDay()] + ')';
+      }
+      var isToday = r.date === todayDate;
+      var cls = isToday ? ' class="is-today"' : '';
+      html += '<tr><td' + cls + '>' + esc(label) + (isToday ? '<span class="today-tag">오늘</span>' : '') + '</td>' +
+              '<td' + cls + '>' + comma(r.count || 0) + '명</td></tr>';
+    }
+    if (!html) html = '<tr><td colspan="2" style="text-align:center;color:#6a7684;">최근 기록이 없습니다.</td></tr>';
+    $('statsMiniBody').innerHTML = html;
+  }
+
+  $('statsRefreshBtn').addEventListener('click', function () { loadStats(); });
 
   function renderAll() {
     renderRoomsTab();

@@ -4,11 +4,12 @@
  * Google 스프레드시트(파인씨펜션 관리자장부) + Apps Script 웹 앱 하나로
  * pinesea.kr/admin.html 관리자 페이지와 홈페이지 예약 접수를 함께 처리합니다.
  *
- * 시트 4개(자동 생성):
+ * 시트 5개(자동 생성):
  *   1. 예약목록   : 접수시각, 예약상태(입금대기/예약확정/취소), 체크인, 체크아웃, 객실, 인원, 반려견, 예약자명, 연락처, 요청사항, 예상금액
  *   2. 월별달력   : B1에 조회 월(YYYY-MM) → 객실 10개 × 1~31일 (노랑=입금대기, 초록=예약확정)
  *   3. 객실요금   : 객실명, 기준인원, 최대인원, 비수기(일~목/금/토), 성수기(일~목/금/토), 메모
  *   4. 사이트설정 : 키 | 항목 | 값 (공지, 계좌, 전화, 입퇴실 시간, 반려견·바베큐·추가인원 요금, 성수기)
+ *   5. 방문자     : 날짜(YYYY-MM-DD, KST) | 방문수  ← 홈페이지 하루 1회 hitVisit, 관리자만 getStats로 조회
  *
  * 보안:
  *   - 관리자 비밀번호는 이 파일에 없습니다. Apps Script [프로젝트 설정] → [스크립트 속성]의
@@ -29,6 +30,8 @@ const SH_BOOKINGS = '예약목록';
 const SH_CALENDAR = '월별달력';
 const SH_ROOMS = '객실요금';
 const SH_SETTINGS = '사이트설정';
+const SH_VISITS = '방문자';
+const VISIT_HEADERS = ['날짜', '방문수'];
 
 const BOOKING_HEADERS = ['접수시각', '예약상태', '체크인', '체크아웃', '객실', '인원', '반려견', '예약자명', '연락처', '요청사항', '예상금액'];
 const ROOM_HEADERS = ['객실명', '기준인원', '최대인원', '비수기 일~목', '비수기 금', '비수기 토', '성수기 일~목', '성수기 금', '성수기 토', '메모'];
@@ -169,6 +172,9 @@ function setupSheets() {
     settings.getRange('C2:C' + (rows.length + 1)).setWrap(true);
   }
 
+  // 5) 방문자 (날짜별 방문수)
+  ensureVisitsSheet_(ss);
+
   refreshCalendar();
   return 'setup done';
 }
@@ -187,6 +193,14 @@ function doGet(e) {
       if (!auth.ok) return json_(auth);
       return json_(buildAdminData_());
     }
+    if (action === 'hitVisit' || action === 'visit') {
+      return json_(hitVisit_());
+    }
+    if (action === 'getStats') {
+      const auth = checkPw_(p.pw);
+      if (!auth.ok) return json_(auth);
+      return json_(getStats_());
+    }
     return json_({ ok: false, error: '알 수 없는 요청입니다.' });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -201,6 +215,9 @@ function doPost(e) {
     // 공개: 홈페이지 예약 신청
     if (action === 'booking') return json_(handleBooking_(data));
 
+    // 공개: 홈페이지 방문 집계 (하루 1회, 응답에 숫자 없음)
+    if (action === 'hitVisit' || action === 'visit') return json_(hitVisit_(data));
+
     // 관리자: 로그인/데이터 조회
     if (action === 'admin_data') {
       const auth = checkPw_(data.pw);
@@ -212,6 +229,7 @@ function doPost(e) {
     const auth = checkPw_(data.pw);
     if (!auth.ok) return json_(auth);
 
+    if (action === 'getStats') return json_(getStats_());
     if (action === 'save_rooms') return json_(saveRooms_(data.rooms));
     if (action === 'save_settings') return json_(saveSettings_(data.settings));
     if (action === 'update_booking_status') return json_(updateBookingStatus_(data.row, data.status));
@@ -452,6 +470,92 @@ function changePassword_(newPw) {
   const props = PropertiesService.getScriptProperties();
   props.setProperty(PW_PROP, sha256Hex_(np));
   return { ok: true };
+}
+
+// ───────────────────────── 방문자 집계 ─────────────────────────
+
+function ensureVisitsSheet_(ss) {
+  ss = ss || SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SH_VISITS);
+  if (!sh) {
+    sh = ss.insertSheet(SH_VISITS);
+    sh.getRange(1, 1, 1, VISIT_HEADERS.length).setValues([VISIT_HEADERS])
+      .setBackground('#10203d').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(1, 130);
+    sh.setColumnWidth(2, 100);
+  }
+  return sh;
+}
+
+function visitDateStr_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+  const s = String(v == null ? '' : v).trim();
+  const m = s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  if (!m) return s;
+  return m[1] + '-' + pad2_(Number(m[2])) + '-' + pad2_(Number(m[3]));
+}
+
+// 공개: 오늘(KST) 방문수를 +1. 응답에는 { ok: true } 외 아무 값도 넣지 않습니다.
+function hitVisit_() {
+  const lock = LockService.getScriptLock();
+  let locked = false;
+  try {
+    try { lock.waitLock(20000); locked = true; } catch (lockErr) { return { ok: false, error: '잠시 후 다시 시도해 주세요.' }; }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ensureVisitsSheet_(ss);
+    const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    const last = sh.getLastRow();
+    let rowNum = 0;
+    if (last >= 2) {
+      const dates = sh.getRange(2, 1, last - 1, 1).getValues();
+      for (let i = dates.length - 1; i >= 0; i--) {
+        if (visitDateStr_(dates[i][0]) === today) { rowNum = i + 2; break; }
+      }
+    }
+    if (rowNum) {
+      const cell = sh.getRange(rowNum, 2);
+      const cur = Number(cell.getValue()) || 0;
+      cell.setValue(cur + 1);
+    } else {
+      const r = last + 1;
+      sh.getRange(r, 1).setNumberFormat('@').setValue(today);
+      sh.getRange(r, 2).setValue(1);
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  } finally {
+    if (locked) { try { lock.releaseLock(); } catch (e) {} }
+  }
+}
+
+// 관리자 전용: 오늘 방문 · 총 누적 방문 · 최근 7일(오늘 포함, 날짜 오름차순)
+function getStats_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ensureVisitsSheet_(ss);
+  const counts = {};
+  let total = 0;
+  const last = sh.getLastRow();
+  if (last >= 2) {
+    const values = sh.getRange(2, 1, last - 1, 2).getValues();
+    for (let i = 0; i < values.length; i++) {
+      const dk = visitDateStr_(values[i][0]);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) continue;
+      const n = num_(values[i][1]);
+      if (n <= 0) continue;
+      counts[dk] = (counts[dk] || 0) + n;
+      total += n;
+    }
+  }
+  const now = new Date();
+  const today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+  const recent = [];
+  for (let i = 6; i >= 0; i--) {
+    const dk = Utilities.formatDate(new Date(now.getTime() - i * 86400000), TZ, 'yyyy-MM-dd');
+    recent.push({ date: dk, count: counts[dk] || 0 });
+  }
+  return { ok: true, today: counts[today] || 0, total: total, todayDate: today, recent: recent };
 }
 
 // ───────────────────────── 관리자 데이터 ─────────────────────────

@@ -3516,5 +3516,40 @@
       else load();
     })();
   </script>
+  <script>
+    /* 📊 방문자 집계 (하루 1회 조용히 +1 · 화면에는 아무 숫자도 표시하지 않음) */
+    (function () {
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmoQCinRjsvq_Anyxpava1wPPR2Loe-Q3uUdHI7OKlXnMscBOceizVnnOE2t72z2FlPg/exec';
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_') === 0) return;
+      try {
+        if (document.visibilityState === 'prerender') return;
+        var now = new Date();
+        var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+        var y = kst.getFullYear();
+        var m = kst.getMonth() + 1;
+        var d = kst.getDate();
+        var key = 'pinesea_visit_counted_' + y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, '1');
+        var body = JSON.stringify({ action: 'hitVisit' });
+        var sent = false;
+        if (navigator.sendBeacon) {
+          try {
+            var blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+            sent = navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+          } catch (e) { sent = false; }
+        }
+        if (!sent && window.fetch) {
+          fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: body,
+            keepalive: true
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
