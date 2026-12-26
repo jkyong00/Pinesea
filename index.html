@@ -1386,12 +1386,12 @@
       box-sizing: border-box;
     }
     /* 구역 제목 옆으로 이어지는 금선 */
-    .tab-panel > .section-title {
+    .tab-panel > .section-title, .tab-panel > .section > .section-title {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .tab-panel > .section-title::after {
+    .tab-panel > .section-title::after, .tab-panel > .section > .section-title::after {
       content: "";
       flex: 1 1 40px;
       min-width: 24px;
@@ -1400,7 +1400,7 @@
       border-radius: 999px;
     }
     @media (max-width: 520px) {
-      .tab-panel > .section-title { gap: 9px; }
+      .tab-panel > .section-title, .tab-panel > .section > .section-title { gap: 9px; }
     }
   </style>
 </head>
